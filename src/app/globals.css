@@ -1,0 +1,517 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Paleta Corporativa Industrial ──────────────────────── */
+  --color-navy-950: #061520;   /* Azul profundo — heroes, footer */
+  --color-navy-900: #091e30;
+  --color-navy-800: #0e2d47;
+  --color-navy-700: #14405f;
+
+  --color-primary-800: #0d3d70;
+  --color-primary-700: #124d8f;  /* Azul corporativo profundo */
+  --color-primary-600: #1a65b5;  /* Azul principal */
+  --color-primary-500: #2177cc;  /* Azul interactivo */
+  --color-primary-400: #4a9de0;
+
+  /* Cian como ACENTO, muy selectivo */
+  --color-accent-600: #0077aa;
+  --color-accent-500: #0099cc;
+  --color-accent-400: #00b8e6;
+  --color-electric: #0099cc;     /* Acento cian controlado */
+
+  /* Grises neutros industriales */
+  --color-gray-50:  #f8f9fa;
+  --color-gray-100: #f1f3f5;
+  --color-gray-200: #e9ecef;
+  --color-gray-300: #dee2e6;
+  --color-gray-400: #adb5bd;
+  --color-gray-500: #6c757d;
+  --color-gray-600: #495057;
+  --color-gray-700: #343a40;
+  --color-gray-800: #212529;
+  --color-gray-900: #121416;
+
+  /* ── Tipografía ────────────────────────────────────────── */
+  --font-sans:    var(--font-plex-sans);
+  --font-heading: var(--font-plex-condensed);
+
+  /* ── Radii — Reducidos, industriales ─────────────────── */
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   6px;
+  --radius-xl:   10px;
+
+  /* ── Sombras — Sutiles, sin glow ──────────────────────── */
+  --shadow-xs:  0 1px 3px rgba(6, 21, 32, 0.08);
+  --shadow-sm:  0 2px 8px rgba(6, 21, 32, 0.10);
+  --shadow-md:  0 4px 16px rgba(6, 21, 32, 0.12);
+  --shadow-lg:  0 8px 32px rgba(6, 21, 32, 0.14);
+
+  --color-background: #ffffff;
+  --color-foreground: var(--color-gray-800);
+}
+
+/* ── Base ──────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/* ── Utilidades Industriales ───────────────────────────────── */
+@layer utilities {
+
+  /* Etiqueta industrial pequeña */
+  .industrial-label {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-electric);
+  }
+
+  /* Línea divisora corporativa */
+  .section-rule {
+    display: block;
+    width: 48px;
+    height: 3px;
+    background-color: var(--color-primary-600);
+    margin-top: 12px;
+  }
+
+  /* Número estadístico grande */
+  .stat-number {
+    font-family: var(--font-heading);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--color-primary-600);
+  }
+
+  /* Stat sobre fondo oscuro */
+  .stat-number-light {
+    font-family: var(--font-heading);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 900;
+    line-height: 1;
+    color: #ffffff;
+  }
+
+  /* Overlay oscuro industrial para heroes */
+  .hero-overlay {
+    background: linear-gradient(
+      100deg,
+      rgba(6, 21, 32, 0.92) 0%,
+      rgba(6, 21, 32, 0.75) 55%,
+      rgba(6, 21, 32, 0.20) 100%
+    );
+  }
+
+  /* Contenedor máximo corporativo */
+  .container-corp {
+    width: 100%;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: clamp(20px, 4vw, 64px);
+    padding-right: clamp(20px, 4vw, 64px);
+  }
+
+  /* ── Sistema de Botones ──────────────────────────────────
+     Redondeados (10px), en oración (no mayúsculas), con estados
+     de hover/active/focus. Un solo CTA dominante por vista. */
+  .btn-primary-corp,
+  .btn-outline-corp,
+  .btn-ghost-corp {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+    text-transform: none;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease,
+                color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  }
+
+  .btn-primary-corp svg,
+  .btn-outline-corp svg,
+  .btn-ghost-corp svg {
+    flex-shrink: 0;
+  }
+
+  .btn-primary-corp:focus-visible,
+  .btn-outline-corp:focus-visible,
+  .btn-ghost-corp:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 101, 181, 0.35);
+  }
+
+  .btn-primary-corp:active,
+  .btn-outline-corp:active,
+  .btn-ghost-corp:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .btn-primary-corp:disabled,
+  .btn-outline-corp:disabled,
+  .btn-ghost-corp:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Primario — sólido (funciona sobre claro y oscuro) */
+  .btn-primary-corp {
+    background-color: var(--color-primary-600);
+    color: #ffffff;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .btn-primary-corp:hover {
+    background-color: var(--color-primary-700);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  /* Outline — pensado para fondos oscuros */
+  .btn-outline-corp {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  .btn-outline-corp:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  /* Ghost — pensado para fondos claros */
+  .btn-ghost-corp {
+    background-color: #ffffff;
+    color: var(--color-navy-950);
+    border-color: var(--color-gray-300);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .btn-ghost-corp:hover {
+    border-color: var(--color-primary-600);
+    color: var(--color-primary-700);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  /* Separador de sección con acento */
+  .divider-accent {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-primary-600), transparent);
+    margin: 0;
+  }
+}
+
+/* ── Animaciones Sutiles ───────────────────────────────────── */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Carrusel de logos — movimiento lento y continuo */
+@keyframes scroll-logos {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.7s ease forwards;
+}
+
+.animate-scroll-logos {
+  animation: scroll-logos 60s linear infinite;
+}
+
+.animate-scroll-logos:hover {
+  animation-play-state: paused;
+}
+
+/* ── Utilidades de scroll reveal ──────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Product card hover ──────────────────────────────────── */
+.product-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(6, 21, 32, 0.14);
+}
+
+/* ════════════════════════════════════════════════════════════
+   ONDA HIDRÁULICA INDUSTRIAL (HERO) & BOTÓN RIPPLE
+   Optimizado: SVG + CSS transform3d (Aceleración por GPU)
+   Cero JS en loops, Cero WebGL/Canvas, Rendimiento nativo 60fps
+════════════════════════════════════════════════════════════ */
+
+.hydraulic-wave-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Capa 1: Flujo Profundo (Movimiento pausado de fondo) */
+.hydraulic-wave-layer-1 {
+  animation: hydraulic-drift-forward 28s linear infinite;
+}
+
+/* Capa 2: Corriente Media (Contracorriente azul PRODELEC) */
+.hydraulic-wave-layer-2 {
+  animation: hydraulic-drift-backward 22s linear infinite;
+}
+
+/* Capa 3: Superficie e Interfase con Sección Siguiente */
+.hydraulic-wave-layer-3 {
+  animation: hydraulic-drift-forward 18s linear infinite;
+}
+
+@keyframes hydraulic-drift-forward {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hydraulic-drift-backward {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Efecto Ripple Hidráulico en Botones */
+.hydraulic-ripple-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(0, 184, 230, 0.4) 0%,
+    rgba(26, 101, 181, 0.2) 45%,
+    rgba(2, 132, 199, 0) 72%
+  );
+  transform: scale(0);
+  animation: hydraulic-ripple-expand 400ms cubic-bezier(0.15, 0.85, 0.35, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes hydraulic-ripple-expand {
+  0% {
+    transform: scale(0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Optimización Responsive Mobile: Simplificar capas para no saturar dispositivos modestos */
+@media (max-width: 768px) {
+  .hydraulic-wave-layer-1 {
+    display: none;
+  }
+  .hydraulic-wave-layer-2 {
+    animation-duration: 32s;
+  }
+  .hydraulic-wave-layer-3 {
+    animation-duration: 25s;
+  }
+}
+
+/* Accesibilidad: Respeto estricto por usuarios con prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .hydraulic-wave-layer,
+  .hydraulic-wave-layer-1,
+  .hydraulic-wave-layer-2,
+  .hydraulic-wave-layer-3 {
+    animation: none !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+  .hydraulic-ripple-circle {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+/* ── Foco visible global (accesibilidad por teclado) ──────── */
+@layer base {
+  :where(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   AJUSTES PARA CHINO (ZH)
+   Poppins / League Spartan no incluyen glifos CJK: sin esto el
+   chino cae a una fuente de sistema despareja. Además se reduce
+   el tracking amplio, que se ve mal sobre caracteres chinos.
+════════════════════════════════════════════════════════════ */
+html[lang="zh"] {
+  --font-sans: var(--font-plex-sans), "PingFang SC", "Microsoft YaHei",
+    "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  --font-heading: var(--font-plex-condensed), "PingFang SC",
+    "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+}
+
+/* `@theme inline` inyecta la pila de fuentes directamente en la utilidad
+   `font-sans`, así que la variable por sí sola no alcanza: hay que declarar
+   la familia de forma explícita para el chino. */
+html[lang="zh"] body {
+  font-family: var(--font-plex-sans), "PingFang SC", "Microsoft YaHei",
+    "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+}
+
+html[lang="zh"] .font-heading,
+html[lang="zh"] h1,
+html[lang="zh"] h2,
+html[lang="zh"] h3,
+html[lang="zh"] h4 {
+  font-family: var(--font-plex-condensed), "PingFang SC", "Microsoft YaHei",
+    "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+}
+
+html[lang="zh"] .industrial-label {
+  letter-spacing: 0.04em;
+}
+
+html[lang="zh"] :where(.btn-primary-corp, .btn-outline-corp, .btn-ghost-corp) {
+  letter-spacing: 0;
+}
+
+/* ── Scrollbar sutil para paneles oscuros (desplegable de catálogo) ─────────
+   El scrollbar nativo sobre navy se ve como una barra gris pegada al borde.
+   Acá se adelgaza, se separa del borde y solo se insinúa hasta que hay hover. */
+.dd-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+.dd-scroll::-webkit-scrollbar {
+  width: 11px;
+}
+.dd-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dd-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+  border: 4px solid transparent;
+  background-clip: content-box;
+}
+.dd-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.45);
+}
+
+/* Panel de administracion - inputs reutilizables */
+.admin-input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+  font-size: 0.85rem;
+  color: #0f172a;
+  outline: none;
+  background: #fff;
+}
+.admin-input:focus {
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 3px rgba(33, 119, 204, 0.18);
+}
+

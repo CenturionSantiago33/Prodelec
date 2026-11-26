@@ -1,0 +1,64 @@
+/**
+ * Capa de datos del catálogo + analítica.
+ *
+ * products.ts es la fuente de verdad del catálogo. db.json solo persiste analítica,
+ * para evitar que datos viejos pisen cambios del código.
+ */
+import { categories as seedCategories, products as seedProducts } from "@/data/products";
+import { novelties as seedNovelties, type Novelty } from "@/data/novelties";
+import type { Category, Product } from "@/types";
+import { readDB, writeDB } from "./db";
+
+export interface ViewEvent {
+  path: string;
+  ts: number;
+  date: string; // YYYY-MM-DD
+}
+
+export interface CatalogDB {
+  categories: Category[];
+  products: Product[];
+  novelties: Novelty[];
+  analytics: { views: ViewEvent[] };
+}
+
+const MAX_VIEWS = 20000;
+
+function seed(): CatalogDB {
+  return {
+    categories: seedCategories,
+    products: seedProducts,
+    novelties: seedNovelties,
+    analytics: { views: [] },
+  };
+}
+
+export function getCatalogData(): CatalogDB {
+  const s = seed();
+  const db = readDB<Partial<CatalogDB>>({});
+  return {
+    // Catálogo siempre desde semilla (products.ts = fuente de verdad).
+    categories: s.categories,
+    products: s.products,
+    novelties: s.novelties,
+    analytics: db.analytics ?? s.analytics,
+  };
+}
+
+export function saveCatalog(data: CatalogDB): void {
+  writeDB(data);
+}
+
+export function trackView(path: string): void {
+  const db = getCatalogData();
+  const now = new Date();
+  db.analytics.views.push({
+    path: path || "/",
+    ts: now.getTime(),
+    date: now.toISOString().slice(0, 10),
+  });
+  if (db.analytics.views.length > MAX_VIEWS) {
+    db.analytics.views = db.analytics.views.slice(-MAX_VIEWS / 2);
+  }
+  saveCatalog(db);
+}
