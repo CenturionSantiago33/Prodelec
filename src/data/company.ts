@@ -85,15 +85,17 @@ export const CLIENTS: Client[] = [
 ];
 
 export interface CountryPresence {
+  code: string;
   flag: string;
+  flagImg: string;
   name: string;
 }
 
 /** Presencia geográfica / destino de exportación. */
 export const COUNTRIES: CountryPresence[] = [
-  { flag: "🇦🇷", name: "Argentina" },
-  { flag: "🇧🇷", name: "Brasil" },
-  { flag: "🇺🇾", name: "Uruguay" },
-  { flag: "🇨🇱", name: "Chile" },
-  { flag: "🇧🇴", name: "Bolivia" },
+  { code: "ar", flag: "🇦🇷", flagImg: "/banderas/ar.png", name: "Argentina" },
+  { code: "br", flag: "🇧🇷", flagImg: "/banderas/br.png", name: "Brasil" },
+  { code: "uy", flag: "🇺🇾", flagImg: "/banderas/uy.png", name: "Uruguay" },
+  { code: "cl", flag: "🇨🇱", flagImg: "/banderas/cl.png", name: "Chile" },
+  { code: "bo", flag: "🇧🇴", flagImg: "/banderas/bo.png", name: "Bolivia" },
 ];

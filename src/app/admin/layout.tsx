@@ -7,12 +7,12 @@ import {
   LayoutDashboard,
   Package,
   Newspaper,
+  Mail,
   LogOut,
   ArrowLeft,
   ExternalLink,
   Menu,
   X,
-  BarChart3,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +20,7 @@ const NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/productos", label: "Productos", icon: Package },
   { href: "/admin/novedades", label: "Novedades", icon: Newspaper },
+  { href: "/admin/suscriptores", label: "Suscriptores", icon: Mail },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

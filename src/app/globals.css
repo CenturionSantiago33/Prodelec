@@ -12,6 +12,10 @@
   --color-primary-600: #1a65b5;  /* Azul principal */
   --color-primary-500: #2177cc;  /* Azul interactivo */
   --color-primary-400: #4a9de0;
+  --color-primary-300: #7cb9eb;
+  --color-primary-200: #b8d8f5;
+  --color-primary-100: #e1effb;
+  --color-primary-50:  #f0f7fd;
 
   /* Cian como ACENTO, muy selectivo */
   --color-accent-600: #0077aa;

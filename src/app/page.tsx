@@ -552,10 +552,7 @@ export default function Home() {
               >
                 {t("home.export.title")}
               </h2>
-              <span className="block w-12 h-[2px] bg-primary-600 mb-6" />
-              <p className="text-gray-400 text-xs sm:text-sm leading-relaxed max-w-sm mb-8">
-                {t("home.export.desc")}
-              </p>
+              <span className="block w-12 h-[2px] bg-primary-600 mb-8" />
               <Link href="/contacto" className="btn-primary-corp inline-flex text-xs">
                 {t("home.cta.btnContact")} <ArrowRight className="h-4 w-4" />
               </Link>
@@ -573,9 +570,11 @@ export default function Home() {
                     transition={{ delay: i * 0.08 }}
                     className="bg-navy-950 flex flex-col items-center justify-center py-8 px-4 text-center hover:bg-navy-900 transition-colors group"
                   >
-                    <span className="text-3xl sm:text-4xl mb-3 group-hover:scale-110 transition-transform block">
-                      {country.flag}
-                    </span>
+                    <img
+                      src={country.flagImg}
+                      alt={`Bandera de ${country.name}`}
+                      className="w-12 h-8 object-cover rounded shadow-sm ring-1 ring-white/15 mb-3 group-hover:scale-110 transition-transform"
+                    />
                     <span
                       className="font-heading font-bold text-white uppercase tracking-widest text-[11px]"
                     >
@@ -613,7 +612,7 @@ export default function Home() {
               >
                 {t("home.cta.title")}
               </h2>
-              <p className="text-primary-100 text-xs sm:text-sm">
+              <p className="text-white/90 text-xs sm:text-sm max-w-2xl leading-relaxed">
                 {t("home.cta.desc")}
               </p>
             </div>

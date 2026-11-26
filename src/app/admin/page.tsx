@@ -10,6 +10,7 @@ import {
   TrendingUp,
   ArrowRight,
   CalendarDays,
+  Mail,
 } from "lucide-react";
 
 interface DayStat {
@@ -93,6 +94,12 @@ export default function AdminDashboard() {
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-navy-950 hover:bg-primary-600 text-white text-xs font-bold transition-all shadow-md"
           >
             <Newspaper className="h-4 w-4" /> Novedades
+          </Link>
+          <Link
+            href="/admin/suscriptores"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all shadow-xs"
+          >
+            <Mail className="h-4 w-4 text-primary-600" /> Suscriptores
           </Link>
         </div>
       </div>

@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useCatalog } from "@/components/system/CatalogProvider";
 import { useStore } from "@/store/useStore";
@@ -19,29 +19,96 @@ export function ProductSlider({ title, subtitle, filterByNew, filterByViews }: P
   const { products, categories } = useCatalog();
   const language = useStore((state) => state.language);
   const t = useTranslation(language);
-  const [emblaRef] = useEmblaCarousel({
+  const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
-    dragFree: true,
+    slidesToScroll: 1,
     containScroll: "trimSnaps",
   });
+
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
+
+  const updateScrollButtons = useCallback(() => {
+    if (!emblaApi) return;
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    updateScrollButtons();
+    emblaApi.on("select", updateScrollButtons);
+    emblaApi.on("reInit", updateScrollButtons);
+    return () => {
+      emblaApi.off("select", updateScrollButtons);
+      emblaApi.off("reInit", updateScrollButtons);
+    };
+  }, [emblaApi, updateScrollButtons]);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   let displayProducts = [...products];
   if (filterByNew) displayProducts = displayProducts.filter((p) => p.isNew);
   // Simulación de "Lo más visto" (sólo para demo, tomamos algunos productos al azar o por ID)
-  if (filterByViews) displayProducts = displayProducts.slice(0, 5).reverse();
+  if (filterByViews) displayProducts = displayProducts.slice(0, 8).reverse();
 
   return (
     <section className="py-24 bg-gray-50 overflow-hidden">
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-12 mb-10">
-        <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-navy-950 tracking-tight mb-3">
-          {title}
-        </h2>
-        <p className="text-gray-500 text-lg max-w-2xl">{subtitle}</p>
+      <div className="mx-auto max-w-[1400px] px-6 lg:px-12 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 className="text-3xl md:text-4xl font-heading font-extrabold text-navy-950 tracking-tight mb-3">
+            {title}
+          </h2>
+          <p className="text-gray-500 text-lg max-w-2xl">{subtitle}</p>
+        </div>
+
+        {/* Flechas de navegación del carrusel */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={scrollPrev}
+            disabled={!canScrollPrev}
+            aria-label={t("common.prev")}
+            className="w-11 h-11 rounded-full border border-slate-300 bg-white text-navy-950 flex items-center justify-center shadow-xs transition-all hover:bg-navy-950 hover:text-white hover:border-navy-950 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-navy-950 disabled:hover:border-slate-300"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={scrollNext}
+            disabled={!canScrollNext}
+            aria-label={t("common.next")}
+            className="w-11 h-11 rounded-full border border-slate-300 bg-white text-navy-950 flex items-center justify-center shadow-xs transition-all hover:bg-navy-950 hover:text-white hover:border-navy-950 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-navy-950 disabled:hover:border-slate-300"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
-      <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
-        <div className="overflow-visible" ref={emblaRef}>
-          <div className="flex gap-6">
+      <div className="relative mx-auto max-w-[1400px] px-6 lg:px-12">
+        {/* Flechas laterales flotantes en desktop */}
+        <button
+          type="button"
+          onClick={scrollPrev}
+          disabled={!canScrollPrev}
+          aria-label={t("common.prev")}
+          className="hidden md:flex absolute left-2 lg:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 border border-slate-200 text-navy-950 shadow-lg items-center justify-center transition-all hover:bg-navy-950 hover:text-white hover:border-navy-950 disabled:opacity-0 disabled:pointer-events-none"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={scrollNext}
+          disabled={!canScrollNext}
+          aria-label={t("common.next")}
+          className="hidden md:flex absolute right-2 lg:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/95 border border-slate-200 text-navy-950 shadow-lg items-center justify-center transition-all hover:bg-navy-950 hover:text-white hover:border-navy-950 disabled:opacity-0 disabled:pointer-events-none"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        <div className="overflow-hidden" ref={emblaRef}>
+          <div className="flex gap-6 py-2">
             {displayProducts.map((rawProduct) => {
               const product = getTranslatedProduct(rawProduct, language);
               const rawCategory = categories.find((c) => c.id === rawProduct.categoryId);

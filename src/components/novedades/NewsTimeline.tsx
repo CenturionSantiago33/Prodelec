@@ -13,26 +13,29 @@ export function NewsTimeline() {
     {
       id: 1,
       date: "2026",
+      category: t("news.timeline1Cat"),
       title: t("news.timeline1Title"),
       desc: t("news.timeline1Desc"),
       icon: ShieldCheck,
-      image: "https://images.unsplash.com/photo-1610056494052-6a4f8b030e4b?q=80&w=800&auto=format&fit=crop",
+      image: "/novedades/novedad-cajas-homologadas.jpg",
     },
     {
       id: 2,
       date: "2026",
+      category: t("news.timeline2Cat"),
       title: t("news.timeline2Title"),
       desc: t("news.timeline2Desc"),
       icon: Zap,
-      image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800&auto=format&fit=crop",
+      image: "/novedades/novedad-planta-robotica.jpg",
     },
     {
       id: 3,
       date: "2026",
+      category: t("news.timeline3Cat"),
       title: t("news.timeline3Title"),
       desc: t("news.timeline3Desc"),
       icon: Target,
-      image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=800&auto=format&fit=crop",
+      image: "/novedades/novedad-logistica-regional.jpg",
     },
   ];
 
@@ -72,8 +75,13 @@ export function NewsTimeline() {
                 >
                   <div className="w-full md:w-1/2">
                     <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-xs">
-                      <div className="flex items-center gap-2 text-primary-600 font-mono text-xs font-bold mb-2">
-                        <Icon className="h-4 w-4" /> {event.date}
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <span className="inline-flex items-center gap-1.5 text-primary-600 font-mono text-xs font-bold">
+                          <Icon className="h-4 w-4" /> {event.date}
+                        </span>
+                        <span className="text-[10px] font-heading font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-primary-50 text-primary-700 border border-primary-100">
+                          {event.category}
+                        </span>
                       </div>
                       <h3 className="text-base font-bold font-heading text-navy-950 mb-2 leading-snug">
                         {event.title}
@@ -90,11 +98,11 @@ export function NewsTimeline() {
                   </div>
 
                   <div className="w-full md:w-1/2">
-                    <div className="h-48 rounded-2xl overflow-hidden border border-slate-200">
+                    <div className="h-52 rounded-2xl overflow-hidden border border-slate-200 shadow-xs bg-slate-100">
                       <img
                         src={event.image}
                         alt={event.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-center transition-transform duration-500 hover:scale-105"
                       />
                     </div>
                   </div>

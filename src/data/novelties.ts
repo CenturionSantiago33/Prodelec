@@ -14,29 +14,29 @@ export interface Novelty {
 export const novelties: Novelty[] = [
   {
     id: "n1",
-    category: "Innovación",
-    date: "2025",
-    title: "Nueva línea de abrazaderas homologadas para redes de alta presión",
+    category: "Lanzamiento",
+    date: "2026",
+    title: "Nueva línea de cajas compactas y abrazaderas homologadas",
     excerpt:
-      "Desarrollamos una nueva generación de abrazaderas de derivación con homologación extendida para presiones de trabajo superiores a 16 bar en redes de agua potable.",
-    image: "/carousel-2.jpg",
+      "Incorporamos la nueva generación de cajas de conexión base abierta y abrazaderas de derivación homologadas para redes de agua potable de alta exigencia.",
+    image: "/novedades/novedad-cajas-homologadas.jpg",
   },
   {
     id: "n2",
-    category: "Producción",
-    date: "2025",
-    title: "Ampliación de capacidad productiva en Florencio Varela",
+    category: "Planta Industrial",
+    date: "2026",
+    title: "Expansión de planta e incorporación de inyección robótica 24/7",
     excerpt:
-      "Nueva línea de inyección incorporada para responder a la demanda creciente del mercado regional.",
-    image: "/carousel-3.jpg",
+      "Sumamos nuevas celdas automatizadas de inyección para garantizar abastecimiento continuo y tolerancias certificadas ISO 9001:2015 en grandes pliegos.",
+    image: "/novedades/novedad-planta-robotica.jpg",
   },
   {
     id: "n3",
-    category: "Exportación",
-    date: "2025",
-    title: "Prodelec consolida su presencia en Brasil y Uruguay",
+    category: "Distribución Regional",
+    date: "2026",
+    title: "Acuerdos estratégicos de logística y exportación en Sudamérica",
     excerpt:
-      "Acuerdos comerciales con operadores de infraestructura hídrica en Sudamérica.",
-    image: "/carousel-4.jpg",
+      "Consolidamos nuestra cobertura nacional y despachos regionales hacia Brasil, Uruguay y países limítrofes con stock permanente.",
+    image: "/novedades/novedad-logistica-regional.jpg",
   },
 ];
