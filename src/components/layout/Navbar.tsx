@@ -82,7 +82,7 @@ export function Navbar() {
     { name: t("navCatalog"), href: "/categorias" },
     { name: t("navNews"),    href: "/novedades" },
     { name: t("navEquipment"), href: "/equipos" },
-    { name: t("navLocation") || "Ubicación", href: "/ubicacion" },
+    { name: t("navLocation"), href: "/ubicacion" },
     { name: t("navContact"), href: "/contacto" },
   ];
 
@@ -166,13 +166,13 @@ export function Navbar() {
                 PRODELEC
               </span>
               <span className="text-accent-400 font-semibold uppercase tracking-[0.2em] text-[7.5px] hidden min-[480px]:block mt-0.5">
-                Soluciones Industriales
+                {t("common.brandTagline")}
               </span>
             </div>
           </Link>
 
           {/* ── Desktop Nav ────────────────────────────────────── */}
-          <nav className="hidden min-[900px]:flex items-center gap-1" aria-label="Navegación principal">
+          <nav className="hidden min-[900px]:flex items-center gap-1" aria-label={t("common.navAria")}>
             {NAV_LINKS.map((link) => {
               const isCatalog = link.href === "/categorias";
               const isActive =
@@ -511,7 +511,7 @@ export function Navbar() {
                       type="button"
                       onClick={() => setIsMobileProductsExpanded(!isMobileProductsExpanded)}
                       className="p-1.5 text-gray-400 hover:text-primary-600 transition-colors"
-                      aria-label="Desplegar categorías"
+                      aria-label={t("nav.expandCategories")}
                       aria-expanded={isMobileProductsExpanded}
                     >
                       <ChevronDown

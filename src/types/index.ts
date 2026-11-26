@@ -12,6 +12,13 @@ export type I18nList = {
   zh: string[];
 };
 
+export type I18nSpecs = {
+  es: Spec[];
+  en: Spec[];
+  pt: Spec[];
+  zh: Spec[];
+};
+
 export interface Spec {
   label: string;
   value: string;
@@ -100,6 +107,7 @@ export interface Product {
   nameI18n?: I18nText;
   descriptionI18n?: I18nText;
   featuresI18n?: I18nList;
+  specsI18n?: I18nSpecs;
   price?: number;
 }
 

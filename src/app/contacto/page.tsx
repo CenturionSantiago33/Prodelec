@@ -8,23 +8,24 @@ import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, Briefcase, ShoppingCart, BarChart3, Building2, Truck, Wrench, Wallet, CreditCard } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useStore } from "@/store/useStore";
-import { useTranslation } from "@/i18n";
+import { useTranslation, type TranslateFn } from "@/i18n";
 import { cn } from "@/lib/utils";
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Por favor ingrese su nombre / Name required"),
+const createContactSchema = (t: TranslateFn) => z.object({
+  name: z.string().min(2, t("contact.errName")),
   company: z.string().optional(),
-  email: z.string().email("Correo electrónico inválido / Invalid email"),
-  phone: z.string().min(6, "Teléfono requerido / Phone required"),
-  type: z.string().min(1, "Seleccione un área / Select department"),
-  message: z.string().min(10, "Mensaje mínimo 10 caracteres / Minimum 10 characters"),
+  email: z.string().email(t("contact.errEmail")),
+  phone: z.string().min(6, t("contact.errPhone")),
+  type: z.string().min(1, t("contact.errArea")),
+  message: z.string().min(10, t("contact.errMessage")),
 });
 
-type ContactFormValues = z.infer<typeof contactSchema>;
+type ContactFormValues = z.infer<ReturnType<typeof createContactSchema>>;
 
 export default function ContactoPage() {
   const language = useStore((state) => state.language);
   const t = useTranslation(language);
+  const contactSchema = createContactSchema(t);
 
   const [submittedSubject, setSubmittedSubject] = useState("");
   const [refNumber, setRefNumber] = useState("");
@@ -56,16 +57,17 @@ export default function ContactoPage() {
     setRefNumber(ref);
 
     // Build mailto with area as subject so recipient knows the category
+    const fieldLabel = (key: string) => t(key).replace(/\s*\*\s*$/, "");
     const body = [
-      `Nombre: ${data.name}`,
-      data.company ? `Empresa: ${data.company}` : "",
-      `Email: ${data.email}`,
-      `Teléfono: ${data.phone}`,
-      `Área: ${data.type}`,
+      `${fieldLabel("contact.labelName")}: ${data.name}`,
+      data.company ? `${fieldLabel("contact.labelCompany")}: ${data.company}` : "",
+      `${fieldLabel("contact.labelEmail")}: ${data.email}`,
+      `${fieldLabel("contact.labelPhone")}: ${data.phone}`,
+      `${fieldLabel("contact.labelArea")}: ${data.type}`,
       "",
-      `Mensaje:\n${data.message}`,
+      `${fieldLabel("contact.labelMessage")}:\n${data.message}`,
       "",
-      `Referencia: ${ref}`,
+      `${t("cart.pdfRef")}: ${ref}`,
     ].filter(Boolean).join("\n");
 
     const mailtoLink = `mailto:prodelec@prodelec.com.ar?subject=${encodeURIComponent(dynamicSubject)}&body=${encodeURIComponent(body)}`;
@@ -328,7 +330,7 @@ export default function ContactoPage() {
                   <textarea 
                     {...register("message")}
                     rows={4}
-                    placeholder="Detallá tu consulta o requerimiento técnico..."
+                    placeholder={t("contact.msgPlaceholder")}
                     className={`flex w-full rounded-xl border bg-white p-3 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 resize-none ${errors.message ? 'border-red-500' : 'border-slate-300'}`}
                   />
                   {errors.message && <p className="text-[11px] text-red-500">{errors.message.message}</p>}

@@ -1,9 +1,8 @@
 /**
  * Capa de datos del catálogo + analítica.
  *
- * La fuente de datos inicial sigue siendo `src/data/products.ts` (semilla). Cuando el
- * panel de administración guarda cambios, estos se persisten en `data/db.json` y pasan
- * a tener prioridad sobre la semilla. Así el sitio público refleja lo que edita el admin.
+ * products.ts es la fuente de verdad del catálogo. db.json solo persiste analítica,
+ * para evitar que datos viejos pisen cambios del código.
  */
 import { categories as seedCategories, products as seedProducts } from "@/data/products";
 import { novelties as seedNovelties, type Novelty } from "@/data/novelties";
@@ -38,12 +37,10 @@ export function getCatalogData(): CatalogDB {
   const s = seed();
   const db = readDB<Partial<CatalogDB>>({});
   return {
-    categories:
-      Array.isArray(db.categories) && db.categories.length ? db.categories : s.categories,
-    products:
-      Array.isArray(db.products) && db.products.length ? db.products : s.products,
-    novelties:
-      Array.isArray(db.novelties) && db.novelties.length ? db.novelties : s.novelties,
+    // Catálogo siempre desde semilla (products.ts = fuente de verdad).
+    categories: s.categories,
+    products: s.products,
+    novelties: s.novelties,
     analytics: db.analytics ?? s.analytics,
   };
 }

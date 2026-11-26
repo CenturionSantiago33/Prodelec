@@ -5,6 +5,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useCatalog } from "@/components/system/CatalogProvider";
+import { useStore } from "@/store/useStore";
+import { useTranslation, getTranslatedProduct, getTranslatedCategory } from "@/i18n";
 
 interface ProductSliderProps {
   title: string;
@@ -15,6 +17,8 @@ interface ProductSliderProps {
 
 export function ProductSlider({ title, subtitle, filterByNew, filterByViews }: ProductSliderProps) {
   const { products, categories } = useCatalog();
+  const language = useStore((state) => state.language);
+  const t = useTranslation(language);
   const [emblaRef] = useEmblaCarousel({
     align: "start",
     dragFree: true,
@@ -38,8 +42,10 @@ export function ProductSlider({ title, subtitle, filterByNew, filterByViews }: P
       <div className="mx-auto max-w-[1400px] px-6 lg:px-12">
         <div className="overflow-visible" ref={emblaRef}>
           <div className="flex gap-6">
-            {displayProducts.map((product) => {
-              const category = categories.find((c) => c.id === product.categoryId);
+            {displayProducts.map((rawProduct) => {
+              const product = getTranslatedProduct(rawProduct, language);
+              const rawCategory = categories.find((c) => c.id === rawProduct.categoryId);
+              const category = rawCategory ? getTranslatedCategory(rawCategory, language) : undefined;
               return (
                 <div
                   className="relative flex-[0_0_85%] sm:flex-[0_0_45%] md:flex-[0_0_35%] lg:flex-[0_0_28%] min-w-0"
@@ -53,7 +59,7 @@ export function ProductSlider({ title, subtitle, filterByNew, filterByViews }: P
                     <div className="absolute top-4 right-4 z-10 flex gap-2">
                       {product.isNew && filterByNew && (
                         <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-[10px] font-bold text-blue-800 uppercase tracking-wider backdrop-blur-md bg-opacity-80">
-                          Nuevo
+                          {t("badgeNew")}
                         </span>
                       )}
                       {filterByViews && (
@@ -72,7 +78,7 @@ export function ProductSlider({ title, subtitle, filterByNew, filterByViews }: P
                       />
                       {product.homologado && (
                         <div className="absolute bottom-4 left-4 inline-flex items-center rounded-md bg-green-50 px-2 py-1 text-[10px] font-bold text-green-700 uppercase tracking-wider border border-green-200 z-10">
-                          <ShieldCheck className="h-3 w-3 mr-1" /> Homologado
+                          <ShieldCheck className="h-3 w-3 mr-1" /> {t("badge.homologado")}
                         </div>
                       )}
                     </div>
@@ -84,10 +90,10 @@ export function ProductSlider({ title, subtitle, filterByNew, filterByViews }: P
                       <h3 className="text-xl font-bold text-navy-950 mb-2 leading-tight transition-colors group-hover:text-primary-600">
                         {product.name}
                       </h3>
-                      <p className="text-sm text-gray-500 font-mono mb-6">Código: {product.code}</p>
+                      <p className="text-sm text-gray-500 font-mono mb-6">{t("common.code")}: {product.code}</p>
 
                       <div className="inline-flex items-center text-sm font-bold text-white bg-navy-950 px-5 py-2.5 rounded-full transition-all duration-300 group-hover:bg-primary-600 group-hover:px-6 shadow-md">
-                        Ver producto <ArrowRight className="ml-2 h-4 w-4" />
+                        {t("common.viewProduct")} <ArrowRight className="ml-2 h-4 w-4" />
                       </div>
                     </div>
                   </Link>

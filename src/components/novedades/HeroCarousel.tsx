@@ -3,9 +3,7 @@
 import React, { useCallback, useSyncExternalStore } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { useTranslation } from "@/i18n";
 
@@ -16,30 +14,15 @@ export function HeroCarousel() {
   const HERO_SLIDES = [
     {
       id: 1,
-      title: t("newsSlide1Title"),
-      desc: t("newsSlide1Desc"),
-      image: "/carousel-2.jpg",
-      badge: "🔥 " + (t("badge.launch") || "Lanzamiento"),
-      btnText: t("common.seeMore"),
-      badgeColor: "bg-orange-500",
+      image: "/novedades/carrousel-1.png",
     },
     {
       id: 2,
-      title: t("newsSlide2Title"),
-      desc: t("newsSlide2Desc"),
-      image: "/carousel-4.jpg",
-      badge: "📄 " + (t("catPdfCatalog") || "Catálogo"),
-      btnText: t("common.downloadPdf"),
-      badgeColor: "bg-primary-500",
+      image: "/novedades/carrousel-2.png",
     },
     {
       id: 3,
-      title: t("newsSlide3Title"),
-      desc: t("newsSlide3Desc"),
-      image: "/carousel-3.jpg",
-      badge: "⭐ " + (t("badge.featured") || "Destacado"),
-      btnText: t("common.seeMore"),
-      badgeColor: "bg-accent-500",
+      image: "/novedades/carrousel-4.jpeg",
     },
   ];
 
@@ -75,44 +58,13 @@ export function HeroCarousel() {
       {/* Carrusel */}
       <div className="overflow-hidden h-full" ref={emblaRef}>
         <div className="flex h-full">
-          {HERO_SLIDES.map((slide, index) => (
-            <div className="relative flex-[0_0_100%] min-w-0 h-full" key={slide.id}>
-              {/* Imagen de fondo con overlay oscuro elegante */}
+          {HERO_SLIDES.map((slide) => (
+            <div className="relative flex-[0_0_100%] min-w-0 h-full bg-navy-950" key={slide.id}>
+              {/* Imagen del carrusel (incluye texto y diseño provistos) */}
               <div
-                className="absolute inset-0 bg-cover bg-center"
+                className="absolute inset-0 bg-center bg-no-repeat bg-contain"
                 style={{ backgroundImage: `url(${slide.image})` }}
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-900/80 to-transparent" />
-              <div className="absolute inset-0 bg-primary-600/10 mix-blend-multiply" />
-
-              <div className="absolute inset-0 flex items-center">
-                <div className="mx-auto max-w-7xl px-6 lg:px-8 w-full">
-                  <div className="max-w-2xl">
-                    <motion.div
-                      key={`anim-${selectedIndex}`}
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: index === selectedIndex ? 1 : 0, y: index === selectedIndex ? 0 : 30 }}
-                      transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                    >
-                      <div className={`inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold text-white uppercase tracking-wider mb-6 shadow-lg ${slide.badgeColor}`}>
-                        {slide.badge}
-                      </div>
-                      <h1 className="text-5xl md:text-6xl font-heading font-extrabold text-white mb-6 leading-[1.1] tracking-tight">
-                        {slide.title}
-                      </h1>
-                      <p className="text-lg md:text-xl text-gray-300 mb-8 leading-relaxed max-w-xl font-medium">
-                        {slide.desc}
-                      </p>
-                      <Button
-                        size="lg"
-                        className="h-14 px-8 text-base bg-white text-navy-950 hover:bg-gray-100 hover:scale-105 transition-all shadow-xl font-bold"
-                      >
-                        {slide.btnText} <ArrowRight className="ml-2 h-5 w-5" />
-                      </Button>
-                    </motion.div>
-                  </div>
-                </div>
-              </div>
             </div>
           ))}
         </div>
@@ -122,12 +74,14 @@ export function HeroCarousel() {
       <div className="absolute bottom-12 right-6 md:right-12 flex items-center gap-4 z-20">
         <button
           onClick={scrollPrev}
+          aria-label={t("common.prev")}
           className="w-12 h-12 rounded-full border border-white/20 bg-black/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-navy-950 transition-colors"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
         <button
           onClick={scrollNext}
+          aria-label={t("common.next")}
           className="w-12 h-12 rounded-full border border-white/20 bg-black/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-white hover:text-navy-950 transition-colors"
         >
           <ChevronRight className="h-6 w-6" />

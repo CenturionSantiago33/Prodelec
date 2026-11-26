@@ -25,13 +25,13 @@ export default function UbicacionPage() {
             transition={{ duration: 0.5 }}
           >
             <span className="text-accent-400 font-extrabold uppercase tracking-widest text-xs mb-3 block">
-              {t("location.headquarters")}
+              {t("location.hero.badge")}
             </span>
             <h1 className="text-3xl md:text-5xl font-heading font-extrabold text-white mb-4 uppercase tracking-tight">
               {t("navLocation")}
             </h1>
             <p className="text-sm md:text-base text-gray-300 max-w-xl mx-auto leading-relaxed">
-              {t("location.heroDesc")}
+              {t("location.hero.desc")}
             </p>
           </motion.div>
         </div>
@@ -49,7 +49,7 @@ export default function UbicacionPage() {
           >
             <div>
               <h2 className="text-xl font-bold font-heading text-navy-950 mb-6 border-b border-gray-100 pb-3 uppercase tracking-wider">
-                {t("location.infoTitle")}
+                {t("location.cardTitle")}
               </h2>
 
               <div className="space-y-6">
@@ -59,7 +59,7 @@ export default function UbicacionPage() {
                   </div>
                   <div>
                     <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">
-                      {t("location.addressTitle")}
+                      {t("location.address")}
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-800 font-semibold leading-relaxed">
                       Camino General Belgrano 1910<br />

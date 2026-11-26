@@ -75,7 +75,7 @@ export function Footer() {
               className="inline-flex items-center gap-2 text-xs text-gray-400 hover:text-white transition-colors border border-navy-700 px-3 py-2"
             >
               <ExternalLink className="h-3.5 w-3.5 text-accent-400 shrink-0" />
-              <span>Certificación ISO 9001:2015</span>
+              <span>{t("footer.certIsoLink")}</span>
             </a>
 
             {/* Social */}
@@ -85,7 +85,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-9 w-9 items-center justify-center border border-navy-700 text-gray-500 hover:text-white hover:border-gray-500 transition-all"
-                aria-label="Instagram de Prodelec"
+                aria-label="Instagram · PRODELEC"
               >
                 <InstagramIcon className="h-4 w-4" />
               </a>
@@ -94,7 +94,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-9 w-9 items-center justify-center border border-navy-700 text-gray-500 hover:text-white hover:border-gray-500 transition-all"
-                aria-label="YouTube de Prodelec"
+                aria-label="YouTube · PRODELEC"
               >
                 <YoutubeIcon className="h-4 w-4" />
               </a>
@@ -103,7 +103,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-9 w-9 items-center justify-center border border-navy-700 text-gray-500 hover:text-white hover:border-gray-500 transition-all"
-                aria-label="LinkedIn de Prodelec"
+                aria-label="LinkedIn · PRODELEC"
               >
                 <LinkedinIcon className="h-4 w-4" />
               </a>
@@ -164,7 +164,7 @@ export function Footer() {
                     className="text-sm text-gray-400 hover:text-white transition-colors flex items-center gap-2"
                   >
                     <span className="w-1 h-1 bg-primary-600 inline-block shrink-0" />
-                    {getTranslatedCategory(category.slug, language, category.name)}
+                    {getTranslatedCategory(category, language).name}
                   </Link>
                 </li>
               ))}

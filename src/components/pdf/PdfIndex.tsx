@@ -2,6 +2,8 @@
 
 import React, { useMemo, useState } from "react";
 import { ListTree, Search, X } from "lucide-react";
+import { useStore } from "@/store/useStore";
+import { useTranslation } from "@/i18n";
 
 export type PdfIndexItem = {
   /** id del ancla en el documento (sin el "#"). */
@@ -49,6 +51,8 @@ export function PdfIndex({
   counterLabel,
   entryHint,
 }: PdfIndexProps) {
+  const language = useStore((state) => state.language);
+  const t = useTranslation(language);
   const [query, setQuery] = useState("");
   const needle = normalize(query.trim());
 
@@ -97,7 +101,7 @@ export function PdfIndex({
               type="button"
               onClick={() => setQuery("")}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-navy-950"
-              aria-label="Limpiar búsqueda"
+              aria-label={t("common.clearSearch")}
             >
               <X className="h-4 w-4" />
             </button>

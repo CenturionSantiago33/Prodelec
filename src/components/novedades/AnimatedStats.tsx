@@ -2,6 +2,8 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { useStore } from "@/store/useStore";
+import { useTranslation } from "@/i18n";
 
 interface CounterProps {
   end: number;
@@ -45,13 +47,16 @@ function Counter({ end, duration = 2000, suffix = "", prefix = "" }: CounterProp
 }
 
 const STATS = [
-  { value: 39, prefix: "+", suffix: "", label: "Años en la Industria" },
-  { value: 10, prefix: "", suffix: "", label: "Categorías de Productos" },
-  { value: 30, prefix: "+", suffix: "", label: "Modelos y Variantes" },
-  { value: 9001, prefix: "ISO ", suffix: "", label: "Calidad Certificada" },
+  { value: 40, prefix: "+", suffix: "", labelKey: "stats.years" },
+  { value: 10, prefix: "", suffix: "", labelKey: "stats.categories" },
+  { value: 30, prefix: "+", suffix: "", labelKey: "stats.models" },
+  { value: 9001, prefix: "ISO ", suffix: "", labelKey: "stats.quality" },
 ];
 
 export function AnimatedStats() {
+  const language = useStore((state) => state.language);
+  const t = useTranslation(language);
+
   return (
     <section className="py-20 bg-white border-y border-gray-100">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -69,7 +74,7 @@ export function AnimatedStats() {
                 <Counter end={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
               </div>
               <div className="text-sm md:text-base font-bold text-gray-400 uppercase tracking-widest">
-                {stat.label}
+                {t(stat.labelKey)}
               </div>
             </motion.div>
           ))}

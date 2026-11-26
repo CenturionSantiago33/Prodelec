@@ -524,9 +524,9 @@ export const products: Product[] = [
     tags: ["homologado", "estandar", "alta_presion"],
     technicalSheet: "/fichas/ficha-tecnica-caja-compacta-homologada-c1400-cs.pdf",
     images: [
+      "/productos/fotos/caja-compacta-c1400cs-render.jpg",
       "/productos/fotos/caja-conexion-compacta-c1400cs-1.jpg",
       "/productos/fotos/caja-conexion-compacta-c1400cs-2.jpg",
-      "/productos/catalogo/04-cajas/5_-_compactada.jpg",
       "/productos/catalogo/04-cajas/13-compacta_cozzuol_1.jpg",
     ],
     name: "Caja de Conexión Compacta C1400CS",
@@ -549,6 +549,7 @@ export const products: Product[] = [
       "Polipropileno copolímero de alta resistencia con aditivos anti-UV",
       "Cierre de seguridad inviolable y visor de lectura rápido",
     ],
+
     featuresI18n: {
       es: [
         "Homologada por las principales prestatarias de agua y saneamiento",
@@ -557,22 +558,22 @@ export const products: Product[] = [
         "Cierre de seguridad inviolable y visor de lectura rápido",
       ],
       en: [
-        "Approved by major water authorities and utilities",
+        "Approved by major water and sanitation utilities",
         "Certified compressive strength of 3,000 kg (30 kN)",
-        "High-grade copolymer polypropylene with UV stabilizers",
-        "Tamper-resistant locking mechanism with clear meter reading window",
+        "High-strength copolymer polypropylene with UV stabilizers",
+        "Tamper-proof safety closure with quick-reading window",
       ],
       pt: [
-        "Homologada pelas principais concessionárias de saneamento",
+        "Homologada pelas principais concessionárias de água e saneamento",
         "Resistência à compressão certificada de 3.000 kg (30 kN)",
-        "Polipropileno copolímero de alto impacto com aditivos anti-UV",
-        "Trava de segurança inviolável e visor de inspeção transparente",
+        "Polipropileno copolímero de alta resistência com aditivos anti-UV",
+        "Fecho de segurança inviolável e visor de leitura rápida",
       ],
       zh: [
-        "阿根廷主流自来水公司权威准入认证",
-        "3000 kg (30 kN) 静态抗压承载能力",
-        "高强度耐候抗紫外线共聚聚丙烯材料",
-        "防盗安全锁闭结构，带快捷抄表面板",
+        "获得主要供水与污水处理机构认证",
+        "3000 kg (30 kN) 抗压强度认证",
+        "高强度共聚聚丙烯，含抗紫外线添加剂",
+        "防拆安全锁闭结构，带快速读表面板",
       ],
     },
     specs: [
@@ -581,6 +582,33 @@ export const products: Product[] = [
       { label: "Material", value: "Polipropileno Copolímero con UV" },
       { label: "Norma", value: "IRAM / ISO 9001" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Dimensiones", value: "400 × 200 × 180 mm" },
+        { label: "Resistencia Mecánica", value: "3.000 Kg (30 kN)" },
+        { label: "Material", value: "Polipropileno Copolímero con UV" },
+        { label: "Norma", value: "IRAM / ISO 9001" },
+      ],
+      en: [
+        { label: "Dimensions", value: "400 × 200 × 180 mm" },
+        { label: "Mechanical Strength", value: "3.000 Kg (30 kN)" },
+        { label: "Material", value: "Copolymer Polypropylene with UV" },
+        { label: "Standard", value: "IRAM / ISO 9001" },
+      ],
+      pt: [
+        { label: "Dimensões", value: "400 × 200 × 180 mm" },
+        { label: "Resistência Mecânica", value: "3.000 Kg (30 kN)" },
+        { label: "Material", value: "Polipropileno Copolímero com UV" },
+        { label: "Norma", value: "IRAM / ISO 9001" },
+      ],
+      zh: [
+        { label: "尺寸", value: "400 × 200 × 180 mm" },
+        { label: "机械强度", value: "3.000 Kg (30 kN)" },
+        { label: "材料", value: "含抗紫外线共聚聚丙烯" },
+        { label: "标准", value: "IRAM / ISO 9001" },
+      ],
+    },
   },
   {
     id: "c2200cs",
@@ -595,9 +623,9 @@ export const products: Product[] = [
     familyColor: "#1a65b5",
     tags: ["homologado", "estandar"],
     images: [
+      "/productos/fotos/caja-reducida-c2200cs-render.jpg",
       "/productos/fotos/caja-conexion-reducida-c2200cs-1.jpg",
       "/productos/catalogo/04-cajas/6_-_reducida_1.jpg",
-      "/productos/catalogo/04-cajas/10-reducida_cozzuol_1.jpg",
     ],
     name: "Caja de Conexión Reducida C2200CS",
     description: "Caja de conexión homologada modelo reducido 200x200x180 mm para veredas de espacio restringido. Resistencia de 1.500 kg.",
@@ -618,11 +646,57 @@ export const products: Product[] = [
       "Resistencia certificada de 1.500 kg",
       "Tapa antideslizante con inscripción técnica oficial",
     ],
+
+    featuresI18n: {
+      es: [
+        "Homologada para instalaciones en veredas con espacio acotado",
+        "Resistencia certificada de 1.500 kg",
+        "Tapa antideslizante con inscripción técnica oficial",
+      ],
+      en: [
+        "Approved for installations on sidewalks with limited space",
+        "Certified load resistance of 1,500 kg",
+        "Anti-slip cover with official technical markings",
+      ],
+      pt: [
+        "Homologada para instalações em calçadas com espaço limitado",
+        "Resistência certificada de 1.500 kg",
+        "Tampa antiderrapante com inscrição técnica oficial",
+      ],
+      zh: [
+        "适用于空间受限的人行道安装，已获认证",
+        "1500 kg 认证抗压强度",
+        "防滑盖板，带官方技术标识",
+      ],
+    },
     specs: [
       { label: "Dimensiones", value: "200 × 200 × 180 mm" },
       { label: "Resistencia", value: "1.500 Kg" },
       { label: "Material", value: "Polímero de Ingeniería" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Dimensiones", value: "200 × 200 × 180 mm" },
+        { label: "Resistencia", value: "1.500 Kg" },
+        { label: "Material", value: "Polímero de Ingeniería" },
+      ],
+      en: [
+        { label: "Dimensions", value: "200 × 200 × 180 mm" },
+        { label: "Strength", value: "1.500 Kg" },
+        { label: "Material", value: "Engineering Polymer" },
+      ],
+      pt: [
+        { label: "Dimensões", value: "200 × 200 × 180 mm" },
+        { label: "Resistência", value: "1.500 Kg" },
+        { label: "Material", value: "Polímero de Engenharia" },
+      ],
+      zh: [
+        { label: "尺寸", value: "200 × 200 × 180 mm" },
+        { label: "抗压强度", value: "1.500 Kg" },
+        { label: "材料", value: "工程聚合物" },
+      ],
+    },
   },
   {
     id: "c11530cs",
@@ -661,11 +735,57 @@ export const products: Product[] = [
       "Marco reforzado para calzadas y veredas de alto tránsito",
       "Homologada bajo norma técnica prestataria",
     ],
+
+    featuresI18n: {
+      es: [
+        "Apta para medidores de mayor caudal (DN25 a DN50)",
+        "Marco reforzado para calzadas y veredas de alto tránsito",
+        "Homologada bajo norma técnica prestataria",
+      ],
+      en: [
+        "Suitable for higher-flow meters (DN25 to DN50)",
+        "Reinforced frame for high-traffic roadways and sidewalks",
+        "Certified under utility technical standards",
+      ],
+      pt: [
+        "Adequada para hidrômetros de maior vazão (DN25 a DN50)",
+        "Moldura reforçada para vias e calçadas de alto tráfego",
+        "Homologada conforme norma técnica da concessionária",
+      ],
+      zh: [
+        "适用于大流量水表（DN25 至 DN50）",
+        "加固框体，适用于高流量车道与人行道",
+        "符合水务公司技术标准并获得认证",
+      ],
+    },
     specs: [
       { label: "Dimensiones", value: "532 × 292 × 305 mm" },
       { label: "Resistencia", value: "3.000 Kg" },
       { label: "Material", value: "PP Copolímero Reforzado" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Dimensiones", value: "532 × 292 × 305 mm" },
+        { label: "Resistencia", value: "3.000 Kg" },
+        { label: "Material", value: "PP Copolímero Reforzado" },
+      ],
+      en: [
+        { label: "Dimensions", value: "532 × 292 × 305 mm" },
+        { label: "Strength", value: "3.000 Kg" },
+        { label: "Material", value: "Reinforced PP Copolymer" },
+      ],
+      pt: [
+        { label: "Dimensões", value: "532 × 292 × 305 mm" },
+        { label: "Resistência", value: "3.000 Kg" },
+        { label: "Material", value: "PP Copolímero Reforçado" },
+      ],
+      zh: [
+        { label: "尺寸", value: "532 × 292 × 305 mm" },
+        { label: "抗压强度", value: "3.000 Kg" },
+        { label: "材料", value: "增强型 PP 共聚物" },
+      ],
+    },
   },
   {
     id: "c4200cslc",
@@ -680,7 +800,12 @@ export const products: Product[] = [
     familyColor: "#1a65b5",
     tags: ["homologado", "cloacal"],
     technicalSheet: "/fichas/ficha-tecnica-caja-cx-cloacal-homologada-c4200-cslc.pdf",
-    images: ["/productos/catalogo/04-cajas/7-_cloacal_1.jpg"],
+    images: [
+      "/productos/fotos/caja-cloacal-c4200cslc-render.jpg",
+      "/productos/fotos/caja-cloacal-brasero-1.jpg",
+      "/productos/catalogo/04-cajas/7-_cloacal_1.jpg",
+      "/productos/catalogo/04-cajas/7-_cloacal_2.jpg",
+    ],
     name: "Caja Cloacal DN110 C4200CSLC",
     description: "Caja de inspección cloacal homologada con pasaje para cañería DN110. Resistencia certificada de 1.500 kg.",
     nameI18n: {
@@ -700,11 +825,57 @@ export const products: Product[] = [
       "Tapa con grabado reglamentario Cloacal",
       "Material químicamente resistente a efluentes",
     ],
+
+    featuresI18n: {
+      es: [
+        "Apertura para pasaje directo de caño cloacal DN110",
+        "Tapa con grabado reglamentario Cloacal",
+        "Material químicamente resistente a efluentes",
+      ],
+      en: [
+        "Opening for direct DN110 sewer pipe passage",
+        "Cover with official sewer system markings",
+        "Chemically resistant material for wastewater",
+      ],
+      pt: [
+        "Abertura para passagem direta de tubo de esgoto DN110",
+        "Tampa com gravação regulamentar de esgoto",
+        "Material quimicamente resistente a efluentes",
+      ],
+      zh: [
+        "预留 DN110 污水管直通开口",
+        "盖板带污水系统规定标识",
+        "耐污水化学腐蚀材料",
+      ],
+    },
     specs: [
       { label: "Dimensiones", value: "200 × 200 × 180 mm" },
       { label: "Paso Cañería", value: "DN110" },
       { label: "Resistencia", value: "1.500 Kg" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Dimensiones", value: "200 × 200 × 180 mm" },
+        { label: "Paso Cañería", value: "DN110" },
+        { label: "Resistencia", value: "1.500 Kg" },
+      ],
+      en: [
+        { label: "Dimensions", value: "200 × 200 × 180 mm" },
+        { label: "Pipe Passage", value: "DN110" },
+        { label: "Strength", value: "1.500 Kg" },
+      ],
+      pt: [
+        { label: "Dimensões", value: "200 × 200 × 180 mm" },
+        { label: "Passagem de Tubulação", value: "DN110" },
+        { label: "Resistência", value: "1.500 Kg" },
+      ],
+      zh: [
+        { label: "尺寸", value: "200 × 200 × 180 mm" },
+        { label: "管道通行口径", value: "DN110" },
+        { label: "抗压强度", value: "1.500 Kg" },
+      ],
+    },
   },
   {
     id: "c6200cslve",
@@ -718,7 +889,10 @@ export const products: Product[] = [
     diameter: "DN15 a DN50",
     familyColor: "#1a65b5",
     tags: ["homologado", "estandar"],
-    images: ["/productos/catalogo/04-cajas/9-_ve_1.jpg"],
+    images: [
+      "/productos/catalogo/04-cajas/9-_ve_1.jpg",
+      "/productos/catalogo/04-cajas/9-_ve_2.jpg",
+    ],
     name: "Brasero para Válvula Esclusa C6200CSLVE",
     description: "Caja protectora homologada tipo brasero para operación y maniobra de válvulas esclusas subterráneas.",
     nameI18n: {
@@ -737,10 +911,48 @@ export const products: Product[] = [
       "Tapa de fácil apertura para llave de maniobra T",
       "Cuerpo indeformable resistente a cargas vehiculares",
     ],
+
+    featuresI18n: {
+      es: [
+        "Tapa de fácil apertura para llave de maniobra T",
+        "Cuerpo indeformable resistente a cargas vehiculares",
+      ],
+      en: [
+        "Easy-open cover for T-key operation",
+        "Deformation-resistant body for vehicle loads",
+      ],
+      pt: [
+        "Tampa de fácil abertura para chave de manobra T",
+        "Corpo indeformável resistente a cargas de veículos",
+      ],
+      zh: [
+        "便于 T 型钥匙开启的盖板",
+        "抗变形主体，可承受车辆荷载",
+      ],
+    },
     specs: [
       { label: "Dimensiones", value: "200 × 200 × 180 mm" },
       { label: "Resistencia", value: "1.500 Kg" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Dimensiones", value: "200 × 200 × 180 mm" },
+        { label: "Resistencia", value: "1.500 Kg" },
+      ],
+      en: [
+        { label: "Dimensions", value: "200 × 200 × 180 mm" },
+        { label: "Strength", value: "1.500 Kg" },
+      ],
+      pt: [
+        { label: "Dimensões", value: "200 × 200 × 180 mm" },
+        { label: "Resistência", value: "1.500 Kg" },
+      ],
+      zh: [
+        { label: "尺寸", value: "200 × 200 × 180 mm" },
+        { label: "抗压强度", value: "1.500 Kg" },
+      ],
+    },
   },
   {
     id: "c10500cs",
@@ -779,11 +991,57 @@ export const products: Product[] = [
       "Bisagra y cerradura reforzada antivandálica",
       "Apto para redes de agua nuevas o existentes",
     ],
+
+    featuresI18n: {
+      es: [
+        "Poliamida 6.6 con 30% de fibra de vidrio y aditivos UV",
+        "Bisagra y cerradura reforzada antivandálica",
+        "Apto para redes de agua nuevas o existentes",
+      ],
+      en: [
+        "Polyamide 6.6 with 30% glass fiber and UV stabilizers",
+        "Reinforced hinge and anti-vandal lock",
+        "Suitable for new or existing water networks",
+      ],
+      pt: [
+        "Poliamida 6.6 com 30% de fibra de vidro e aditivos UV",
+        "Dobradiça e fechadura reforçadas anti-vandalismo",
+        "Adequado para redes de água novas ou existentes",
+      ],
+      zh: [
+        "聚酰胺 6.6，含 30% 玻璃纤维及抗紫外线添加剂",
+        "加固铰链与防破坏锁具",
+        "适用于新建或既有供水网络",
+      ],
+    },
     specs: [
       { label: "Dimensiones", value: "505 × 161 × 360 mm" },
       { label: "Material", value: "PA 6.6 + 30% FV" },
       { label: "Presión Nominal", value: "PN 16" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Dimensiones", value: "505 × 161 × 360 mm" },
+        { label: "Material", value: "PA 6.6 + 30% FV" },
+        { label: "Presión Nominal", value: "PN 16" },
+      ],
+      en: [
+        { label: "Dimensions", value: "505 × 161 × 360 mm" },
+        { label: "Material", value: "PA 6.6 + 30% Glass Fiber" },
+        { label: "Nominal Pressure", value: "PN 16" },
+      ],
+      pt: [
+        { label: "Dimensões", value: "505 × 161 × 360 mm" },
+        { label: "Material", value: "PA 6.6 + 30% Fibra de Vidro" },
+        { label: "Pressão Nominal", value: "PN 16" },
+      ],
+      zh: [
+        { label: "尺寸", value: "505 × 161 × 360 mm" },
+        { label: "材料", value: "PA 6.6 + 30% 玻纤" },
+        { label: "公称压力", value: "PN 16" },
+      ],
+    },
   },
 
   // ── 2. ABRAZADERAS DE DERIVACIÓN ───────────────────────────────────────────
@@ -803,7 +1061,7 @@ export const products: Product[] = [
     images: [
       "/productos/catalogo/5-abrazadera_de_derivacion/5-abrazadera_de_derivacion_1.jpg",
       "/productos/catalogo/5-abrazadera_de_derivacion/5-abrazadera_de_derivacion_2.jpg",
-      "/productos/Abrazadera de Derivacion - Frente.jpg.jpeg",
+      "/productos/fotos/abrazadera-derivacion-frente.jpg",
       "/productos/catalogo/5-abrazadera_de_derivacion/5-abrazadera_de_derivacion_3.jpg",
     ],
     name: "Abrazadera de Derivación Estándar",
@@ -825,12 +1083,59 @@ export const products: Product[] = [
       "Bulonería de acero zincado de alta resistencia mecánica",
       "Junta elastomérica con labio de estanqueidad autoajustable",
     ],
+
+    featuresI18n: {
+      es: [
+        "Homologada por prestatarias de agua",
+        "Bulonería de acero zincado de alta resistencia mecánica",
+        "Junta elastomérica con labio de estanqueidad autoajustable",
+      ],
+      en: [
+        "Approved by water utilities",
+        "High-strength galvanized steel bolts",
+        "Elastomeric gasket with self-adjusting sealing lip",
+      ],
+      pt: [
+        "Homologada por concessionárias de água",
+        "Parafusos de aço zincado de alta resistência mecânica",
+        "Junta elastomérica com lábio de vedação autoajustável",
+      ],
+      zh: [
+        "获得供水机构认证",
+        "高强度镀锌钢制紧固件",
+        "弹性密封垫，带自调式密封唇",
+      ],
+    },
     specs: [
-      { label: "Diámetros Caño", value: "50mm a 160mm" },
       { label: "Salida Roscada", value: "1/2\", 3/4\", 1\" BSP" },
       { label: "Material", value: "Polipropileno Técnico + Inox/Zinc" },
       { label: "Presión de Trabajo", value: "PN 16 bar" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Salida Roscada", value: "1/2\", 3/4\", 1\" BSP" },
+        { label: "Material", value: "Polipropileno Técnico + Inox/Zinc" },
+        { label: "Presión de Trabajo", value: "PN 16 bar" },
+      ],
+      en: [
+        { label: "Pipe Diameters", value: "50mm to 160mm" },
+        { label: "Threaded Outlet", value: "1/2\", 3/4\", 1\" BSP" },
+        { label: "Material", value: "Technical Polypropylene + Stainless/Galvanized Steel" },
+        { label: "Working Pressure", value: "PN 16 bar" },
+      ],
+      pt: [
+        { label: "Saída Rosqueada", value: "1/2\", 3/4\", 1\" BSP" },
+        { label: "Material", value: "Polipropileno Técnico + Inox/Zinco" },
+        { label: "Pressão de Trabalho", value: "PN 16 bar" },
+      ],
+      zh: [
+        { label: "管径", value: "50mm 至 160mm" },
+        { label: "螺纹出口", value: "1/2\"、3/4\"、1\" BSP" },
+        { label: "材料", value: "工程聚丙烯 + 不锈钢/镀锌" },
+        { label: "工作压力", value: "PN 16 bar" },
+      ],
+    },
   },
   {
     id: "abd-inserto",
@@ -845,8 +1150,7 @@ export const products: Product[] = [
     familyColor: "#0284c7",
     tags: ["homologado", "inserto", "doble_bulon"],
     images: [
-      "/productos/catalogo/5-abrazadera_de_derivacion/5-abrazadera_de_derivacion_2.jpg",
-      "/productos/abrazadera Inserto.jpg",
+      "/productos/fotos/abrazadera-derivacion-inserto-hd.jpg",
     ],
     name: "Abrazadera de Derivación con Inserto",
     description: "Abrazadera con inserto roscado metálico para conexiones de alta exigencia mecánica y prevención de desgaste en la rosca.",
@@ -867,11 +1171,54 @@ export const products: Product[] = [
       "Garantía total de estanqueidad bajo presiones cíclicas",
       "Bulonería tratada contra la corrosión galvánica",
     ],
+
+    featuresI18n: {
+      es: [
+        "Inserto reforzado integrado en la inyección",
+        "Garantía total de estanqueidad bajo presiones cíclicas",
+        "Bulonería tratada contra la corrosión galvánica",
+      ],
+      en: [
+        "Reinforced insert integrally molded in",
+        "Complete sealing under cyclic pressure",
+        "Bolts treated against galvanic corrosion",
+      ],
+      pt: [
+        "Inserto reforçado integrado na injeção",
+        "Garantia total de vedação sob pressões cíclicas",
+        "Parafusos tratados contra corrosão galvânica",
+      ],
+      zh: [
+        "注塑一体成型加固嵌件",
+        "循环压力下完全密封",
+        "紧固件经电化学腐蚀防护处理",
+      ],
+    },
     specs: [
-      { label: "Diámetros", value: "63mm a 160mm" },
       { label: "Inserto", value: "Bronce / Latón Sanitario" },
       { label: "Presión", value: "PN 16 bar" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Inserto", value: "Bronce / Latón Sanitario" },
+        { label: "Presión", value: "PN 16 bar" },
+      ],
+      en: [
+        { label: "Diameters", value: "63mm to 160mm" },
+        { label: "Insert", value: "Sanitary Bronze / Brass" },
+        { label: "Pressure", value: "PN 16 bar" },
+      ],
+      pt: [
+        { label: "Inserto", value: "Bronze / Latão Sanitário" },
+        { label: "Pressão", value: "PN 16 bar" },
+      ],
+      zh: [
+        { label: "直径", value: "63mm 至 160mm" },
+        { label: "嵌件", value: "卫生级青铜/黄铜" },
+        { label: "压力", value: "PN 16 bar" },
+      ],
+    },
   },
   {
     id: "abd-racor-bronce",
@@ -890,8 +1237,7 @@ export const products: Product[] = [
     // corresponde a este producto (racor de bronce sobre abrazadera estándar).
     technicalSheet: "/fichas/ficha-tecnica-abrazadera-derivacion-abs-estandar-con-racord-bronce.pdf",
     images: [
-      "/productos/catalogo/5-abrazadera_de_derivacion/5-abrazadera_de_derivacion_3.jpg",
-      "/productos/Abrazadera Estandar + Racord Bronce.jpg.jpeg",
+      "/productos/fotos/abrazadera-derivacion-racor-bronce-hd.jpg",
     ],
     name: "Abrazadera con Racor de Bronce",
     description: "Abrazadera de derivación con racor de acople rápido en bronce sanitario incorporado para caños de polietileno PEAD.",
@@ -912,140 +1258,416 @@ export const products: Product[] = [
       "Elimina accesorios intermediarios reduciendo puntos potenciales de fuga",
       "Homologada por prestatarias para pliegos de agua potable",
     ],
+
+    featuresI18n: {
+      es: [
+        "Racor de bronce sanitario para acople directo a caño de 20 o 25 mm",
+        "Elimina accesorios intermediarios reduciendo puntos potenciales de fuga",
+        "Homologada por prestatarias para pliegos de agua potable",
+      ],
+      en: [
+        "Sanitary brass fitting for direct connection to 20 or 25 mm pipe",
+        "Eliminates intermediate fittings, reducing potential leak points",
+        "Utility-approved for drinking water tender specifications",
+      ],
+      pt: [
+        "Conexão de latão sanitário para acoplamento direto a tubo de 20 ou 25 mm",
+        "Elimina acessórios intermediários, reduzindo pontos potenciais de vazamento",
+        "Homologada por concessionárias para editais de água potável",
+      ],
+      zh: [
+        "卫生级黄铜接头，可直接连接 20 或 25 mm 管道",
+        "无需中间配件，减少潜在泄漏点",
+        "获供水机构认证，符合饮用水招标文件要求",
+      ],
+    },
     specs: [
-      { label: "Diámetros Caño", value: "63mm a 160mm" },
       { label: "Salida", value: "Racor Bronce para PEAD 20 / 25 mm" },
       { label: "Norma", value: "IRAM / ISO 9001" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Salida", value: "Racor Bronce para PEAD 20 / 25 mm" },
+        { label: "Norma", value: "IRAM / ISO 9001" },
+      ],
+      en: [
+        { label: "Pipe Diameters", value: "63mm to 160mm" },
+        { label: "Outlet", value: "Brass Fitting for PE 20 / 25 mm" },
+        { label: "Standard", value: "IRAM / ISO 9001" },
+      ],
+      pt: [
+        { label: "Saída", value: "Conexão de Latão para PEAD 20 / 25 mm" },
+        { label: "Norma", value: "IRAM / ISO 9001" },
+      ],
+      zh: [
+        { label: "管径", value: "63mm 至 160mm" },
+        { label: "出口", value: "黄铜接头，适用于 PE 20 / 25 mm" },
+        { label: "标准", value: "IRAM / ISO 9001" },
+      ],
+    },
   },
 
-  // ── 3. ABRAZADERAS DE REPARACIÓN (1 BANDA) ──────────────────────────────────
+  // ── 3. ABRAZADERAS DE REPARACIÓN ────────────────────────────────────────────
   {
-    id: "rep-1b-45-55",
-    slug: "abrazadera-reparacion-1b-45-55",
-    code: "REP-1B-4555",
+    id: "rep-1b",
+    slug: "abrazadera-reparacion-1-banda",
+    code: "REP-1B",
     categoryId: "abrazaderas-reparacion",
     homologado: true,
     isNew: false,
     inStock: true,
-    sizeInfo: "Rango: 45 - 55 mm | Largo: 191 mm",
-    diameter: "45mm a 55mm",
+    sizeInfo: "Según diámetro de cañería | 1 Banda",
+    diameter: "Consultar rango disponible",
     familyColor: "#0d9488",
     tags: ["homologado", "acero_inox", "alta_presion"],
     technicalSheet: "/fichas/ficha-tecnica-abrazadera-reparacion.pdf",
     images: [
-      "/productos/catalogo/1-_abrazaderas_de_reparacion/45-55_largo_191_1.jpg",
-      "/productos/Abrazadera de Reparación 1 Banda.jpg.jpeg",
+      "/productos/fotos/abrazadera-reparacion-1-banda.jpg",
     ],
-    name: "Abrazadera de Reparación 1 Banda (45-55 mm)",
-    description: "Abrazadera de acero inoxidable AISI 304 de 1 banda para reparación definitiva de fugas en cañerías de 45 a 55 mm.",
+    name: "Abrazadera de Reparación 1 Banda",
+    description: "Abrazadera de reparación de 1 banda en acero inoxidable para sellado rápido y definitivo de fugas en cañerías. Disponible en distintos rangos de diámetro según aplicación.",
     nameI18n: {
-      es: "Abrazadera de Reparación 1 Banda (45-55 mm)",
-      en: "Single Band Repair Clamp (45-55 mm)",
-      pt: "Abraçadeira de Reparação 1 Banda (45-55 mm)",
-      zh: "单带不锈钢修补抱箍 (45-55 mm)",
+      es: "Abrazadera de Reparación 1 Banda",
+      en: "Single Band Repair Clamp",
+      pt: "Abraçadeira de Reparação 1 Banda",
+      zh: "单带修补抱箍",
     },
     descriptionI18n: {
-      es: "Abrazadera de acero inoxidable AISI 304 de 1 banda para reparación definitiva de fugas en cañerías de 45 a 55 mm.",
-      en: "Single-band AISI 304 stainless steel clamp for permanent leak repairs on 45-55 mm pipes.",
-      pt: "Abraçadeira de aço inox AISI 304 de 1 banda para reparo definitivo de vazamentos em tubos de 45 a 55 mm.",
-      zh: "AISI 304 不锈钢单带修补抱箍，用于 45-55 mm 管道渗漏爆裂的快速永久密封修复。",
+      es: "Abrazadera de reparación de 1 banda en acero inoxidable para sellado rápido y definitivo de fugas en cañerías. Disponible en distintos rangos de diámetro según aplicación.",
+      en: "Single-band stainless steel repair clamp for fast, permanent sealing of pipe leaks. Available in different diameter ranges depending on application.",
+      pt: "Abraçadeira de reparação de 1 banda em aço inoxidável para vedação rápida e definitiva de vazamentos em tubulações. Disponível em diferentes faixas de diâmetro conforme a aplicação.",
+      zh: "单带不锈钢修补抱箍，用于管道渗漏的快速永久密封。可按应用提供不同直径范围。",
     },
     features: [
-      "Banda continua en Acero Inoxidable AISI 304 de alta ductilidad",
-      "Guarnición de goma NBR gofrada con cuadrícula de alta compresión",
-      "Puente de cierre de acero inoxidable soldado por arco",
+      "Banda en acero inoxidable AISI 304 de alta resistencia",
+      "Guarnición de goma NBR apta para agua potable",
+      "Instalación rápida sin necesidad de cortar el servicio",
     ],
+    featuresI18n: {
+      es: [
+        "Banda en acero inoxidable AISI 304 de alta resistencia",
+        "Guarnición de goma NBR apta para agua potable",
+        "Instalación rápida sin necesidad de cortar el servicio",
+      ],
+      en: [
+        "High-strength AISI 304 stainless steel band",
+        "NBR rubber gasket suitable for drinking water",
+        "Quick installation without shutting off service",
+      ],
+      pt: [
+        "Banda em aço inoxidável AISI 304 de alta resistência",
+        "Guarnição de borracha NBR apta para água potável",
+        "Instalação rápida sem necessidade de cortar o serviço",
+      ],
+      zh: [
+        "高强度 AISI 304 不锈钢带",
+        "适用于饮用水的 NBR 橡胶密封垫",
+        "安装快捷，无需停水",
+      ],
+    },
     specs: [
-      { label: "Rango de Diámetro", value: "45 a 55 mm" },
-      { label: "Longitud", value: "191 mm" },
+      { label: "Tipo", value: "1 Banda" },
       { label: "Material Banda", value: "Acero Inoxidable AISI 304" },
-      { label: "Guarnición", value: "Goma NBR Apta Agua Potable" },
+      { label: "Guarnición", value: "Goma NBR apta para agua potable" },
+      { label: "Aplicación", value: "Reparación de fugas en cañerías" },
     ],
+    specsI18n: {
+      es: [
+        { label: "Tipo", value: "1 Banda" },
+        { label: "Material Banda", value: "Acero Inoxidable AISI 304" },
+        { label: "Guarnición", value: "Goma NBR apta para agua potable" },
+        { label: "Aplicación", value: "Reparación de fugas en cañerías" },
+      ],
+      en: [
+        { label: "Type", value: "1 Band" },
+        { label: "Band Material", value: "AISI 304 Stainless Steel" },
+        { label: "Gasket", value: "NBR rubber suitable for drinking water" },
+        { label: "Application", value: "Pipe leak repair" },
+      ],
+      pt: [
+        { label: "Tipo", value: "1 Banda" },
+        { label: "Material da Banda", value: "Aço Inoxidável AISI 304" },
+        { label: "Guarnição", value: "Borracha NBR apta para água potável" },
+        { label: "Aplicação", value: "Reparo de vazamentos em tubulações" },
+      ],
+      zh: [
+        { label: "类型", value: "1 条带" },
+        { label: "带材", value: "AISI 304 不锈钢" },
+        { label: "密封垫", value: "适用于饮用水的 NBR 橡胶" },
+        { label: "应用", value: "管道渗漏修补" },
+      ],
+    },
   },
   {
-    id: "rep-1b-150-165",
-    slug: "abrazadera-reparacion-1b-150-165",
-    code: "REP-1B-150165",
+    id: "rep-2b",
+    slug: "abrazadera-reparacion-2-bandas",
+    code: "REP-2B",
     categoryId: "abrazaderas-reparacion",
     homologado: true,
     isNew: false,
     inStock: true,
-    sizeInfo: "Rango: 150 - 165 mm | Largo: 191 mm",
-    diameter: "150mm a 165mm",
+    sizeInfo: "Según diámetro de cañería | 2 Bandas",
+    diameter: "Consultar rango disponible",
     familyColor: "#0d9488",
     tags: ["homologado", "acero_inox", "alta_presion"],
     technicalSheet: "/fichas/ficha-tecnica-abrazadera-reparacion.pdf",
     images: [
-      "/productos/catalogo/1-_abrazaderas_de_reparacion/150-165_largo_191_1.jpg",
-      "/productos/catalogo/1-_abrazaderas_de_reparacion/150-165_largo_191_2.jpg",
-      "/productos/catalogo/1-_abrazaderas_de_reparacion/abrazaderas_de_reparacion.jpeg",
+      "/productos/fotos/abrazadera-reparacion-2-bandas.jpg",
     ],
-    name: "Abrazadera de Reparación 1 Banda (150-165 mm)",
-    description: "Abrazadera de acero inoxidable de 1 banda para cañerías de 150 a 165 mm de diámetro. Apta para agua potable y saneamiento.",
+    name: "Abrazadera de Reparación 2 Bandas",
+    description: "Abrazadera de reparación de 2 bandas para mayor cobertura y ajuste en cañerías. Indicada para reparaciones donde se requiere mayor ancho de sellado.",
     nameI18n: {
-      es: "Abrazadera de Reparación 1 Banda (150-165 mm)",
-      en: "Single Band Repair Clamp (150-165 mm)",
-      pt: "Abraçadeira de Reparação 1 Banda (150-165 mm)",
-      zh: "单带不锈钢修补抱箍 (150-165 mm)",
+      es: "Abrazadera de Reparación 2 Bandas",
+      en: "Double Band Repair Clamp",
+      pt: "Abraçadeira de Reparação 2 Bandas",
+      zh: "双带修补抱箍",
     },
     descriptionI18n: {
-      es: "Abrazadera de acero inoxidable de 1 banda para cañerías de 150 a 165 mm de diámetro. Apta para agua potable y saneamiento.",
-      en: "Single-band stainless steel clamp for 150-165 mm diameter pipes. Suitable for drinking water and wastewater lines.",
-      pt: "Abraçadeira de aço inox de 1 banda para tubulações de 150 a 165 mm. Própria para água potável e efluentes.",
-      zh: "适用于 150-165 mm 外径管道的不锈钢修补抱箍，适用于给排水管网。",
+      es: "Abrazadera de reparación de 2 bandas para mayor cobertura y ajuste en cañerías. Indicada para reparaciones donde se requiere mayor ancho de sellado.",
+      en: "Double-band repair clamp providing wider coverage and secure fit on pipes. Suitable for repairs requiring a larger sealing width.",
+      pt: "Abraçadeira de reparação de 2 bandas para maior cobertura e ajuste em tubulações. Indicada para reparos que exigem maior largura de vedação.",
+      zh: "双带修补抱箍，提供更宽的覆盖和更稳固的贴合，适用于需要更大密封宽度的修补。",
     },
     features: [
-      "Acero Inox AISI 304 con bulones de alta resistencia tratados con teflón",
-      "Sellado hidrostático inmediato sin necesidad de cortar el suministro",
+      "Estructura de 2 bandas para mayor rango de cobertura",
+      "Bandas en acero inoxidable AISI 304",
+      "Guarnición de goma NBR apta para agua potable",
     ],
+    featuresI18n: {
+      es: [
+        "Estructura de 2 bandas para mayor rango de cobertura",
+        "Bandas en acero inoxidable AISI 304",
+        "Guarnición de goma NBR apta para agua potable",
+      ],
+      en: [
+        "Two-band structure for wider coverage range",
+        "AISI 304 stainless steel bands",
+        "NBR rubber gasket suitable for drinking water",
+      ],
+      pt: [
+        "Estrutura de 2 bandas para maior faixa de cobertura",
+        "Bandas em aço inoxidável AISI 304",
+        "Guarnição de borracha NBR apta para água potável",
+      ],
+      zh: [
+        "双带结构，覆盖范围更广",
+        "AISI 304 不锈钢带",
+        "适用于饮用水的 NBR 橡胶密封垫",
+      ],
+    },
     specs: [
-      { label: "Rango", value: "150 a 165 mm" },
-      { label: "Largo", value: "191 mm" },
-      { label: "Presión Nominal", value: "16 bar" },
+      { label: "Tipo", value: "2 Bandas" },
+      { label: "Material Banda", value: "Acero Inoxidable AISI 304" },
+      { label: "Guarnición", value: "Goma NBR apta para agua potable" },
+      { label: "Aplicación", value: "Reparación de fugas con mayor cobertura" },
     ],
+    specsI18n: {
+      es: [
+        { label: "Tipo", value: "2 Bandas" },
+        { label: "Material Banda", value: "Acero Inoxidable AISI 304" },
+        { label: "Guarnición", value: "Goma NBR apta para agua potable" },
+        { label: "Aplicación", value: "Reparación de fugas con mayor cobertura" },
+      ],
+      en: [
+        { label: "Type", value: "2 Bands" },
+        { label: "Band Material", value: "AISI 304 Stainless Steel" },
+        { label: "Gasket", value: "NBR rubber suitable for drinking water" },
+        { label: "Application", value: "Leak repair with wider coverage" },
+      ],
+      pt: [
+        { label: "Tipo", value: "2 Bandas" },
+        { label: "Material da Banda", value: "Aço Inoxidável AISI 304" },
+        { label: "Guarnição", value: "Borracha NBR apta para água potável" },
+        { label: "Aplicação", value: "Reparo de vazamentos com maior cobertura" },
+      ],
+      zh: [
+        { label: "类型", value: "2 条带" },
+        { label: "带材", value: "AISI 304 不锈钢" },
+        { label: "密封垫", value: "适用于饮用水的 NBR 橡胶" },
+        { label: "应用", value: "更大覆盖面的渗漏修补" },
+      ],
+    },
   },
   {
-    id: "rep-2b-300",
-    slug: "abrazadera-reparacion-2b-300",
-    code: "REP-2B-300",
+    id: "rep-3b",
+    slug: "abrazadera-reparacion-3-bandas",
+    code: "REP-3B",
     categoryId: "abrazaderas-reparacion",
     homologado: true,
-    isNew: true,
+    isNew: false,
     inStock: true,
-    sizeInfo: "Rango: 290 - 315 mm | 2 Bandas",
-    diameter: "290mm a 315mm",
+    sizeInfo: "Según diámetro de cañería | 3 Bandas",
+    diameter: "Consultar rango disponible",
     familyColor: "#0d9488",
     tags: ["homologado", "acero_inox", "alta_presion"],
     technicalSheet: "/fichas/ficha-tecnica-abrazadera-reparacion.pdf",
     images: [
-      "/productos/catalogo/21-_ab_reparacion/2-300.jpeg",
-      "/productos/catalogo/21-_ab_reparacion/1_-_150_1.jpg",
+      "/productos/fotos/abrazadera-reparacion-3-bandas.jpg",
     ],
-    name: "Abrazadera de Reparación 2 Bandas DN300",
-    description: "Abrazadera de reparación de doble banda para cañerías troncales de gran diámetro (290 a 315 mm) bajo presiones de servicio elevadas.",
+    name: "Abrazadera de Reparación 3 Bandas",
+    description: "Abrazadera de reparación de 3 bandas para intervenciones que requieren amplia superficie de sellado y mayor estabilidad sobre la cañería.",
     nameI18n: {
-      es: "Abrazadera de Reparación 2 Bandas DN300",
-      en: "Double Band Repair Clamp DN300",
-      pt: "Abraçadeira de Reparação 2 Bandas DN300",
-      zh: "双带大口径修补抱箍 DN300",
+      es: "Abrazadera de Reparación 3 Bandas",
+      en: "Triple Band Repair Clamp",
+      pt: "Abraçadeira de Reparação 3 Bandas",
+      zh: "三带修补抱箍",
     },
     descriptionI18n: {
-      es: "Abrazadera de reparación de doble banda para cañerías troncales de gran diámetro (290 a 315 mm) bajo presiones de servicio elevadas.",
-      en: "Double-band repair clamp for large diameter trunk mains (290-315 mm) under elevated operating pressures.",
-      pt: "Abraçadeira de dupla banda para adutoras e tubulações de grande diâmetro (290 a 315 mm) sob alta pressão.",
-      zh: "用于 290-315 mm 主干供水大管径管道的双带修补抱箍，耐受高负荷工况。",
+      es: "Abrazadera de reparación de 3 bandas para intervenciones que requieren amplia superficie de sellado y mayor estabilidad sobre la cañería.",
+      en: "Triple-band repair clamp for interventions requiring a wide sealing surface and greater stability on the pipe.",
+      pt: "Abraçadeira de reparação de 3 bandas para intervenções que exigem ampla superfície de vedação e maior estabilidade sobre a tubulação.",
+      zh: "三带修补抱箍，适用于需要大面积密封和更高管道稳定性的修补作业。",
     },
     features: [
-      "Estructura de 2 bandas para mayor amplitud de rango y facilidad de montaje en zanja",
-      "Empalme continuo de goma con alma metálica vulcanizada",
-      "Bulonería zincada / inox con tuercas autoblocantes",
+      "Estructura de 3 bandas para amplia superficie de sellado",
+      "Bandas en acero inoxidable AISI 304",
+      "Guarnición de goma NBR apta para agua potable",
     ],
+    featuresI18n: {
+      es: [
+        "Estructura de 3 bandas para amplia superficie de sellado",
+        "Bandas en acero inoxidable AISI 304",
+        "Guarnición de goma NBR apta para agua potable",
+      ],
+      en: [
+        "Three-band structure for wide sealing surface",
+        "AISI 304 stainless steel bands",
+        "NBR rubber gasket suitable for drinking water",
+      ],
+      pt: [
+        "Estrutura de 3 bandas para ampla superfície de vedação",
+        "Bandas em aço inoxidável AISI 304",
+        "Guarnição de borracha NBR apta para água potável",
+      ],
+      zh: [
+        "三带结构，密封面积大",
+        "AISI 304 不锈钢带",
+        "适用于饮用水的 NBR 橡胶密封垫",
+      ],
+    },
     specs: [
-      { label: "Diámetro", value: "290 a 315 mm" },
-      { label: "Bandas", value: "2 Bandas AISI 304" },
-      { label: "Presión Máxima", value: "16 bar" },
+      { label: "Tipo", value: "3 Bandas" },
+      { label: "Material Banda", value: "Acero Inoxidable AISI 304" },
+      { label: "Guarnición", value: "Goma NBR apta para agua potable" },
+      { label: "Aplicación", value: "Reparación con amplia superficie de sellado" },
     ],
+    specsI18n: {
+      es: [
+        { label: "Tipo", value: "3 Bandas" },
+        { label: "Material Banda", value: "Acero Inoxidable AISI 304" },
+        { label: "Guarnición", value: "Goma NBR apta para agua potable" },
+        { label: "Aplicación", value: "Reparación con amplia superficie de sellado" },
+      ],
+      en: [
+        { label: "Type", value: "3 Bands" },
+        { label: "Band Material", value: "AISI 304 Stainless Steel" },
+        { label: "Gasket", value: "NBR rubber suitable for drinking water" },
+        { label: "Application", value: "Repair with wide sealing surface" },
+      ],
+      pt: [
+        { label: "Tipo", value: "3 Bandas" },
+        { label: "Material da Banda", value: "Aço Inoxidável AISI 304" },
+        { label: "Guarnição", value: "Borracha NBR apta para água potável" },
+        { label: "Aplicação", value: "Reparo com ampla superfície de vedação" },
+      ],
+      zh: [
+        { label: "类型", value: "3 条带" },
+        { label: "带材", value: "AISI 304 不锈钢" },
+        { label: "密封垫", value: "适用于饮用水的 NBR 橡胶" },
+        { label: "应用", value: "大面积密封修补" },
+      ],
+    },
+  },
+  {
+    id: "rep-4b",
+    slug: "abrazadera-reparacion-4-bandas",
+    code: "REP-4B",
+    categoryId: "abrazaderas-reparacion",
+    homologado: true,
+    isNew: false,
+    inStock: true,
+    sizeInfo: "Según diámetro de cañería | 4 Bandas",
+    diameter: "Consultar rango disponible",
+    familyColor: "#0d9488",
+    tags: ["homologado", "acero_inox", "alta_presion"],
+    technicalSheet: "/fichas/ficha-tecnica-abrazadera-reparacion.pdf",
+    images: [
+      "/productos/fotos/abrazadera-reparacion-4-bandas.jpg",
+    ],
+    name: "Abrazadera de Reparación 4 Bandas",
+    description: "Abrazadera de reparación de 4 bandas para máxima cobertura y contención en reparaciones de mayor exigencia sobre cañerías de gran diámetro.",
+    nameI18n: {
+      es: "Abrazadera de Reparación 4 Bandas",
+      en: "Four Band Repair Clamp",
+      pt: "Abraçadeira de Reparação 4 Bandas",
+      zh: "四带修补抱箍",
+    },
+    descriptionI18n: {
+      es: "Abrazadera de reparación de 4 bandas para máxima cobertura y contención en reparaciones de mayor exigencia sobre cañerías de gran diámetro.",
+      en: "Four-band repair clamp for maximum coverage and containment in demanding repairs on large-diameter pipes.",
+      pt: "Abraçadeira de reparação de 4 bandas para máxima cobertura e contenção em reparos de maior exigência em tubulações de grande diâmetro.",
+      zh: "四带修补抱箍，为大口径管道的高要求修补提供最大覆盖和密封能力。",
+    },
+    features: [
+      "Estructura de 4 bandas para máxima cobertura de sellado",
+      "Bandas en acero inoxidable AISI 304",
+      "Guarnición de goma NBR apta para agua potable",
+    ],
+    featuresI18n: {
+      es: [
+        "Estructura de 4 bandas para máxima cobertura de sellado",
+        "Bandas en acero inoxidable AISI 304",
+        "Guarnición de goma NBR apta para agua potable",
+      ],
+      en: [
+        "Four-band structure for maximum sealing coverage",
+        "AISI 304 stainless steel bands",
+        "NBR rubber gasket suitable for drinking water",
+      ],
+      pt: [
+        "Estrutura de 4 bandas para máxima cobertura de vedação",
+        "Bandas em aço inoxidável AISI 304",
+        "Guarnição de borracha NBR apta para água potável",
+      ],
+      zh: [
+        "四带结构，提供最大密封覆盖",
+        "AISI 304 不锈钢带",
+        "适用于饮用水的 NBR 橡胶密封垫",
+      ],
+    },
+    specs: [
+      { label: "Tipo", value: "4 Bandas" },
+      { label: "Material Banda", value: "Acero Inoxidable AISI 304" },
+      { label: "Guarnición", value: "Goma NBR apta para agua potable" },
+      { label: "Aplicación", value: "Reparación de gran cobertura en cañerías" },
+    ],
+    specsI18n: {
+      es: [
+        { label: "Tipo", value: "4 Bandas" },
+        { label: "Material Banda", value: "Acero Inoxidable AISI 304" },
+        { label: "Guarnición", value: "Goma NBR apta para agua potable" },
+        { label: "Aplicación", value: "Reparación de gran cobertura en cañerías" },
+      ],
+      en: [
+        { label: "Type", value: "4 Bands" },
+        { label: "Band Material", value: "AISI 304 Stainless Steel" },
+        { label: "Gasket", value: "NBR rubber suitable for drinking water" },
+        { label: "Application", value: "Large-coverage pipe repair" },
+      ],
+      pt: [
+        { label: "Tipo", value: "4 Bandas" },
+        { label: "Material da Banda", value: "Aço Inoxidável AISI 304" },
+        { label: "Guarnição", value: "Borracha NBR apta para água potável" },
+        { label: "Aplicação", value: "Reparo de grande cobertura em tubulações" },
+      ],
+      zh: [
+        { label: "类型", value: "4 条带" },
+        { label: "带材", value: "AISI 304 不锈钢" },
+        { label: "密封垫", value: "适用于饮用水的 NBR 橡胶" },
+        { label: "应用", value: "大覆盖面管道修补" },
+      ],
+    },
   },
 
   // ── 4. TIL - TOMA INTRADOMICILIARIA DE LÍNEA ────────────────────────────────
@@ -1082,12 +1704,57 @@ export const products: Product[] = [
       "Llave de corte esférica de paso total en polímero técnico",
       "Cuerpo de alta tenacidad con excelente comportamiento mecánico",
     ],
+
+    featuresI18n: {
+      es: [
+        "Homologado por las principales empresas prestatarias",
+        "Llave de corte esférica de paso total en polímero técnico",
+        "Cuerpo de alta tenacidad con excelente comportamiento mecánico",
+      ],
+      en: [
+        "Approved by major utility companies",
+        "Full-bore ball shut-off valve in technical polymer",
+        "High-toughness body with excellent mechanical performance",
+      ],
+      pt: [
+        "Homologado pelas principais empresas concessionárias",
+        "Válvula de fechamento esférica de passagem total em polímero técnico",
+        "Corpo de alta tenacidade com excelente desempenho mecânico",
+      ],
+      zh: [
+        "获得主要公用事业公司认证",
+        "工程塑料全通径球形截止阀",
+        "高韧性主体，机械性能优异",
+      ],
+    },
     specs: [
-      { label: "Diámetro Nominal", value: "DN110" },
       { label: "Válvula", value: "Paso Total Esférica Integrada" },
       { label: "Material", value: "Polipropileno Copolímero Virgen" },
       { label: "Presión de Servicio", value: "PN 16 bar" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Válvula", value: "Paso Total Esférica Integrada" },
+        { label: "Material", value: "Polipropileno Copolímero Virgen" },
+        { label: "Presión de Servicio", value: "PN 16 bar" },
+      ],
+      en: [
+        { label: "Valve", value: "Integrated Full-Bore Ball Valve" },
+        { label: "Material", value: "Virgin Copolymer Polypropylene" },
+        { label: "Service Pressure", value: "PN 16 bar" },
+      ],
+      pt: [
+        { label: "Válvula", value: "Esférica Integrada de Passagem Total" },
+        { label: "Material", value: "Polipropileno Copolímero Virgem" },
+        { label: "Pressão de Serviço", value: "PN 16 bar" },
+      ],
+      zh: [
+        { label: "阀门", value: "一体式全通径球阀" },
+        { label: "材料", value: "原生共聚聚丙烯" },
+        { label: "使用压力", value: "PN 16 bar" },
+      ],
+    },
   },
 
   // ── 5. CINCHAS DE ACERO INOXIDABLE ─────────────────────────────────────────
@@ -1127,11 +1794,57 @@ export const products: Product[] = [
       "Mecanismo de tracción sin deformación ni aflojamiento",
       "Inmune a la corrosión en suelos agresivos y húmedos",
     ],
+
+    featuresI18n: {
+      es: [
+        "Banda y herrajes en Acero Inoxidable AISI 304 de alta resistencia",
+        "Mecanismo de tracción sin deformación ni aflojamiento",
+        "Inmune a la corrosión en suelos agresivos y húmedos",
+      ],
+      en: [
+        "Band and fittings in high-strength AISI 304 stainless steel",
+        "Tightening mechanism with no deformation or loosening",
+        "Immune to corrosion in aggressive and wet soils",
+      ],
+      pt: [
+        "Banda e ferragens em Aço Inoxidável AISI 304 de alta resistência",
+        "Mecanismo de tração sem deformação nem afrouxamento",
+        "Imune à corrosão em solos agressivos e úmidos",
+      ],
+      zh: [
+        "高强度 AISI 304 不锈钢带及配件",
+        "紧固机构不变形、不松动",
+        "在腐蚀性及潮湿土壤中不生锈",
+      ],
+    },
     specs: [
       { label: "Diámetro", value: "DN100 (rango adaptable)" },
       { label: "Material", value: "Acero Inoxidable AISI 304" },
       { label: "Norma", value: "IRAM / ISO 9001" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Diámetro", value: "DN100 (rango adaptable)" },
+        { label: "Material", value: "Acero Inoxidable AISI 304" },
+        { label: "Norma", value: "IRAM / ISO 9001" },
+      ],
+      en: [
+        { label: "Diameter", value: "DN100 (adaptable range)" },
+        { label: "Material", value: "AISI 304 Stainless Steel" },
+        { label: "Standard", value: "IRAM / ISO 9001" },
+      ],
+      pt: [
+        { label: "Diâmetro", value: "DN100 (faixa adaptável)" },
+        { label: "Material", value: "Aço Inox AISI 304" },
+        { label: "Norma", value: "IRAM / ISO 9001" },
+      ],
+      zh: [
+        { label: "直径", value: "DN100（可调范围）" },
+        { label: "材料", value: "AISI 304 不锈钢" },
+        { label: "标准", value: "IRAM / ISO 9001" },
+      ],
+    },
   },
 
   // ── 6. CEPOS DE CORTE Y SEGURIDAD ──────────────────────────────────────────
@@ -1173,11 +1886,57 @@ export const products: Product[] = [
       "Cuerpo indeformable resistente al impacto y a herramientas de forzado",
       "Cerradura codificada de alta seguridad",
     ],
+
+    featuresI18n: {
+      es: [
+        "Homologado por los principales entes de agua y saneamiento",
+        "Cuerpo indeformable resistente al impacto y a herramientas de forzado",
+        "Cerradura codificada de alta seguridad",
+      ],
+      en: [
+        "Approved by leading water and sanitation authorities",
+        "Deformation-resistant body against impact and prying tools",
+        "High-security coded lock",
+      ],
+      pt: [
+        "Homologado pelos principais órgãos de água e saneamento",
+        "Corpo indeformável resistente a impacto e ferramentas de arrombamento",
+        "Fechadura codificada de alta segurança",
+      ],
+      zh: [
+        "获得主要供水与排污机构认证",
+        "抗变形主体，抵御冲击及撬压工具",
+        "高安全性编码锁",
+      ],
+    },
     specs: [
       { label: "Aplicación", value: "Corte / Restricción de Medidor" },
       { label: "Diámetros", value: "DN15, DN20, DN25" },
       { label: "Material", value: "Tecnopolímero de Alto Impacto" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Aplicación", value: "Corte / Restricción de Medidor" },
+        { label: "Diámetros", value: "DN15, DN20, DN25" },
+        { label: "Material", value: "Tecnopolímero de Alto Impacto" },
+      ],
+      en: [
+        { label: "Application", value: "Meter Shut-off / Restriction" },
+        { label: "Diameters", value: "DN15, DN20, DN25" },
+        { label: "Material", value: "High-Impact Technical Polymer" },
+      ],
+      pt: [
+        { label: "Aplicação", value: "Corte / Restrição de Hidrômetro" },
+        { label: "Diâmetros", value: "DN15, DN20, DN25" },
+        { label: "Material", value: "Tecnopolímero de Alto Impacto" },
+      ],
+      zh: [
+        { label: "应用", value: "水表切断/限流" },
+        { label: "直径", value: "DN15, DN20, DN25" },
+        { label: "材料", value: "高冲击工程塑料" },
+      ],
+    },
   },
 
   // ── 7. COLLAR TOMA EN CARGA ────────────────────────────────────────────────
@@ -1218,11 +1977,54 @@ export const products: Product[] = [
       "Sellado perimetral reforzado para presiones de hasta 16 bar",
       "Facilidad de montaje con bulonería de alta resistencia",
     ],
+
+    featuresI18n: {
+      es: [
+        "Apto para máquinas perforadoras de toma en carga estándar",
+        "Sellado perimetral reforzado para presiones de hasta 16 bar",
+        "Facilidad de montaje con bulonería de alta resistencia",
+      ],
+      en: [
+        "Compatible with standard hot-tapping machines",
+        "Reinforced perimeter seal for pressures up to 16 bar",
+        "Easy assembly with high-strength bolts",
+      ],
+      pt: [
+        "Adequado para máquinas de perfuração em carga padrão",
+        "Vedação perimetral reforçada para pressões de até 16 bar",
+        "Fácil montagem com parafusos de alta resistência",
+      ],
+      zh: [
+        "兼容标准带压开孔设备",
+        "加强型周边密封，耐压最高 16 bar",
+        "采用高强度紧固件，安装便捷",
+      ],
+    },
     specs: [
-      { label: "Diámetros", value: "50mm a 200mm" },
       { label: "Presión Máxima", value: "PN 16 bar" },
       { label: "Material", value: "PP Copolímero + Inserto Sanitario" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Presión Máxima", value: "PN 16 bar" },
+        { label: "Material", value: "PP Copolímero + Inserto Sanitario" },
+      ],
+      en: [
+        { label: "Diameters", value: "50mm to 200mm" },
+        { label: "Maximum Pressure", value: "PN 16 bar" },
+        { label: "Material", value: "PP Copolymer + Sanitary Insert" },
+      ],
+      pt: [
+        { label: "Pressão Máxima", value: "PN 16 bar" },
+        { label: "Material", value: "PP Copolímero + Inserto Sanitário" },
+      ],
+      zh: [
+        { label: "直径", value: "50mm 至 200mm" },
+        { label: "最大压力", value: "PN 16 bar" },
+        { label: "材料", value: "PP 共聚物 + 卫生级嵌件" },
+      ],
+    },
   },
 
   // ── 8. JUNTAS DE REPARACIÓN ────────────────────────────────────────────────
@@ -1258,11 +2060,54 @@ export const products: Product[] = [
       "Junta de goma EPDM de compresión progresiva",
       "Instalación ágil en zanja con herramientas estándar",
     ],
+
+    featuresI18n: {
+      es: [
+        "Amplio rango de tolerancia para absorber variaciones dimensionales",
+        "Junta de goma EPDM de compresión progresiva",
+        "Instalación ágil en zanja con herramientas estándar",
+      ],
+      en: [
+        "Wide tolerance range to absorb dimensional variations",
+        "Progressive-compression EPDM rubber gasket",
+        "Quick trench installation with standard tools",
+      ],
+      pt: [
+        "Ampla faixa de tolerância para absorver variações dimensionais",
+        "Junta de borracha EPDM de compressão progressiva",
+        "Instalação ágil em vala com ferramentas padrão",
+      ],
+      zh: [
+        "公差范围大，可吸收尺寸变化",
+        "渐进压缩 EPDM 橡胶密封垫",
+        "使用标准工具即可快速沟槽安装",
+      ],
+    },
     specs: [
-      { label: "Diámetros", value: "63mm a 250mm" },
       { label: "Presión", value: "PN 16 bar" },
       { label: "Junta", value: "EPDM / NBR Sanitario" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Presión", value: "PN 16 bar" },
+        { label: "Junta", value: "EPDM / NBR Sanitario" },
+      ],
+      en: [
+        { label: "Diameters", value: "63mm to 250mm" },
+        { label: "Pressure", value: "PN 16 bar" },
+        { label: "Gasket", value: "Sanitary EPDM / NBR" },
+      ],
+      pt: [
+        { label: "Pressão", value: "PN 16 bar" },
+        { label: "Junta", value: "EPDM / NBR Sanitário" },
+      ],
+      zh: [
+        { label: "直径", value: "63mm 至 250mm" },
+        { label: "压力", value: "PN 16 bar" },
+        { label: "垫片", value: "卫生级 EPDM / NBR" },
+      ],
+    },
   },
 
   // ── 9. COLLAR DE TOMA DE AGUA ──────────────────────────────────────────────
@@ -1301,11 +2146,50 @@ export const products: Product[] = [
       "Diseño ergonómico para calce perfecto sobre PVC y PEAD",
       "Alta resistencia a la presión estática y dinámica",
     ],
+
+    featuresI18n: {
+      es: [
+        "Diseño ergonómico para calce perfecto sobre PVC y PEAD",
+        "Alta resistencia a la presión estática y dinámica",
+      ],
+      en: [
+        "Ergonomic design for a perfect fit on PVC and PE pipe",
+        "High resistance to static and dynamic pressure",
+      ],
+      pt: [
+        "Design ergonômico para encaixe perfeito em PVC e PEAD",
+        "Alta resistência à pressão estática e dinâmica",
+      ],
+      zh: [
+        "人体工学设计，与 PVC 和 PE 管完美贴合",
+        "耐静态及动态高压",
+      ],
+    },
     specs: [
-      { label: "Diámetros Caño", value: "50mm a 160mm" },
       { label: "Salida", value: "Rosca BSP 1/2\" y 3/4\"" },
       { label: "Material", value: "Polipropileno Técnico" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Salida", value: "Rosca BSP 1/2\" y 3/4\"" },
+        { label: "Material", value: "Polipropileno Técnico" },
+      ],
+      en: [
+        { label: "Pipe Diameters", value: "50mm to 160mm" },
+        { label: "Outlet", value: "BSP thread 1/2\" and 3/4\"" },
+        { label: "Material", value: "Technical Polypropylene" },
+      ],
+      pt: [
+        { label: "Saída", value: "Rosca BSP 1/2\" e 3/4\"" },
+        { label: "Material", value: "Polipropileno Técnico" },
+      ],
+      zh: [
+        { label: "管径", value: "50mm 至 160mm" },
+        { label: "出口", value: "BSP 螺纹 1/2\" 和 3/4\"" },
+        { label: "材料", value: "工程聚丙烯" },
+      ],
+    },
   },
 
   // ── 10. EMPALMES DE GOMA CLOACAL ───────────────────────────────────────────
@@ -1347,11 +2231,52 @@ export const products: Product[] = [
       "Absorbe asentamientos diferenciales del terreno sin fisurar",
       "Abrazaderas de acero inoxidable para sujeción perimetral",
     ],
+
+    featuresI18n: {
+      es: [
+        "Excelente resistencia química a efluentes domésticos e industriales",
+        "Absorbe asentamientos diferenciales del terreno sin fisurar",
+        "Abrazaderas de acero inoxidable para sujeción perimetral",
+      ],
+      en: [
+        "Excellent chemical resistance to domestic and industrial wastewater",
+        "Absorbs differential ground settlement without cracking",
+        "Stainless steel clamps for perimeter fastening",
+      ],
+      pt: [
+        "Excelente resistência química a efluentes domésticos e industriais",
+        "Absorve assentamentos diferenciais do solo sem rachaduras",
+        "Braçadeiras de aço inoxidável para fixação perimetral",
+      ],
+      zh: [
+        "耐生活及工业污水化学腐蚀",
+        "可吸收地基不均匀沉降而不开裂",
+        "不锈钢卡箍，周边牢固夹紧",
+      ],
+    },
     specs: [
-      { label: "Diámetros", value: "DN110 / DN160" },
       { label: "Material", value: "Caucho Sintético NBR/EPDM" },
       { label: "Abrazaderas", value: "Acero Inoxidable AISI 304" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Material", value: "Caucho Sintético NBR/EPDM" },
+        { label: "Abrazaderas", value: "Acero Inoxidable AISI 304" },
+      ],
+      en: [
+        { label: "Material", value: "Synthetic NBR/EPDM Rubber" },
+        { label: "Clamps", value: "AISI 304 Stainless Steel" },
+      ],
+      pt: [
+        { label: "Material", value: "Borracha Sintética NBR/EPDM" },
+        { label: "Braçadeiras", value: "Aço Inox AISI 304" },
+      ],
+      zh: [
+        { label: "材料", value: "NBR/EPDM 合成橡胶" },
+        { label: "卡箍", value: "AISI 304 不锈钢" },
+      ],
+    },
   },
 
   // ── 11. EMPALMES DE GOMA HIDRÁULICOS ───────────────────────────────────────
@@ -1389,11 +2314,48 @@ export const products: Product[] = [
       "Absorbe golpes de ariete y vibraciones mecánicas de bombas",
       "Apto para agua tratada y fluidos industriales neutros",
     ],
+
+    featuresI18n: {
+      es: [
+        "Absorbe golpes de ariete y vibraciones mecánicas de bombas",
+        "Apto para agua tratada y fluidos industriales neutros",
+      ],
+      en: [
+        "Absorbs water hammer and pump vibrations",
+        "Suitable for treated water and neutral industrial fluids",
+      ],
+      pt: [
+        "Absorve golpes de aríete e vibrações mecânicas de bombas",
+        "Adequado para água tratada e fluidos industriais neutros",
+      ],
+      zh: [
+        "吸收水锤冲击及泵体机械振动",
+        "适用于处理水及中性工业流体",
+      ],
+    },
     specs: [
-      { label: "Diámetro Nominal", value: "DN100" },
       { label: "Presión de Trabajo", value: "10 bar" },
       { label: "Material", value: "Caucho de Alta Resistencia" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Presión de Trabajo", value: "10 bar" },
+        { label: "Material", value: "Caucho de Alta Resistencia" },
+      ],
+      en: [
+        { label: "Working Pressure", value: "10 bar" },
+        { label: "Material", value: "High-Strength Rubber" },
+      ],
+      pt: [
+        { label: "Pressão de Trabalho", value: "10 bar" },
+        { label: "Material", value: "Borracha de Alta Resistência" },
+      ],
+      zh: [
+        { label: "工作压力", value: "10 bar" },
+        { label: "材料", value: "高强度橡胶" },
+      ],
+    },
   },
 
   // ── 12. LLAVES ESFÉRICAS DE POLÍMERO ───────────────────────────────────────
@@ -1411,7 +2373,6 @@ export const products: Product[] = [
     tags: ["homologado", "paso_total", "corte_seguridad"],
     images: [
       "/productos/catalogo/8-llaves/1-dn_15_hembra_hebra.jpeg",
-      "/productos/catalogo/8-llaves/3-dn_15_salida_tl_3-4.jpeg",
     ],
     name: "Llave Esférica DN15 Hembra-Hembra",
     description: "Válvula de corte esférica en tecnopolímero de paso total con conexiones roscadas hembra de 3/4\" para instalaciones de agua.",
@@ -1432,11 +2393,57 @@ export const products: Product[] = [
       "Esfera rectificada con asiento en PTFE para cierre 100% estanco",
       "Manija ergonómica de 1/4 de vuelta",
     ],
+
+    featuresI18n: {
+      es: [
+        "Cuerpo en polipropileno copolímero de alta resistencia",
+        "Esfera rectificada con asiento en PTFE para cierre 100% estanco",
+        "Manija ergonómica de 1/4 de vuelta",
+      ],
+      en: [
+        "Body made of high-strength copolymer polypropylene",
+        "Ground ball with PTFE seat for 100% tight shut-off",
+        "Ergonomic quarter-turn handle",
+      ],
+      pt: [
+        "Corpo em polipropileno copolímero de alta resistência",
+        "Esfera retificada com sede em PTFE para fechamento 100% estanque",
+        "Manípulo ergonômico de 1/4 de volta",
+      ],
+      zh: [
+        "高强度共聚聚丙烯主体",
+        "精磨球体配 PTFE 阀座，100% 密封关闭",
+        "人体工学 1/4 转手柄",
+      ],
+    },
     specs: [
       { label: "Diámetro", value: "DN15 (3/4\" BSP)" },
       { label: "Tipo", value: "Paso Total 1/4 de Vuelta" },
       { label: "Presión Nominal", value: "PN 16 bar" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Diámetro", value: "DN15 (3/4\" BSP)" },
+        { label: "Tipo", value: "Paso Total 1/4 de Vuelta" },
+        { label: "Presión Nominal", value: "PN 16 bar" },
+      ],
+      en: [
+        { label: "Diameter", value: "DN15 (3/4\" BSP)" },
+        { label: "Type", value: "Full-Bore Quarter Turn" },
+        { label: "Nominal Pressure", value: "PN 16 bar" },
+      ],
+      pt: [
+        { label: "Diâmetro", value: "DN15 (3/4\" BSP)" },
+        { label: "Tipo", value: "Passagem Total 1/4 de Volta" },
+        { label: "Pressão Nominal", value: "PN 16 bar" },
+      ],
+      zh: [
+        { label: "直径", value: "DN15 (3/4\" BSP)" },
+        { label: "类型", value: "全通径 1/4 转" },
+        { label: "公称压力", value: "PN 16 bar" },
+      ],
+    },
   },
   {
     id: "llv-dn15-pead",
@@ -1469,11 +2476,53 @@ export const products: Product[] = [
       "Conexión directa a caño de polietileno sin piezas intermedias",
       "Tuerca loca para montaje y desacople rápido del medidor",
     ],
+
+    featuresI18n: {
+      es: [
+        "Conexión directa a caño de polietileno sin piezas intermedias",
+        "Tuerca loca para montaje y desacople rápido del medidor",
+      ],
+      en: [
+        "Direct connection to polyethylene pipe with no intermediate parts",
+        "Loose nut for quick meter installation and removal",
+      ],
+      pt: [
+        "Conexão direta a tubo de polietileno sem peças intermediárias",
+        "Porca solta para montagem e desacoplamento rápido do hidrômetro",
+      ],
+      zh: [
+        "直接连接聚乙烯管，无需中间零件",
+        "活动螺母，水表安装拆卸快捷",
+      ],
+    },
     specs: [
       { label: "Entrada", value: "Acople rápido PEAD 25 mm" },
       { label: "Salida", value: "Tuerca Loca 3/4\" BSP" },
       { label: "Presión", value: "PN 16 bar" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Entrada", value: "Acople rápido PEAD 25 mm" },
+        { label: "Salida", value: "Tuerca Loca 3/4\" BSP" },
+        { label: "Presión", value: "PN 16 bar" },
+      ],
+      en: [
+        { label: "Inlet", value: "Quick connection PE 25 mm" },
+        { label: "Outlet", value: "Loose Nut 3/4\" BSP" },
+        { label: "Pressure", value: "PN 16 bar" },
+      ],
+      pt: [
+        { label: "Entrada", value: "Acople rápido PEAD 25 mm" },
+        { label: "Saída", value: "Porca Solta 3/4\" BSP" },
+        { label: "Pressão", value: "PN 16 bar" },
+      ],
+      zh: [
+        { label: "入口", value: "PE 25 mm 快速接头" },
+        { label: "出口", value: "活动螺母 3/4\" BSP" },
+        { label: "压力", value: "PN 16 bar" },
+      ],
+    },
   },
 
   // ── 13. LLAVES DE BRONCE SANITARIO ─────────────────────────────────────────
@@ -1512,11 +2561,57 @@ export const products: Product[] = [
       "Asiento rectificado para maniobra suave y hermética",
       "Homologada para pliegos de obras públicas",
     ],
+
+    featuresI18n: {
+      es: [
+        "Bronce sanitario resistente a la descincificación",
+        "Asiento rectificado para maniobra suave y hermética",
+        "Homologada para pliegos de obras públicas",
+      ],
+      en: [
+        "Sanitary brass resistant to dezincification",
+        "Ground seat for smooth, tight operation",
+        "Approved for public works tender specifications",
+      ],
+      pt: [
+        "Latão sanitário resistente à dezincificação",
+        "Sede retificada para manobra suave e estanque",
+        "Homologada para editais de obras públicas",
+      ],
+      zh: [
+        "卫生级黄铜，抗脱锌腐蚀",
+        "精磨阀座，操作顺滑密封",
+        "获认证，符合公共工程招标要求",
+      ],
+    },
     specs: [
       { label: "Material", value: "Bronce Forjado Sanitario" },
       { label: "Roscas", value: "Macho 3/4\" x TL 3/4\"" },
       { label: "Presión", value: "PN 16 bar" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Material", value: "Bronce Forjado Sanitario" },
+        { label: "Roscas", value: "Macho 3/4\" x TL 3/4\"" },
+        { label: "Presión", value: "PN 16 bar" },
+      ],
+      en: [
+        { label: "Material", value: "Sanitary Forged Brass" },
+        { label: "Threads", value: "Male 3/4\" x TL 3/4\"" },
+        { label: "Pressure", value: "PN 16 bar" },
+      ],
+      pt: [
+        { label: "Material", value: "Latão Forjado Sanitário" },
+        { label: "Roscas", value: "Macho 3/4\" x TL 3/4\"" },
+        { label: "Pressão", value: "PN 16 bar" },
+      ],
+      zh: [
+        { label: "材料", value: "卫生级锻造黄铜" },
+        { label: "螺纹", value: "外螺纹 3/4\" x TL 3/4\"" },
+        { label: "压力", value: "PN 16 bar" },
+      ],
+    },
   },
 
   // ── 14. KITS DE CONEXIÓN DOMICILIARIA ───────────────────────────────────────
@@ -1556,11 +2651,57 @@ export const products: Product[] = [
       "Válvula de corte esférica en tecnopolímero (Norma ISO 14236)",
       "Piezas inyectadas en polipropileno copolímero y resina acetal",
     ],
+
+    featuresI18n: {
+      es: [
+        "Medidor de agua volumétrico Qmax: 3 m³/h, DN15 Clase C (Norma ISO 4064)",
+        "Válvula de corte esférica en tecnopolímero (Norma ISO 14236)",
+        "Piezas inyectadas en polipropileno copolímero y resina acetal",
+      ],
+      en: [
+        "Volumetric water meter Qmax: 3 m³/h, DN15 Class C (ISO 4064)",
+        "Ball shut-off valve in technical polymer (ISO 14236)",
+        "Injected parts in copolymer polypropylene and acetal resin",
+      ],
+      pt: [
+        "Hidrômetro volumétrico Qmax: 3 m³/h, DN15 Classe C (Norma ISO 4064)",
+        "Válvula de fechamento esférica em tecnopolímero (Norma ISO 14236)",
+        "Peças injetadas em polipropileno copolímero e resina acetal",
+      ],
+      zh: [
+        "容积式水表 Qmax：3 m³/h，DN15 C 级（ISO 4064 标准）",
+        "工程塑料球形截止阀（ISO 14236 标准）",
+        "共聚聚丙烯与缩醛树脂注塑件",
+      ],
+    },
     specs: [
       { label: "Medidor", value: "Volumétrico Clase C DN15" },
       { label: "Presión Máxima", value: "PN 16 bar" },
       { label: "Norma", value: "ISO 4064 / ISO 14236" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Medidor", value: "Volumétrico Clase C DN15" },
+        { label: "Presión Máxima", value: "PN 16 bar" },
+        { label: "Norma", value: "ISO 4064 / ISO 14236" },
+      ],
+      en: [
+        { label: "Meter", value: "Volumetric Class C DN15" },
+        { label: "Maximum Pressure", value: "PN 16 bar" },
+        { label: "Standard", value: "ISO 4064 / ISO 14236" },
+      ],
+      pt: [
+        { label: "Hidrômetro", value: "Volumétrico Classe C DN15" },
+        { label: "Pressão Máxima", value: "PN 16 bar" },
+        { label: "Norma", value: "ISO 4064 / ISO 14236" },
+      ],
+      zh: [
+        { label: "水表", value: "容积式 C 级 DN15" },
+        { label: "最大压力", value: "PN 16 bar" },
+        { label: "标准", value: "ISO 4064 / ISO 14236" },
+      ],
+    },
   },
   {
     id: "kit-medidor-con-caja",
@@ -1598,11 +2739,57 @@ export const products: Product[] = [
       "Caja compacta con resistencia de 3.000 kg",
       "Reduce tiempos de instalación en obra hasta en un 50%",
     ],
+
+    featuresI18n: {
+      es: [
+        "Todo en un solo embalaje listo para instalar en obra",
+        "Caja compacta con resistencia de 3.000 kg",
+        "Reduce tiempos de instalación en obra hasta en un 50%",
+      ],
+      en: [
+        "All in a single pack, ready for on-site installation",
+        "Compact box with 3,000 kg load resistance",
+        "Cuts on-site installation time by up to 50%",
+      ],
+      pt: [
+        "Tudo em uma única embalagem, pronto para instalar na obra",
+        "Caixa compacta com resistência de 3.000 kg",
+        "Reduz o tempo de instalação na obra em até 50%",
+      ],
+      zh: [
+        "整套包装，现场即装即用",
+        "紧凑型箱体，抗压 3000 kg",
+        "现场安装时间最多缩短 50%",
+      ],
+    },
     specs: [
       { label: "Caja", value: "C1400CS (400 × 200 × 180 mm)" },
       { label: "Medidor", value: "Volumétrico DN15 Clase C" },
       { label: "Presión", value: "PN 16 bar" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Caja", value: "C1400CS (400 × 200 × 180 mm)" },
+        { label: "Medidor", value: "Volumétrico DN15 Clase C" },
+        { label: "Presión", value: "PN 16 bar" },
+      ],
+      en: [
+        { label: "Box", value: "C1400CS (400 × 200 × 180 mm)" },
+        { label: "Meter", value: "Volumetric DN15 Class C" },
+        { label: "Pressure", value: "PN 16 bar" },
+      ],
+      pt: [
+        { label: "Caixa", value: "C1400CS (400 × 200 × 180 mm)" },
+        { label: "Hidrômetro", value: "Volumétrico DN15 Classe C" },
+        { label: "Pressão", value: "PN 16 bar" },
+      ],
+      zh: [
+        { label: "箱体", value: "C1400CS (400 × 200 × 180 mm)" },
+        { label: "水表", value: "容积式 DN15 C 级" },
+        { label: "压力", value: "PN 16 bar" },
+      ],
+    },
   },
 
   // ── 15. NIPLES DE CONEXIÓN ─────────────────────────────────────────────────
@@ -1638,11 +2825,57 @@ export const products: Product[] = [
       "Roscas mecanizadas con alta precisión para sellado perfecto",
       "Excelente resistencia al golpe de ariete",
     ],
+
+    featuresI18n: {
+      es: [
+        "Homologado por los principales entes sanitarios",
+        "Roscas mecanizadas con alta precisión para sellado perfecto",
+        "Excelente resistencia al golpe de ariete",
+      ],
+      en: [
+        "Approved by leading sanitation authorities",
+        "Precision-machined threads for a perfect seal",
+        "Excellent resistance to water hammer",
+      ],
+      pt: [
+        "Homologado pelos principais órgãos de saneamento",
+        "Roscas usinadas com alta precisão para vedação perfeita",
+        "Excelente resistência ao golpe de aríete",
+      ],
+      zh: [
+        "获得主要排污机构认证",
+        "高精度机加工螺纹，密封完美",
+        "优异的抗水锤冲击性能",
+      ],
+    },
     specs: [
       { label: "Largo", value: "165 mm" },
       { label: "Diámetro", value: "DN15 (Rosca 3/4\" BSP)" },
       { label: "Material", value: "Polipropileno Copolímero" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Largo", value: "165 mm" },
+        { label: "Diámetro", value: "DN15 (Rosca 3/4\" BSP)" },
+        { label: "Material", value: "Polipropileno Copolímero" },
+      ],
+      en: [
+        { label: "Length", value: "165 mm" },
+        { label: "Diameter", value: "DN15 (3/4\" BSP thread)" },
+        { label: "Material", value: "Copolymer Polypropylene" },
+      ],
+      pt: [
+        { label: "Comprimento", value: "165 mm" },
+        { label: "Diâmetro", value: "DN15 (Rosca 3/4\" BSP)" },
+        { label: "Material", value: "Polipropileno Copolímero" },
+      ],
+      zh: [
+        { label: "长度", value: "165 mm" },
+        { label: "直径", value: "DN15（3/4\" BSP 螺纹）" },
+        { label: "材料", value: "共聚聚丙烯" },
+      ],
+    },
   },
 
   // ── 16. SISTEMAS GRUPALES ──────────────────────────────────────────────────
@@ -1682,11 +2915,57 @@ export const products: Product[] = [
       "Facilidad de mantenimiento e individualización de cortes",
       "Cumplimiento integral con normas técnicas de las prestatarias",
     ],
+
+    featuresI18n: {
+      es: [
+        "Montaje ordenado y compacto en espacios reducidos",
+        "Facilidad de mantenimiento e individualización de cortes",
+        "Cumplimiento integral con normas técnicas de las prestatarias",
+      ],
+      en: [
+        "Neat, compact assembly in tight spaces",
+        "Easy maintenance with individual shut-off",
+        "Full compliance with utility technical standards",
+      ],
+      pt: [
+        "Montagem organizada e compacta em espaços reduzidos",
+        "Fácil manutenção e individualização dos cortes",
+        "Conformidade total com as normas técnicas das concessionárias",
+      ],
+      zh: [
+        "狭小空间内整齐紧凑安装",
+        "维护便捷，可单独切断",
+        "全面符合供水机构技术标准",
+      ],
+    },
     specs: [
       { label: "Configuración", value: "Batería Modular de Medición" },
       { label: "Componentes", value: "Cajas + Colector + Medidores + Válvulas" },
       { label: "Norma", value: "ISO 9001 / IRAM" },
     ],
+
+    specsI18n: {
+      es: [
+        { label: "Configuración", value: "Batería Modular de Medición" },
+        { label: "Componentes", value: "Cajas + Colector + Medidores + Válvulas" },
+        { label: "Norma", value: "ISO 9001 / IRAM" },
+      ],
+      en: [
+        { label: "Configuration", value: "Modular Meter Battery" },
+        { label: "Components", value: "Boxes + Manifold + Meters + Valves" },
+        { label: "Standard", value: "ISO 9001 / IRAM" },
+      ],
+      pt: [
+        { label: "Configuração", value: "Bateria Modular de Medição" },
+        { label: "Componentes", value: "Caixas + Coletor + Hidrômetros + Válvulas" },
+        { label: "Norma", value: "ISO 9001 / IRAM" },
+      ],
+      zh: [
+        { label: "配置", value: "模块化计量组" },
+        { label: "组件", value: "箱体 + 集水器 + 水表 + 阀门" },
+        { label: "标准", value: "ISO 9001 / IRAM" },
+      ],
+    },
   },
 ];
 

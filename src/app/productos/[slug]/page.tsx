@@ -10,11 +10,10 @@ import {
   ShieldCheck,
   ArrowLeft,
   ShoppingCart,
-  Ruler,
-  Layers,
   CheckCircle2,
   Table2,
   FileDown,
+  Layers,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { useCatalog } from "@/components/system/CatalogProvider";
@@ -62,7 +61,7 @@ export default function ProductDetailPage() {
 
   const displayProduct = product ? getTranslatedProduct(product, language) : null;
   const displayCategory = rawCategory
-    ? getTranslatedCategory(rawCategory.slug, language, rawCategory.name)
+    ? getTranslatedCategory(rawCategory, language).name
     : null;
 
   if (!product) {
@@ -197,19 +196,6 @@ export default function ProductDetailPage() {
 
               {/* Key Specs Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-                {currentProd.sizeInfo && (
-                  <div className="flex items-start gap-3 bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
-                    <Ruler className="h-4 w-4 text-primary-600 shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        {t("prodDimensions")}
-                      </p>
-                      <p className="text-xs font-bold text-navy-950">
-                        {currentProd.sizeInfo}
-                      </p>
-                    </div>
-                  </div>
-                )}
                 {currentProd.diameter && (
                   <div className="flex items-start gap-3 bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
                     <Layers className="h-4 w-4 text-primary-600 shrink-0 mt-0.5" />
@@ -339,12 +325,7 @@ export default function ProductDetailPage() {
                         <span className="font-bold text-navy-950">{currentProd.sizeInfo}</span>
                       </div>
                     ) : null}
-                    {currentProd.diameter ? (
-                      <div className="flex justify-between py-2 border-b border-slate-200 text-xs">
-                        <span className="font-medium text-slate-500">{t("specsDiameterRange")}</span>
-                        <span className="font-bold text-primary-600">{currentProd.diameter}</span>
-                      </div>
-                    ) : null}
+                    {/* Diámetro se muestra en las especificaciones rápidas para evitar duplicación */}
                     {currentProd.specs?.map((spec, idx) => (
                       <div key={idx} className="flex justify-between py-2 border-b border-slate-200 text-xs last:border-0">
                         <span className="font-medium text-slate-500">{spec.label}</span>
@@ -369,7 +350,7 @@ export default function ProductDetailPage() {
                       <div>
                         <h4 className="text-xs font-bold text-navy-950 uppercase">{t("standardsIram")}</h4>
                         <p className="text-xs text-slate-500 mt-0.5">
-                          Fabricación bajo estándares internacionales con polímeros vírgenes de alta densidad y filtro UV.
+                          {t("product.standardsIramDesc")}
                         </p>
                       </div>
                     </div>
@@ -380,7 +361,7 @@ export default function ProductDetailPage() {
                       <div>
                         <h4 className="text-xs font-bold text-navy-950 uppercase">{t("standardsPotableWater")}</h4>
                         <p className="text-xs text-slate-500 mt-0.5">
-                          Compatible con redes de distribución domiciliaria e industrial de prestatarias sanitarias.
+                          {t("product.standardsPotableDesc")}
                         </p>
                       </div>
                     </div>
@@ -392,16 +373,16 @@ export default function ProductDetailPage() {
               {currentProd.models && currentProd.models.length > 0 && (
                 <div className="mt-8 pt-6 border-t border-slate-200">
                   <h3 className="text-sm font-heading font-extrabold text-navy-950 mb-3">
-                    Modelos y Variantes Disponibles ({currentProd.models.length})
+                    {t("product.modelsTitle")} ({currentProd.models.length})
                   </h3>
                   <div className="overflow-x-auto border border-slate-200 rounded-xl">
                     <table className="w-full text-left text-xs">
                       <thead className="bg-navy-950 text-white uppercase text-[10px] tracking-wider">
                         <tr>
                           <th className="py-2.5 px-3">{t("common.code")}</th>
-                          <th className="py-2.5 px-3">Modelo</th>
-                          {currentProd.models.some(m => m.diameter) && <th className="py-2.5 px-3">Diámetro</th>}
-                          {currentProd.models.some(m => m.material) && <th className="py-2.5 px-3">Material</th>}
+                          <th className="py-2.5 px-3">{t("common.model")}</th>
+                          {currentProd.models.some(m => m.diameter) && <th className="py-2.5 px-3">{t("common.diameter")}</th>}
+                          {currentProd.models.some(m => m.material) && <th className="py-2.5 px-3">{t("common.material")}</th>}
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 bg-white">
@@ -445,7 +426,7 @@ export default function ProductDetailPage() {
                         {t("techSheet")}
                       </h4>
                       <p className="text-[11px] text-slate-500 mt-0.5">
-                        {currentProd.code} · Especificaciones de este producto
+                        {currentProd.code} · {t("product.productSheetDesc")}
                       </p>
                     </div>
                   </div>

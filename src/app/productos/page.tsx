@@ -347,7 +347,7 @@ function CatalogContent() {
                     <button
                       onClick={() => setSearchTerm("")}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
-                      aria-label="Limpiar búsqueda"
+                      aria-label={t("common.clearSearch")}
                     >
                       <X className="h-4 w-4" />
                     </button>

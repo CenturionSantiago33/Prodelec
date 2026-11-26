@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { Product } from "@/types";
 import { useStore } from "@/store/useStore";
-import { useTranslation } from "@/i18n/translations";
+import { useTranslation, getTranslatedProduct } from "@/i18n";
 import { useCatalog } from "@/components/system/CatalogProvider";
 
 interface ProductQuickViewModalProps {
@@ -24,10 +24,11 @@ interface ProductQuickViewModalProps {
   onClose: () => void;
 }
 
-export function ProductQuickViewModal({ product, onClose }: ProductQuickViewModalProps) {
+export function ProductQuickViewModal({ product: rawProduct, onClose }: ProductQuickViewModalProps) {
   const { addToCart, setCartOpen, language } = useStore();
   const { categories } = useCatalog();
   const t = useTranslation(language);
+  const product = rawProduct ? getTranslatedProduct(rawProduct, language) : null;
   const category = product ? categories.find((c) => c.id === product.categoryId) : null;
 
   const handleKeyDown = useCallback(
@@ -48,8 +49,8 @@ export function ProductQuickViewModal({ product, onClose }: ProductQuickViewModa
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (!product) return;
-    addToCart(product);
+    if (!rawProduct) return;
+    addToCart(rawProduct);
     setCartOpen(true);
     onClose();
   };
@@ -165,7 +166,7 @@ export function ProductQuickViewModal({ product, onClose }: ProductQuickViewModa
                     background: catColor, color: "#fff",
                     boxShadow: `0 4px 16px ${catColor}60`,
                   }}>
-                    NUEVO
+                    {t("badgeNew")}
                   </span>
                 )}
 
@@ -216,7 +217,7 @@ export function ProductQuickViewModal({ product, onClose }: ProductQuickViewModa
                 {/* Close button */}
                 <button
                   onClick={onClose}
-                  aria-label="Cerrar"
+                  aria-label={t("common.close")}
                   style={{
                     position: "absolute", top: 16, right: 16, zIndex: 20,
                     padding: "8px", borderRadius: 12, cursor: "pointer",
@@ -266,7 +267,7 @@ export function ProductQuickViewModal({ product, onClose }: ProductQuickViewModa
                   <div style={{ marginBottom: 24 }}>
                     <p style={{ fontSize: 10, fontWeight: 700, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}>
                       <Ruler style={{ width: 13, height: 13 }} />
-                      Especificaciones Técnicas
+                      {t("specs")}
                     </p>
                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                       {product.sizeInfo && (
@@ -295,7 +296,7 @@ export function ProductQuickViewModal({ product, onClose }: ProductQuickViewModa
                     <div style={{ marginBottom: 24 }}>
                       <p style={{ fontSize: 10, fontWeight: 700, color: "rgba(255,255,255,0.3)", textTransform: "uppercase", letterSpacing: "0.12em", marginBottom: 12, display: "flex", alignItems: "center", gap: 6 }}>
                         <Wrench style={{ width: 13, height: 13 }} />
-                        Características
+                        {t("prodFeatures")}
                       </p>
                       <ul style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                         {product.features.map((f, i) => (

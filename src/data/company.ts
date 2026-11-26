@@ -1,6 +1,5 @@
 /**
  * Datos institucionales estáticos reutilizables (clientes y presencia geográfica).
- * Antes estaban hardcodeados dentro de `src/app/page.tsx`.
  */
 
 export interface Client {
@@ -8,18 +7,81 @@ export interface Client {
   fullName: string;
   abbr: string;
   logo: string;
+  sector?: string;
 }
 
-/** Prestatarias y organismos de referencia (logos en /public/clientes). */
+/** Prestatarias y empresas de referencia que confían en Prodelec (logos oficiales en /public/clientes). */
 export const CLIENTS: Client[] = [
-  { name: "AySA", fullName: "Agua y Saneamientos Argentinos", abbr: "AySA", logo: "/clientes/aysa.svg" },
-  { name: "ABSA", fullName: "Aguas Bonaerenses S.A.", abbr: "ABSA", logo: "/clientes/absa.svg" },
-  { name: "Aguas Cordobesas", fullName: "Aguas Cordobesas S.A.", abbr: "AC", logo: "/clientes/aguas-cordobesas.svg" },
-  { name: "Aguas Mendocinas", fullName: "AYSAM S.A.", abbr: "AM", logo: "/clientes/aguas-mendocinas.svg" },
-  { name: "Sabesp", fullName: "Saneamento Básico SP (Brasil)", abbr: "SBP", logo: "/clientes/sabesp.svg" },
-  { name: "ASSA", fullName: "Aguas Santafesinas S.A.", abbr: "ASSA", logo: "/clientes/assa.svg" },
-  { name: "EPAS Neuquén", fullName: "Ente Prov. de Agua y Saneamiento", abbr: "EPAS", logo: "/clientes/epas.svg" },
-  { name: "OSSE", fullName: "Obras Sanitarias MGP", abbr: "OSSE", logo: "/clientes/osse.svg" },
+  {
+    name: "AySA",
+    fullName: "AGUA Y SANEAMIENTOS ARGENTINOS",
+    abbr: "AySA",
+    logo: "/clientes/aysa.jpeg",
+    sector: "Agua y Saneamiento",
+  },
+  {
+    name: "ABSA",
+    fullName: "AGUAS BONAERENSES S.A.",
+    abbr: "ABSA",
+    logo: "/clientes/absa.jpeg",
+    sector: "Agua y Saneamiento",
+  },
+  {
+    name: "Aguas Cordobesas",
+    fullName: "AGUAS CORDOBESAS S.A.",
+    abbr: "AC",
+    logo: "/clientes/aguas-cordobesas.jpeg",
+    sector: "Agua y Saneamiento",
+  },
+  {
+    name: "Aguas Mendocinas",
+    fullName: "AYSAM S.A.",
+    abbr: "AM",
+    logo: "/clientes/aguas-mendocinas.jpeg",
+    sector: "Agua y Saneamiento",
+  },
+  {
+    name: "MetroGAS",
+    fullName: "GAS NATURAL",
+    abbr: "MetroGAS",
+    logo: "/clientes/metrogas.png",
+    sector: "Gas Natural",
+  },
+  {
+    name: "SAMSA",
+    fullName: "AGUA Y SANEAMIENTO - MISIONES",
+    abbr: "SAMSA",
+    logo: "/clientes/samsa.jpeg",
+    sector: "Agua y Saneamiento",
+  },
+  {
+    name: "ASSA",
+    fullName: "AGUAS SANTAFESINAS S.A.",
+    abbr: "assa",
+    logo: "/clientes/assa.jpeg",
+    sector: "Agua y Saneamiento",
+  },
+  {
+    name: "Aguas de Corrientes",
+    fullName: "AGUA Y SANEAMIENTO",
+    abbr: "ACORR",
+    logo: "/clientes/aguas-de-corrientes.jpeg",
+    sector: "Agua y Saneamiento",
+  },
+  {
+    name: "OSSE",
+    fullName: "OBRAS SANITARIAS MGP",
+    abbr: "OSSE",
+    logo: "/clientes/osse.jpeg",
+    sector: "Agua y Saneamiento",
+  },
+  {
+    name: "Naturgy",
+    fullName: "ENERGÍA Y GAS",
+    abbr: "Naturgy",
+    logo: "/clientes/naturgy.png",
+    sector: "Gas Natural y Energía",
+  },
 ];
 
 export interface CountryPresence {

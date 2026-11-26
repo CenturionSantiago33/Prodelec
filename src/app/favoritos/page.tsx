@@ -28,7 +28,7 @@ export default function FavoritesPage() {
               </h1>
             </div>
             <div className="mt-4 md:mt-0 text-sm text-gray-500">
-              {favorites.length} {favorites.length === 1 ? 'producto guardado' : 'productos guardados'}
+              {favorites.length} {t(favorites.length === 1 ? "favorites.countOne" : "favorites.count")}
             </div>
           </div>
         </div>

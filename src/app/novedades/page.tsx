@@ -23,7 +23,7 @@ export default function NovedadesPage() {
       {/* 3. Nuevos Lanzamientos (Product Slider Horizontal) */}
       <ProductSlider 
         title={t("newsLaunches")} 
-        subtitle={t("newsLaunchesSub") || "Descubrí la última tecnología en uniones y accesorios incorporada a nuestro catálogo."}
+        subtitle={t("newsLaunchesSub")}
         filterByNew={true}
       />
 
@@ -32,8 +32,8 @@ export default function NovedadesPage() {
 
       {/* 5. Lo Más Visto (Product Slider Horizontal) */}
       <ProductSlider 
-        title={t("newsMostViewed") || "Lo más visto"} 
-        subtitle={t("newsMostViewedSub") || "Los componentes preferidos por los profesionales y empresas del sector."}
+        title={t("newsMostViewed")} 
+        subtitle={t("newsMostViewedSub")}
         filterByViews={true}
       />
 

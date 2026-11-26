@@ -8,17 +8,13 @@ import {
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
-  Factory,
-  Award,
-  Truck,
   Download,
 } from "lucide-react";
 import { useCatalog } from "@/components/system/CatalogProvider";
 import { CLIENTS, COUNTRIES } from "@/data/company";
 import { useStore } from "@/store/useStore";
-import { useTranslation, getTranslatedProduct, getTranslatedCategory } from "@/i18n";
+import { useTranslation } from "@/i18n";
 import { HeroHydraulicWave } from "@/components/home/HeroHydraulicWave";
-import { CELESTE_BANDERA } from "@/lib/brand";
 
 // ─── Reveal hook ─────────────────────────────────────────────
 function useReveal() {
@@ -58,38 +54,8 @@ export default function Home() {
     },
   ];
 
-  // Dynamic Ventajas
-  const VENTAJAS = [
-    {
-      icon: ShieldCheck,
-      num: "ISO",
-      label: t("home.adv1.title"),
-      desc: t("home.adv1.desc"),
-    },
-    {
-      icon: Factory,
-      num: "24/7",
-      label: t("home.adv2.title"),
-      desc: t("home.adv2.desc"),
-    },
-    {
-      icon: Award,
-      num: "100%",
-      label: t("home.adv3.title"),
-      desc: t("home.adv3.desc"),
-    },
-    {
-      icon: Truck,
-      num: "∞",
-      label: t("home.adv4.title"),
-      desc: t("home.adv4.desc"),
-    },
-  ];
-
-  // Catálogo y novedades desde el proveedor (incluye los cambios del admin)
-  const { categories, products, novelties: NOTICIAS } = useCatalog();
-
-  const newProducts = products.filter((p) => p.isNew).slice(0, 6);
+  // Novedades desde el proveedor (incluye los cambios del admin)
+  const { novelties: NOTICIAS } = useCatalog();
 
   const [slideIndex, setSlideIndex] = useState(0);
   const slideCount = SLIDES.length;
@@ -104,8 +70,6 @@ export default function Home() {
   // Reveal refs
   const revealStats = useReveal();
   const revealEmpresa = useReveal();
-  const revealVentajas = useReveal();
-  const revealProd = useReveal();
   const revealClientes = useReveal();
   const revealNoticias = useReveal();
   const revealPaises = useReveal();
@@ -171,28 +135,22 @@ export default function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[11px] font-mono font-bold uppercase tracking-wider backdrop-blur-xs hover:bg-emerald-500/30 transition-all shadow-xs"
-                title="Descargar Certificado Oficial ISO 9001:2015"
+                title={t("home.isoBadgeTitle")}
               >
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                <span>ISO 9001:2015 Certificada OAA</span>
+                <span>{t("home.isoBadge")}</span>
               </a>
             </motion.div>
 
-            {/* H1 — Grande, potente, sin glow.
-                Solo tipografía y los colores de la bandera: celeste arriba y
-                abajo, blanco al medio. Sin adornos ni imágenes. */}
+            {/* H1 — Headline principal */}
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="font-heading font-black text-white mb-6 leading-[1.2]"
-              style={{ fontSize: "clamp(44px, 6.5vw, 92px)", letterSpacing: "-0.03em" }}
+              transition={{ delay: 0.35, duration: 0.6 }}
+              className="font-heading font-extrabold text-white mb-4 leading-tight"
+              style={{ fontSize: "clamp(28px, 4vw, 54px)", letterSpacing: "-0.025em" }}
             >
-              <span style={{ color: CELESTE_BANDERA }}>{t("home.hero.title1")}</span>
-              <br />
-              <span style={{ color: "#FFFFFF" }}>{t("home.hero.title2")}</span>
-              <br />
-              <span style={{ color: CELESTE_BANDERA }}>{t("home.hero.title3")}</span>
+              {t("home.hero.headline")}
             </motion.h1>
 
             {/* Subtítulo */}
@@ -200,8 +158,8 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45, duration: 0.6 }}
-              className="text-gray-200 mb-3 font-medium leading-snug"
-              style={{ fontSize: "clamp(18px, 2.2vw, 24px)" }}
+              className="text-gray-200 mb-3 font-semibold leading-snug"
+              style={{ fontSize: "clamp(17px, 1.8vw, 22px)" }}
             >
               {t("home.hero.subtitle")}
             </motion.p>
@@ -210,8 +168,8 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.55, duration: 0.6 }}
-              className="text-gray-400 mb-10 max-w-xl"
-              style={{ fontSize: "clamp(14px, 1.4vw, 16px)", lineHeight: "1.65" }}
+              className="text-gray-300 mb-8 max-w-2xl"
+              style={{ fontSize: "clamp(14px, 1.2vw, 16px)", lineHeight: "1.65" }}
             >
               {t("home.hero.desc")}
             </motion.p>
@@ -230,13 +188,19 @@ export default function Home() {
               <Link href="/categorias" className="btn-outline-corp">
                 {t("home.hero.btnCatalog")}
               </Link>
+              <Link
+                href="/contacto"
+                className="inline-flex items-center justify-center gap-2 rounded-[10px] px-[26px] py-[13px] border border-white/30 bg-white/10 hover:bg-white/20 text-white text-sm font-semibold leading-none transition-colors duration-200 backdrop-blur-sm"
+              >
+                {t("home.hero.btnContact")}
+              </Link>
               <a
                 href="/certificados/PRODELEC-SRL-ISO-9001-2015.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-[10px] px-[26px] py-[13px] border border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-white text-sm font-semibold leading-none transition-colors duration-200 backdrop-blur-sm"
+                className="inline-flex items-center justify-center gap-2 rounded-[10px] px-[22px] py-[13px] border border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-white text-xs font-semibold leading-none transition-colors duration-200 backdrop-blur-sm"
               >
-                <Download className="h-4 w-4 shrink-0" />
+                <Download className="h-3.5 w-3.5 shrink-0" />
                 <span>{t("isoCertPdf")}</span>
               </a>
             </motion.div>
@@ -249,7 +213,7 @@ export default function Home() {
           <button
             onClick={prevSlide}
             className="flex items-center justify-center w-9 h-9 border border-white/20 text-white/60 hover:text-white hover:border-white/50 transition-all"
-            aria-label="Anterior"
+            aria-label={t("common.prev")}
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -268,7 +232,7 @@ export default function Home() {
           <button
             onClick={nextSlide}
             className="flex items-center justify-center w-9 h-9 border border-white/20 text-white/60 hover:text-white hover:border-white/50 transition-all"
-            aria-label="Siguiente"
+            aria-label={t("common.next")}
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -286,10 +250,10 @@ export default function Home() {
         <div className="container-corp">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
             {[
-              { num: "39+", label: t("home.stats.experience") },
-              { num: "24/7", label: t("home.stats.capacity") },
-              { num: "ISO", label: t("home.stats.certified") },
-              { num: "200+", label: t("home.stats.products") },
+              { num: "40+", label: t("home.stats.experience") },
+              { num: "ISO 9001:2015", label: t("home.stats.capacity") },
+              { num: "11", label: t("home.stats.certified") },
+              { num: "450+", label: t("home.stats.products") },
             ].map((stat, i) => (
               <div
                 key={i}
@@ -297,7 +261,7 @@ export default function Home() {
               >
                 <span
                   className="font-heading font-black text-white leading-none mb-1"
-                  style={{ fontSize: "clamp(32px, 4vw, 52px)" }}
+                  style={{ fontSize: "clamp(26px, 3.2vw, 44px)" }}
                 >
                   {stat.num}
                 </span>
@@ -326,7 +290,7 @@ export default function Home() {
           >
             <img
               src="/carousel-1.jpg"
-              alt="Sede Prodelec - Planta industrial en Florencio Varela"
+              alt={t("home.hero.imageAlt")}
               className="absolute inset-0 w-full h-full object-cover object-center"
             />
             <div
@@ -340,7 +304,7 @@ export default function Home() {
             <span className="industrial-label mb-3">{t("home.about.eyebrow")}</span>
             <h2
               className="font-heading font-black text-navy-950 mb-5"
-              style={{ fontSize: "clamp(30px, 3.2vw, 48px)", letterSpacing: "-0.025em" }}
+              style={{ fontSize: "clamp(26px, 2.8vw, 42px)", letterSpacing: "-0.025em" }}
             >
               {t("home.about.title")}
             </h2>
@@ -355,10 +319,10 @@ export default function Home() {
             {/* Indicadores inline */}
             <div className="grid grid-cols-2 gap-6 mb-8">
               {[
-                { num: "1986", label: t("home.about.kpi1") },
-                { num: "24/7", label: t("home.about.kpi2") },
-                { num: "ISO", label: t("home.about.kpi3") },
-                { num: "5", label: t("home.about.kpi4") },
+                { num: "24/7", label: t("home.about.kpi1") },
+                { num: "5", label: t("home.about.kpi2") },
+                { num: "BERAZATEGUI", label: t("home.about.kpi3") },
+                { num: "ARGENTINA", label: t("home.about.kpi4") },
               ].map((s, i) => (
                 <div
                   key={i}
@@ -367,7 +331,7 @@ export default function Home() {
                 >
                   <span
                     className="font-heading font-black text-navy-950 leading-none"
-                    style={{ fontSize: "clamp(24px, 2.5vw, 36px)" }}
+                    style={{ fontSize: "clamp(20px, 2.2vw, 32px)" }}
                   >
                     {s.num}
                   </span>
@@ -389,223 +353,46 @@ export default function Home() {
       </section>
 
       {/* ════════════════════════════════════════════════════
-          4. VENTAJAS COMPETITIVAS — Layout editorial
-      ════════════════════════════════════════════════════ */}
-      <section
-        ref={revealVentajas}
-        className="reveal bg-navy-950 py-20 lg:py-28"
-        style={{ borderTop: "3px solid #1a65b5" }}
-      >
-        <div className="container-corp">
-
-          {/* Header */}
-          <div className="mb-16 lg:flex lg:items-end lg:justify-between">
-            <div>
-              <span className="industrial-label mb-3 block">{t("home.advantages.eyebrow")}</span>
-              <h2
-                className="font-heading font-black text-white"
-                style={{ fontSize: "clamp(30px, 3.8vw, 52px)", letterSpacing: "-0.025em" }}
-              >
-                {t("home.advantages.title")}
-              </h2>
-            </div>
-            <p className="text-gray-400 max-w-sm mt-4 lg:mt-0 text-sm leading-relaxed">
-              {t("home.advantages.desc")}
-            </p>
-          </div>
-
-          {/* Grid asimétrico de ventajas */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-navy-800">
-            {VENTAJAS.map((v, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-navy-950 p-10 lg:p-12 group hover:bg-navy-900 transition-colors"
-              >
-                <div
-                  className="font-heading font-black text-primary-500 mb-4 leading-none group-hover:text-primary-400 transition-colors"
-                  style={{ fontSize: "clamp(44px, 4.5vw, 68px)" }}
-                >
-                  {v.num}
-                </div>
-                <h3
-                  className="font-heading font-bold text-white uppercase tracking-wide mb-3"
-                  style={{ fontSize: "clamp(16px, 1.5vw, 20px)" }}
-                >
-                  {v.label}
-                </h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{v.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════
-          5. PRODUCTOS DESTACADOS
-      ════════════════════════════════════════════════════ */}
-      <section ref={revealProd} className="reveal bg-gray-50 py-20 lg:py-28">
-        <div className="container-corp">
-
-          {/* Header sección */}
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12">
-            <div>
-              <span className="industrial-label mb-3 block">{t("home.featured.eyebrow")}</span>
-              <h2
-                className="font-heading font-black text-navy-950"
-                style={{ fontSize: "clamp(28px, 3.5vw, 48px)", letterSpacing: "-0.025em" }}
-              >
-                {t("home.featured.title")}
-              </h2>
-              <span className="section-rule" />
-            </div>
-            <Link
-              href="/categorias"
-              className="mt-6 md:mt-0 flex items-center gap-2 font-heading font-bold text-primary-600 hover:text-primary-700 uppercase tracking-wider text-xs sm:text-sm transition-colors"
-            >
-              {t("home.featured.viewAll")} <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          {/* Grilla productos */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {newProducts.map((rawProduct, i) => {
-              const product = getTranslatedProduct(rawProduct, language);
-              const rawCat = categories.find((c) => c.id === rawProduct.categoryId || c.slug === rawProduct.categoryId);
-              const catName = rawCat ? getTranslatedCategory(rawCat, language).name : product.categoryId;
-
-              return (
-                <motion.div
-                  key={product.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="product-card"
-                >
-                  <Link
-                    href={`/productos/${product.slug}`}
-                    className="flex flex-col bg-white border border-gray-200 overflow-hidden group hover:border-primary-500 transition-colors h-full rounded-xl"
-                  >
-                    {/* Imagen */}
-                    <div className="relative bg-gray-100 overflow-hidden" style={{ height: "260px" }}>
-                      <img
-                        src={product.images[0]}
-                        alt={product.name}
-                        className="absolute inset-0 w-full h-full object-contain p-6 group-hover:scale-105 transition-transform duration-500"
-                      />
-                      {/* Categoría label */}
-                      <div className="absolute top-0 left-0 bg-navy-950 text-white px-3 py-1">
-                        <span
-                          className="font-heading font-bold uppercase tracking-wider"
-                          style={{ fontSize: "10px" }}
-                        >
-                          {catName}
-                        </span>
-                      </div>
-                      {product.homologado && (
-                        <div className="absolute bottom-0 left-0 bg-emerald-600 text-white px-2.5 py-0.5">
-                          <span
-                            className="font-heading font-bold uppercase tracking-wider"
-                            style={{ fontSize: "9px" }}
-                          >
-                            {t("badge.homologado")}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Info */}
-                    <div
-                      className="p-5 flex-1 flex flex-col"
-                      style={{ borderTop: "2px solid #f1f3f5" }}
-                    >
-                      <h3
-                        className="font-heading font-bold text-navy-950 mb-1.5 leading-tight group-hover:text-primary-600 transition-colors line-clamp-2"
-                        style={{ fontSize: "16px" }}
-                      >
-                        {product.name}
-                      </h3>
-                      <p className="text-gray-400 font-mono text-[11px] mb-2 font-bold">
-                        {t("common.code")}: {product.code}
-                      </p>
-                      {product.description && (
-                        <p className="text-gray-500 text-xs leading-relaxed mb-4 flex-1 line-clamp-2">
-                          {product.description}
-                        </p>
-                      )}
-                      <div
-                        className="flex items-center gap-1.5 font-heading font-bold text-primary-600 uppercase tracking-wider mt-auto"
-                        style={{ fontSize: "11px" }}
-                      >
-                        {t("common.viewFull")}{" "}
-                        <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </div>
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* CTA catálogo completo */}
-          <div
-            className="mt-12 text-center"
-            style={{ borderTop: "1px solid #e9ecef", paddingTop: "40px" }}
-          >
-            <p className="text-gray-500 text-xs sm:text-sm mb-5">
-              {t("home.featured.desc")}
-            </p>
-            <Link href="/categorias" className="btn-primary-corp inline-flex text-xs">
-              {t("home.featured.viewAll")} <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ════════════════════════════════════════════════════
-          6. CLIENTES / PARTNERS — Grilla limpia
+          5. CLIENTES / PRESTATARIAS — Grilla oficial de 10 empresas
       ════════════════════════════════════════════════════ */}
       <section
         ref={revealClientes}
-        className="reveal py-16 lg:py-20"
+        className="reveal py-16 lg:py-24"
         style={{ background: "#f8fafc", borderTop: "1px solid #e2e8f0" }}
       >
         <div className="container-corp">
-          <div className="mb-10 text-center">
+          <div className="mb-12 text-center">
             <span className="industrial-label mb-3 block">{t("home.clients.eyebrow")}</span>
             <h2
               className="font-heading font-black text-navy-950 mb-3"
-              style={{ fontSize: "clamp(24px, 3vw, 40px)" }}
+              style={{ fontSize: "clamp(22px, 2.8vw, 36px)", letterSpacing: "-0.02em" }}
             >
               {t("home.clients.title")}
             </h2>
-            <p className="text-gray-500 text-xs sm:text-sm max-w-xl mx-auto">
+            <p className="text-gray-500 text-xs sm:text-sm max-w-2xl mx-auto">
               {t("home.clients.desc")}
             </p>
           </div>
 
-          {/* Grilla logos reales */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+          {/* Grilla 10 logos oficiales en 2 filas de 5 (desktop) y responsive */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
             {CLIENTS.map((client, i) => (
               <div
                 key={i}
-                className="bg-white flex flex-col items-center justify-center p-6 text-center group hover:bg-slate-50 transition-all duration-200"
+                className="bg-white flex flex-col items-center justify-center p-6 text-center group hover:bg-slate-50 transition-all duration-200 min-h-[170px]"
               >
-                <div className="h-14 w-full flex items-center justify-center mb-3 px-3 transition-transform duration-200 group-hover:scale-105">
+                <div className="h-16 w-full flex items-center justify-center mb-3 px-3 transition-transform duration-200 group-hover:scale-105">
                   <img
                     src={client.logo}
                     alt={client.name}
-                    className="max-h-12 max-w-[150px] w-auto object-contain filter grayscale group-hover:grayscale-0 transition-all duration-300 opacity-75 group-hover:opacity-100"
+                    className="max-h-12 max-w-[130px] w-auto object-contain transition-all duration-300"
                   />
                 </div>
-                <span
-                  className="text-slate-500 font-bold uppercase tracking-wider text-[10px] group-hover:text-primary-700 transition-colors"
-                >
-                  {client.fullName || client.name}
+                <span className="font-heading font-extrabold text-navy-950 uppercase tracking-wider text-[11px] group-hover:text-primary-700 transition-colors">
+                  {client.name}
+                </span>
+                <span className="text-slate-500 font-semibold uppercase tracking-wider text-[9px] mt-0.5 leading-tight">
+                  {client.fullName}
                 </span>
               </div>
             ))}

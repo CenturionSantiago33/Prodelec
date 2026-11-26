@@ -52,10 +52,10 @@ export function CartDrawer() {
           <td style="padding: 12px; font-weight: bold; color: #0f172a;">${prod.code}</td>
           <td style="padding: 12px; color: #1e293b;">
             <strong>${prod.name}</strong><br/>
-            <span style="font-size: 11px; color: #64748b;">${prod.sizeInfo || "Catálogo Oficial"}</span>
+            <span style="font-size: 11px; color: #64748b;">${prod.sizeInfo || t("cart.pdfSizeFallback")}</span>
           </td>
           <td style="padding: 12px; text-align: center; color: #0284c7; font-weight: bold;">
-            ${prod.homologado ? "✓ HOMOLOGADO" : "Estándar"}
+            ${prod.homologado ? `✓ ${t("cart.pdfStatusApproved")}` : t("cart.pdfStatusStandard")}
           </td>
           <td style="padding: 12px; text-align: center; font-weight: bold; font-size: 15px;">${item.quantity}</td>
         </tr>
@@ -64,25 +64,8 @@ export function CartDrawer() {
       )
       .join("");
 
-    const isEn = language === "EN";
-    const isPt = language === "PT";
-    const isZh = language === "ZH";
-
-    const titleText = isEn
-      ? "TECHNICAL PRE-QUOTE CERTIFICATE"
-      : isPt
-      ? "COMPROVANTE DE PRÉ-COTAÇÃO TÉCNICA"
-      : isZh
-      ? "技术预报价凭证"
-      : "CONSTANCIA DE PRE-COTIZACIÓN TÉCNICA";
-
-    const legalNotice = isEn
-      ? "This document constitutes an official inquiry for technical quotation generated from Prodelec platform. Final prices and delivery terms will be confirmed by Commercial Dept."
-      : isPt
-      ? "Este documento constitui uma solicitação oficial de cotação técnica emitida pela plataforma Prodelec. Preços finais e prazos serão confirmados pelo Depto Comercial."
-      : isZh
-      ? "本文件为Prodelec平台出具的技术报价咨询凭证。最终价格及交期将由商业部确认。"
-      : "Este documento constituye una constancia oficial de solicitud de cotización técnica emitida desde la plataforma Prodelec. Precios finales, plazos de despacho y condiciones de entrega serán confirmados por nuestro Departamento Comercial.";
+    const titleText = t("cart.pdfDocTitle");
+    const legalNotice = t("cart.pdfLegalNotice");
 
     const htmlContent = `
       <!DOCTYPE html>
@@ -109,14 +92,14 @@ export function CartDrawer() {
       <body>
         <div class="no-print" style="text-align: right; margin-bottom: 20px;">
           <button onclick="window.print()" style="background: #0284c7; color: white; border: none; padding: 12px 24px; font-weight: bold; border-radius: 8px; cursor: pointer;">
-            🖨️ ${isEn ? "Print / Save PDF" : isPt ? "Imprimir / Salvar PDF" : isZh ? "打印/另存为PDF" : "Imprimir / Guardar como PDF"}
+            🖨️ ${t("cart.pdfPrintBtn")}
           </button>
         </div>
 
         <div class="header">
           <div>
             <div class="logo-text">PRODELEC</div>
-            <div class="subtitle">SOLUCIONES INDUSTRIALES</div>
+            <div class="subtitle">${t("common.brandTagline").toUpperCase()}</div>
           </div>
           <div class="company-info">
             <strong>PRODELEC S.R.L.</strong><br/>
@@ -140,10 +123,10 @@ export function CartDrawer() {
           <thead>
             <tr>
               <th style="text-align: center; width: 40px;">#</th>
-              <th>Code</th>
-              <th>Description</th>
-              <th style="text-align: center;">Status</th>
-              <th style="text-align: center; width: 80px;">Qty</th>
+              <th>${t("cart.pdfColCode")}</th>
+              <th>${t("cart.pdfColDescription")}</th>
+              <th style="text-align: center;">${t("cart.pdfColStatus")}</th>
+              <th style="text-align: center; width: 80px;">${t("cart.pdfColQty")}</th>
             </tr>
           </thead>
           <tbody>
@@ -152,15 +135,15 @@ export function CartDrawer() {
         </table>
 
         <div style="margin-top: 15px; text-align: right; font-size: 14px; font-weight: bold; color: #0f172a;">
-          Total: ${totalItems} ${isEn ? "item(s)" : isPt ? "item(ns)" : isZh ? "件" : "unidad(es)"}
+          ${t("common.total")} ${totalItems} ${t("cart.pdfItemUnit")}
         </div>
 
         <div class="legal-notice">
-          <strong>Notice:</strong> ${legalNotice}
+          <strong>${t("common.notice")}</strong> ${legalNotice}
         </div>
 
         <div class="footer">
-          PRODELEC S.R.L. — Industrial Engineering Components.
+          PRODELEC S.R.L. — ${t("cart.footerDesc")}
         </div>
       </body>
       </html>
@@ -180,8 +163,7 @@ export function CartDrawer() {
       ? "👋 您好 Prodelec（销售部），我想咨询以下产品的正式技术报价：\n\n"
       : "👋 Hola Prodelec (Ventas), quisiera solicitar la cotización formal del siguiente pedido de mi carrito:\n\n";
 
-    const codeWord =
-      language === "EN" ? "Code" : language === "PT" ? "Código" : language === "ZH" ? "编码" : "Código";
+    const codeWord = t("common.code");
 
     cart.forEach((item, idx) => {
       const prod = getTranslatedProduct(item.product, language);
@@ -189,7 +171,7 @@ export function CartDrawer() {
       message += `${idx + 1}. *${item.quantity}x* ${prod.name} (${codeWord}: ${prod.code}${extraInfo})\n`;
     });
 
-    const totalWord = language === "EN" ? "Total items" : language === "PT" ? "Total de itens" : language === "ZH" ? "总件数" : "Total de ítems";
+    const totalWord = t("cart.totalItems");
     message += `\n📦 *${totalWord}:* ${totalItems}\n\n`;
 
     window.open(
@@ -256,7 +238,7 @@ export function CartDrawer() {
                               type="button"
                               onClick={() => removeFromCart(item.product.id)}
                               className="text-slate-400 hover:text-red-500 transition-colors p-1"
-                              aria-label="Eliminar"
+                              aria-label={t("common.remove")}
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -274,7 +256,7 @@ export function CartDrawer() {
                               onClick={() =>
                                 updateQuantity(item.product.id, Math.max(1, item.quantity - 1))
                               }
-                              aria-label="Menos"
+                              aria-label={t("common.less")}
                             >
                               <Minus className="h-3 w-3" />
                             </button>
@@ -285,7 +267,7 @@ export function CartDrawer() {
                               type="button"
                               className="px-2 py-1 text-slate-600 hover:bg-slate-100 transition-colors"
                               onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                              aria-label="Más"
+                              aria-label={t("common.more")}
                             >
                               <Plus className="h-3 w-3" />
                             </button>

@@ -11,36 +11,36 @@ export function DocumentCards() {
 
   const DOCUMENTS = [
     {
-      title: t("catPdfCatalog") || "Catálogo Técnico General Prodelec 2026",
-      category: "Catálogo PDF",
-      pages: "12 págs",
+      title: t("news.docTitleCatalog"),
+      category: t("news.docCategoryCatalog"),
+      pages: `12 ${t("news.docPageUnit")}`,
       size: "8.4 MB",
-      date: "Ene 2026",
+      date: t("news.docDateJan"),
       available: true,
       url: "/pdf/catalogo",
     },
     {
-      title: t("catPdfSpecs") || "Ficha Técnica Unificada de Componentes",
-      category: "Ficha Técnica",
-      pages: "12 págs",
+      title: t("news.docTitleSpecs"),
+      category: t("news.docCategorySheet"),
+      pages: `12 ${t("news.docPageUnit")}`,
       size: "4.2 MB",
-      date: "Ago 2026",
+      date: t("news.docDateAug"),
       available: true,
       url: "/pdf/ficha-tecnica",
     },
     {
-      title: "Manual Técnico de Instalación Certificada",
-      category: "Manual Obra",
-      pages: "8 págs",
+      title: t("news.docTitleManual"),
+      category: t("news.docCatManualWork"),
+      pages: `8 ${t("news.docPageUnit")}`,
       size: "3.5 MB",
-      date: "Ago 2026",
+      date: t("news.docDateAug"),
       available: true,
       url: "/pdf/ficha-tecnica",
     },
     {
-      title: "Certificado Oficial ISO 9001:2015 — PRODELEC S.R.L.",
-      category: "Certificación OAA",
-      pages: "1 pág",
+      title: t("news.docTitleCert"),
+      category: t("news.docCatCertOaa"),
+      pages: `1 ${t("news.docPageUnitOne")}`,
       size: "70 KB",
       date: "2026",
       available: true,
@@ -100,7 +100,7 @@ export function DocumentCards() {
                 <div>
                   <div className="grid grid-cols-3 gap-2 mb-6 text-center border-t border-white/10 pt-4">
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-bold mb-0.5">Págs</div>
+                      <div className="text-[10px] text-slate-400 uppercase font-bold mb-0.5">{t("news.docPagesLabel")}</div>
                       <div className="text-xs font-mono font-bold text-white">{doc.pages}</div>
                     </div>
                     <div className="border-l border-white/10">
@@ -108,7 +108,7 @@ export function DocumentCards() {
                       <div className="text-xs font-mono font-bold text-white">{doc.size}</div>
                     </div>
                     <div className="border-l border-white/10">
-                      <div className="text-[10px] text-slate-400 uppercase font-bold mb-0.5">Año</div>
+                      <div className="text-[10px] text-slate-400 uppercase font-bold mb-0.5">{t("news.docYearLabel")}</div>
                       <div className="text-xs font-mono font-bold text-white">{doc.date}</div>
                     </div>
                   </div>
@@ -128,7 +128,7 @@ export function DocumentCards() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex-none bg-white/10 hover:bg-white/20 text-white font-bold p-3 rounded-xl transition-colors flex items-center justify-center"
-                      title="Ver PDF"
+                      title={t("news.pdfView")}
                     >
                       <Eye className="h-4 w-4" />
                     </a>

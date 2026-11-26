@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "cajas de conexión",
     "abrazaderas de derivación",
     "abrazaderas de reparación",
-    "componentes para agua potable",
+    "productos para agua potable",
     "redes de saneamiento",
     "polímeros de ingeniería",
     "ISO 9001",
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE.name,
-    title: "Prodelec | Componentes poliméricos para redes de agua, saneamiento y gas",
+    title: "Prodelec | Productos y soluciones para redes de agua, saneamiento y gas",
     description: SITE.description,
     locale: "es_AR",
   },
