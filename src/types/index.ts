@@ -50,10 +50,10 @@ export interface TechnicalSheetRef {
  * Una categoría puede pertenecer a más de un nicho (p. ej. las cajas de conexión
  * sirven para agua, saneamiento y gas).
  */
-export type Niche = "agua" | "saneamiento" | "gas" | "domiciliaria";
+export type Niche = "agua" | "saneamiento" | "riego" | "gas";
 
 /** Orden de presentación de los nichos en el catálogo. */
-export const NICHE_ORDER: Niche[] = ["agua", "saneamiento", "domiciliaria", "gas"];
+export const NICHE_ORDER: Niche[] = ["agua", "saneamiento", "riego", "gas"];
 
 export interface Category {
   id: string;

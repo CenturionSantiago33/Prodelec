@@ -273,7 +273,7 @@ function CatalogContent() {
 
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
               <a
-                href="/pdf/catalogo"
+                href="/catalogo-tecnico-prodelec-2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline-corp text-xs sm:text-sm py-3 px-5 justify-center"

@@ -63,10 +63,6 @@ export function Footer() {
               {t("footerDesc")}
             </p>
 
-            <p className="text-xs text-gray-500 italic border-l-2 border-primary-700 pl-3">
-              &ldquo;{t("tagline")}&rdquo;
-            </p>
-
             {/* Certificación */}
             <a
               href="/certificados/PRODELEC-SRL-ISO-9001-2015.pdf"

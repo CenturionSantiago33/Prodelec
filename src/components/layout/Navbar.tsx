@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Search, ShoppingCart, Menu, ChevronRight, ChevronDown, ArrowRight, FileText,
-  Droplets, Waves, Flame, Home,
+  Droplets, Waves, Flame, Sprout,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useStore } from "@/store/useStore";
@@ -24,7 +24,7 @@ const useIsMounted = () =>
 const NICHE_ICONS: Record<Niche, typeof Droplets> = {
   agua: Droplets,
   saneamiento: Waves,
-  domiciliaria: Home,
+  riego: Sprout,
   gas: Flame,
 };
 
@@ -36,7 +36,7 @@ export function Navbar() {
   const mounted = useIsMounted();
   const [scrolled, setScrolled] = useState(false);
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);
-  const [hoveredCategoryId, setHoveredCategoryId] = useState<string>(rawCategories[0]?.id || "cajas-conexion");
+  const [hoveredCategoryId, setHoveredCategoryId] = useState<string>(rawCategories[0]?.id || "cajas-agua");
   const [isMobileProductsExpanded, setIsMobileProductsExpanded] = useState(false);
   const dropdownTimerRef = useRef<NodeJS.Timeout | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);

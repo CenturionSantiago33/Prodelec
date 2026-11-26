@@ -43,14 +43,17 @@ export default function Home() {
     {
       image: "/carousel-2.jpg",
       label: t("home.hero.slide1"),
+      position: "center 45%",
     },
     {
       image: "/carousel-3.jpg",
       label: t("home.hero.slide2"),
+      position: "center 18%",
     },
     {
       image: "/carousel-4.jpg",
       label: t("home.hero.slide3"),
+      position: "center 45%",
     },
   ];
 
@@ -84,21 +87,29 @@ export default function Home() {
         className="relative w-full overflow-hidden bg-navy-950"
         style={{ minHeight: "100dvh", maxHeight: "960px" }}
       >
-        {/* Imagen de fondo con transición */}
-        {SLIDES.map((slide, idx) => (
-          <div
-            key={idx}
-            className="absolute inset-0 transition-opacity duration-1000"
-            style={{ opacity: idx === slideIndex ? 1 : 0 }}
-            aria-hidden={idx !== slideIndex}
-          >
-            <img
-              src={slide.image}
-              alt={slide.label}
-              className="w-full h-full object-cover object-center"
-            />
+        {/* Imagen de fondo con transición (encuadre debajo del navbar y centrado en cualquier zoom) */}
+        <div className="absolute inset-x-0 top-[72px] lg:top-[80px] bottom-0 flex justify-center overflow-hidden">
+          <div className="relative w-full max-w-[1920px] h-full">
+            {SLIDES.map((slide, idx) => (
+              <div
+                key={idx}
+                className="absolute inset-0 transition-opacity duration-1000"
+                style={{ opacity: idx === slideIndex ? 1 : 0 }}
+                aria-hidden={idx !== slideIndex}
+              >
+                <img
+                  src={slide.image}
+                  alt={slide.label}
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: slide.position }}
+                />
+              </div>
+            ))}
+            {/* Fundido lateral sutil para pantallas ultrawide o zoom alejado */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-navy-950 to-transparent hidden min-[1921px]:block" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-navy-950 to-transparent hidden min-[1921px]:block" />
           </div>
-        ))}
+        </div>
 
         {/* Overlay oscuro industrial */}
         <div className="hero-overlay absolute inset-0" />
@@ -158,20 +169,10 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.45, duration: 0.6 }}
-              className="text-gray-200 mb-3 font-semibold leading-snug"
+              className="text-gray-200 mb-8 font-semibold leading-snug"
               style={{ fontSize: "clamp(17px, 1.8vw, 22px)" }}
             >
               {t("home.hero.subtitle")}
-            </motion.p>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.6 }}
-              className="text-gray-300 mb-8 max-w-2xl"
-              style={{ fontSize: "clamp(14px, 1.2vw, 16px)", lineHeight: "1.65" }}
-            >
-              {t("home.hero.desc")}
             </motion.p>
 
             {/* CTAs */}

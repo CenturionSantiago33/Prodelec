@@ -13,11 +13,11 @@ export function DocumentCards() {
     {
       title: t("news.docTitleCatalog"),
       category: t("news.docCategoryCatalog"),
-      pages: `12 ${t("news.docPageUnit")}`,
-      size: "8.4 MB",
+      pages: `39 ${t("news.docPageUnit")}`,
+      size: "21.8 MB",
       date: t("news.docDateJan"),
       available: true,
-      url: "/pdf/catalogo",
+      url: "/catalogo-tecnico-prodelec-2026.pdf",
     },
     {
       title: t("news.docTitleSpecs"),

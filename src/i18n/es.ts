@@ -135,8 +135,8 @@ export const es = {
   "home.featured.viewAll": "Ver Catálogo Completo",
 
   "home.clients.eyebrow": "Prestatarias y Clientes",
-  "home.clients.title": "Estas son solo algunas de las empresas que confían en Prodelec.",
-  "home.clients.desc": "Soluciones técnicas y productos homologados utilizados por las principales prestatarias de agua, saneamiento y gas de Argentina.",
+  "home.clients.title": "Empresas que confían en Prodelec",
+  "home.clients.desc": "",
 
   "home.news.eyebrow": "Actualidad y Desarrollo",
   "home.news.title": "Últimas Novedades",
@@ -153,7 +153,7 @@ export const es = {
   "home.cta.btnContact": "Contactar a Ventas",
 
   // Empresa Page
-﻿  "empresa.hero.years": "MÁS DE 40 AÑOS EN LA INDUSTRIA",
+  "empresa.hero.years": "MÁS DE 40 AÑOS EN LA INDUSTRIA",
   "empresa.hero.title": "Referentes en ingeniería y fabricación de productos para agua potable y saneamiento.",
   "empresa.hero.desc": "Hace más de 40 años desarrollamos y fabricamos soluciones para redes de agua potable, saneamiento y gas. Integramos ingeniería, matricería e inyección plástica propia para ofrecer productos confiables, homologados y con calidad certificada bajo normas ISO.",
   "empresa.pillars.title": "Nuestros Pilares",
@@ -171,7 +171,7 @@ export const es = {
   "empresa.cert.isoDesc": "Sistema de gestión de calidad certificado.",
   "empresa.cert.btnDownload": "DESCARGAR CERTIFICADO",
   "empresa.cert.homologTitle": "Homologaciones",
-  "empresa.cert.homologDesc": "Algunos productos cuentan con homologaciones de entes de agua y gas, según las especificaciones técnicas aplicables.",
+  "empresa.cert.homologDesc": "Contamos con productos homologados por entes de agua y gas, según las especificaciones técnicas aplicables.",
   "empresa.cert.homologNote": "Consultar las fichas técnicas de cada producto.",
   "empresa.cert.btnPliego": "Consultar por pliego técnico",
 
@@ -189,10 +189,10 @@ export const es = {
   "catalog.allFamilies": "Todas las Categorías",
   "niche.filterLabel": "Aplicación",
   "niche.all": "Todos los nichos",
-  "niche.agua": "Agua potable",
-  "niche.saneamiento": "Saneamiento cloacal",
+  "niche.agua": "Agua",
+  "niche.saneamiento": "Saneamiento",
   "niche.gas": "Gas",
-  "niche.domiciliaria": "Conexión domiciliaria",
+  "niche.riego": "Riego",
   "catalog.filterFamilies": "Filtrar por Categoría",
   "catalog.resetFilters": "Restablecer Filtros",
   "catalog.noResultsTitle": "No se encontraron productos",
@@ -413,6 +413,7 @@ export const es = {
 
   // Footer
   "footer.desc": "Fabricantes referentes en productos de ingeniería para conexión de redes de agua potable, saneamiento y gas. Calidad certificada ISO 9001:2015.",
+  "footer.tagline": "",
   "footer.company": "Empresa",
   "footer.catalog": "Catálogo",
   "footer.contact": "Contacto",

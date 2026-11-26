@@ -34,6 +34,9 @@ export default function EmpresaPage() {
             <p className="text-xl text-gray-300 leading-relaxed font-medium max-w-3xl">
               {t("empresaHeroDesc")}
             </p>
+            <p className="text-base sm:text-lg text-sky-300 leading-relaxed font-semibold max-w-3xl mt-4">
+              {t("home.hero.desc")}
+            </p>
           </motion.div>
         </div>
 

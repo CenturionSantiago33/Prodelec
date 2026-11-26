@@ -9,7 +9,7 @@ import { useTranslation, getTranslatedCategory, getTranslatedProduct } from "@/i
 import { ProductCard } from "@/components/product/ProductCard";
 import {
   Download, BookOpen, Search, X, ArrowRight, FileText, FileDown,
-  Droplets, Waves, Flame, Home,
+  Droplets, Waves, Flame, Sprout,
 } from "lucide-react";
 import { productMatchesQuery } from "@/lib/catalog";
 import { NICHE_ORDER, type Niche } from "@/types";
@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 const NICHE_ICONS: Record<Niche, typeof Droplets> = {
   agua: Droplets,
   saneamiento: Waves,
-  domiciliaria: Home,
+  riego: Sprout,
   gas: Flame,
 };
 
@@ -112,7 +112,7 @@ function CategoriasContent() {
             {/* Documentación oficial */}
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
               <a
-                href="/pdf/catalogo"
+                href="/catalogo-tecnico-prodelec-2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-outline-corp text-xs sm:text-[13px] py-3 px-5 justify-center"
