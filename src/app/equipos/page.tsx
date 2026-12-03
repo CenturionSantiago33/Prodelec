@@ -9,43 +9,48 @@ import { useTranslation, TranslateFn } from "@/i18n/translations";
 const getDepartments = (t: TranslateFn) => [
   {
     id: "ingenieria",
+    tag: t("equipDept1Tag"),
     name: t("equipDept1Name"),
     desc: t("equipDept1Desc"),
     icon: PenTool,
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800&auto=format&fit=crop", // Stock técnico/ingeniería
-    skills: [t("equipDept1Skill1"), t("equipDept1Skill2"), t("equipDept1Skill3")],
+    image: "/equipos/ingenieria.jpeg",
+    skills: [t("equipDept1Skill1"), t("equipDept1Skill2"), t("equipDept1Skill3")].filter(Boolean),
   },
   {
     id: "produccion",
+    tag: t("equipDept2Tag"),
     name: t("equipDept2Name"),
     desc: t("equipDept2Desc"),
     icon: Factory,
-    image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=800&auto=format&fit=crop", // Stock planta inyección
-    skills: [t("equipDept2Skill1"), t("equipDept2Skill2"), t("equipDept2Skill3")],
+    image: "/equipos/produccion.jpeg",
+    skills: [t("equipDept2Skill1"), t("equipDept2Skill2"), t("equipDept2Skill3")].filter(Boolean),
   },
   {
     id: "calidad",
+    tag: t("equipDept3Tag"),
     name: t("equipDept3Name"),
     desc: t("equipDept3Desc"),
     icon: ShieldCheck,
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop", // Stock laboratorio industrial
-    skills: [t("equipDept3Skill1"), t("equipDept3Skill2"), t("equipDept3Skill3")],
+    image: "/equipos/calidad.jpeg",
+    skills: [t("equipDept3Skill1"), t("equipDept3Skill2"), t("equipDept3Skill3")].filter(Boolean),
   },
   {
     id: "logistica",
+    tag: t("equipDept4Tag"),
     name: t("equipDept4Name"),
     desc: t("equipDept4Desc"),
     icon: Truck,
-    image: "https://images.unsplash.com/photo-1586528116311-ad8ed7c508b0?q=80&w=800&auto=format&fit=crop", // Stock depósito/logística
-    skills: [t("equipDept4Skill1"), t("equipDept4Skill2"), t("equipDept4Skill3")],
+    image: "/equipos/logistica.jpeg",
+    skills: [t("equipDept4Skill1"), t("equipDept4Skill2"), t("equipDept4Skill3"), t("equipDept4Skill4")].filter(Boolean),
   },
   {
     id: "ventas",
+    tag: t("equipDept5Tag"),
     name: t("equipDept5Name"),
     desc: t("equipDept5Desc"),
     icon: Users,
-    image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=800&auto=format&fit=crop", // Stock equipo reunión/oficina
-    skills: [t("equipDept5Skill1"), t("equipDept5Skill2"), t("equipDept5Skill3")],
+    image: "/equipos/comercial.jpeg",
+    skills: [t("equipDept5Skill1"), t("equipDept5Skill2"), t("equipDept5Skill3")].filter(Boolean),
   },
 ];
 
@@ -122,15 +127,19 @@ export default function EquiposPage() {
 
                 {/* Contenido */}
                 <div className="w-full lg:w-1/2">
-                  <div className="inline-flex items-center gap-2 text-primary-600 font-bold uppercase tracking-widest text-sm mb-4">
-                    <Icon className="h-4 w-4" /> {t("equipDeptTag")}
-                  </div>
+                  {dept.tag && (
+                    <div className="inline-flex items-center gap-2 text-primary-600 font-bold uppercase tracking-widest text-sm mb-4">
+                      <Icon className="h-4 w-4" /> {dept.tag}
+                    </div>
+                  )}
                   <h2 className="text-3xl md:text-5xl font-heading font-extrabold text-navy-950 mb-6 leading-tight">
                     {dept.name}
                   </h2>
-                  <p className="text-gray-500 text-lg leading-relaxed mb-8">
-                    {dept.desc}
-                  </p>
+                  {dept.desc && (
+                    <p className="text-gray-500 text-lg leading-relaxed mb-8">
+                      {dept.desc}
+                    </p>
+                  )}
                   
                   {/* Skills/Tags */}
                   <div className="space-y-3">
