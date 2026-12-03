@@ -41,9 +41,56 @@ export default function EmpresaPage() {
         </div>
 
         <div className="absolute bottom-0 left-0 right-0 overflow-hidden leading-none z-10 h-16">
-          <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="w-full h-full fill-sky-50/50">
-            <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" />
+          <svg viewBox="0 0 1440 80" preserveAspectRatio="none" className="w-full h-full">
+            <path d="M0,32 C360,68 720,4 1080,34 C1260,48 1380,44 1440,36 L1440,80 L0,80 Z" className="fill-white/25" />
+            <path d="M0,48 C360,80 720,16 1080,48 C1260,64 1380,56 1440,48 L1440,80 L0,80 Z" className="fill-white" />
           </svg>
+        </div>
+      </section>
+
+      {/* ── NUESTROS FUNDADORES ── */}
+      <section className="py-16 lg:py-24 bg-white relative z-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
+          >
+            {/* Foto de los fundadores */}
+            <div className="lg:col-span-6">
+              <figure>
+                <div className="overflow-hidden rounded-2xl shadow-lg border border-slate-100 bg-white">
+                  <img
+                    src="/empresa/fundadores.jpg?v=2"
+                    alt={t("empresa.founders.caption")}
+                    className="w-full h-auto block"
+                  />
+                </div>
+                <figcaption className="mt-3 text-center text-sm italic text-gray-600">
+                  {t("empresa.founders.caption")}
+                </figcaption>
+              </figure>
+            </div>
+
+            {/* Texto institucional */}
+            <div className="lg:col-span-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-navy-950 tracking-tight">
+                {t("empresa.founders.title")}
+              </h2>
+              <div className="w-16 h-[3px] bg-accent-400 rounded-full mt-4 mb-7" />
+              <div className="space-y-5 text-gray-700 text-base sm:text-[17px] leading-relaxed">
+                <p>{t("empresa.founders.p1")}</p>
+                <p>
+                  {t("empresa.founders.p2")}{" "}
+                  <strong className="font-bold text-navy-950">
+                    {t("empresa.founders.p2Bold")}
+                  </strong>
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

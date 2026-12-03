@@ -4,17 +4,20 @@ import React, { useCallback, useSyncExternalStore } from "react";
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useStore } from "@/store/useStore";
 import { useTranslation } from "@/i18n";
 
 interface HeroSlide {
   id: number;
   image: string;
-  alt: string;
+  badge: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
   href: string;
-  /** Coordenadas porcentuales aproximadas del botón en el arte para dar feedback visual al pasar el mouse */
-  ctaBox: { left: string; bottom: string; width: string; height: string };
+  gradient: string;
+  contentMaxWidth: string;
 }
 
 export function HeroCarousel() {
@@ -24,24 +27,39 @@ export function HeroCarousel() {
   const HERO_SLIDES: HeroSlide[] = [
     {
       id: 1,
-      image: "/novedades/carrousel-1.png",
-      alt: "Lanzamiento: Nuevos productos — Conocé cada lanzamiento y descargá los flyers",
+      image: "/carousel-2.jpg",
+      badge: t("news.carousel.s1.badge"),
+      title: t("news.carousel.s1.title"),
+      description: t("news.carousel.s1.desc"),
+      ctaLabel: t("news.carousel.s1.cta"),
       href: "#ultimas-novedades",
-      ctaBox: { left: "6.4%", bottom: "14.5%", width: "52.5%", height: "11.5%" },
+      gradient:
+        "linear-gradient(90deg, rgba(6,21,32,0.95) 0%, rgba(6,21,32,0.85) 48%, rgba(6,21,32,0.22) 100%)",
+      contentMaxWidth: "max-w-xl",
     },
     {
       id: 2,
-      image: "/novedades/carrousel-2.png",
-      alt: "Catálogo Técnico de Productos — Edición digital 2026 disponible — Descargar catálogo PDF",
+      image: "/carousel-2.jpg",
+      badge: t("news.carousel.s2.badge"),
+      title: t("news.carousel.s2.title"),
+      description: t("news.carousel.s2.desc"),
+      ctaLabel: t("news.carousel.s2.cta"),
       href: "/catalogo-tecnico-prodelec-2026.pdf",
-      ctaBox: { left: "6.4%", bottom: "18%", width: "34.2%", height: "11.5%" },
+      gradient:
+        "linear-gradient(90deg, rgba(6,21,32,0.95) 0%, rgba(6,21,32,0.85) 48%, rgba(6,21,32,0.22) 100%)",
+      contentMaxWidth: "max-w-xl",
     },
     {
       id: 3,
-      image: "/novedades/carrousel-4.jpeg",
-      alt: "Novedad: Nuevos largos de abrazaderas de reparación — Conocé las medidas y descargá el flyer",
+      image: "/novedades/carrousel-4-bg.jpg",
+      badge: t("news.carousel.s3.badge"),
+      title: t("news.carousel.s3.title"),
+      description: t("news.carousel.s3.desc"),
+      ctaLabel: t("news.carousel.s3.cta"),
       href: "#flyer-abrazaderas-de-reparacion",
-      ctaBox: { left: "3.5%", bottom: "11.5%", width: "46.8%", height: "11.5%" },
+      gradient:
+        "linear-gradient(90deg, rgba(5,31,64,0.95) 0%, rgba(5,31,64,0.75) 38%, rgba(5,31,64,0.0) 58%)",
+      contentMaxWidth: "max-w-md lg:max-w-lg",
     },
   ];
 
@@ -80,43 +98,65 @@ export function HeroCarousel() {
           {HERO_SLIDES.map((slide) => {
             const isAnchor = slide.href.startsWith("#");
             const isPdf = slide.href.endsWith(".pdf");
-            const slideInner = (
-              <div className="relative w-full max-w-[1752px] mx-auto aspect-[2/1] max-h-[82vh] flex items-center justify-center">
-                <img
-                  src={slide.image}
-                  alt={slide.alt}
-                  className="w-full h-full object-contain select-none transition-transform duration-500 group-hover:scale-[1.008]"
-                />
-                {/* Zona interactiva del botón del banner con feedback hover */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute rounded-full transition-all duration-300 ring-0 group-hover:ring-2 group-hover:ring-sky-300/90 group-hover:bg-sky-400/15 group-hover:shadow-[0_0_24px_rgba(56,189,248,0.35)]"
-                  style={slide.ctaBox}
-                />
-              </div>
+
+            const ctaButton = (
+              <span className="inline-flex items-center gap-3 rounded-full bg-white hover:bg-primary-50 text-navy-950 font-extrabold text-sm sm:text-base lg:text-[18px] px-6 sm:px-8 py-3.5 sm:py-4 shadow-xl transition-all duration-200 group-hover/cta:scale-[1.02] group-hover/cta:shadow-2xl">
+                <span>{slide.ctaLabel}</span>
+                <ArrowRight className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover/cta:translate-x-1" />
+              </span>
             );
 
             return (
               <div className="relative flex-[0_0_100%] min-w-0 bg-navy-950" key={slide.id}>
-                {isAnchor || isPdf ? (
-                  <a
-                    href={slide.href}
-                    target={isPdf ? "_blank" : undefined}
-                    rel={isPdf ? "noopener noreferrer" : undefined}
-                    aria-label={slide.alt}
-                    className="group block w-full cursor-pointer focus:outline-none"
-                  >
-                    {slideInner}
-                  </a>
-                ) : (
-                  <Link
-                    href={slide.href}
-                    aria-label={slide.alt}
-                    className="group block w-full cursor-pointer focus:outline-none"
-                  >
-                    {slideInner}
-                  </Link>
-                )}
+                <div className="relative w-full max-w-[1752px] mx-auto min-h-[420px] sm:min-h-[480px] lg:aspect-[2/1] lg:max-h-[78vh] flex items-center overflow-hidden">
+                  {/* Fondo fotográfico */}
+                  <img
+                    src={slide.image}
+                    alt={slide.title}
+                    className="absolute inset-0 w-full h-full object-cover object-center select-none"
+                  />
+
+                  {/* Degradado de contraste */}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{ background: slide.gradient }}
+                  />
+
+                  {/* Contenido editorial (-25% en textos, botones en tamaño completo y badge azul corporativo) */}
+                  <div className="relative z-10 w-full px-6 sm:px-12 lg:px-20 py-14 sm:py-16">
+                    <div className={slide.contentMaxWidth}>
+                      <span className="inline-flex items-center rounded-full bg-primary-600 text-white px-4 py-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] shadow-md mb-4 sm:mb-5">
+                        {slide.badge}
+                      </span>
+
+                      <h2 className="text-2xl sm:text-3xl md:text-[38px] lg:text-[44px] font-heading font-extrabold text-white leading-[1.08] tracking-tight mb-3.5 sm:mb-4">
+                        {slide.title}
+                      </h2>
+
+                      <p className="text-xs sm:text-sm md:text-[15px] lg:text-[16px] text-slate-200 leading-relaxed mb-6 sm:mb-8">
+                        {slide.description}
+                      </p>
+
+                      {isAnchor || isPdf ? (
+                        <a
+                          href={slide.href}
+                          target={isPdf ? "_blank" : undefined}
+                          rel={isPdf ? "noopener noreferrer" : undefined}
+                          className="group/cta inline-block focus:outline-none"
+                        >
+                          {ctaButton}
+                        </a>
+                      ) : (
+                        <Link
+                          href={slide.href}
+                          className="group/cta inline-block focus:outline-none"
+                        >
+                          {ctaButton}
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}
