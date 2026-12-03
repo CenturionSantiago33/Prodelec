@@ -11,7 +11,6 @@ import {
   List,
   SlidersHorizontal,
   Search,
-  Download,
   BookOpen,
   X,
 } from "lucide-react";
@@ -276,19 +275,10 @@ function CatalogContent() {
                 href="/catalogo-tecnico-prodelec-2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline-corp text-xs sm:text-sm py-3 px-5 justify-center"
+                className="btn-primary-corp text-xs sm:text-sm py-3 px-5 justify-center"
               >
                 <BookOpen className="h-4 w-4 shrink-0" />
                 <span>{t("generalCatalogPdf")}</span>
-              </a>
-              <a
-                href="/pdf/ficha-tecnica"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary-corp text-xs sm:text-sm py-3 px-5 justify-center"
-              >
-                <Download className="h-4 w-4 shrink-0" />
-                <span>{t("techSheetUnified")}</span>
               </a>
             </div>
           </div>

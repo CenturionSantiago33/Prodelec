@@ -8,7 +8,7 @@ import { useStore } from "@/store/useStore";
 import { useTranslation, getTranslatedCategory, getTranslatedProduct } from "@/i18n";
 import { ProductCard } from "@/components/product/ProductCard";
 import {
-  Download, BookOpen, Search, X, ArrowRight, FileText, FileDown,
+  BookOpen, Search, X, ArrowRight, FileText, FileDown,
   Droplets, Waves, Flame, Sprout,
 } from "lucide-react";
 import { productMatchesQuery } from "@/lib/catalog";
@@ -115,19 +115,10 @@ function CategoriasContent() {
                 href="/catalogo-tecnico-prodelec-2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline-corp text-xs sm:text-[13px] py-3 px-5 justify-center"
+                className="btn-primary-corp text-xs sm:text-[13px] py-3 px-5 justify-center"
               >
                 <BookOpen className="h-4 w-4 shrink-0" />
                 <span>{t("common.officialCatalog")}</span>
-              </a>
-              <a
-                href="/pdf/ficha-tecnica"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary-corp text-xs sm:text-[13px] py-3 px-5 justify-center"
-              >
-                <Download className="h-4 w-4 shrink-0" />
-                <span>{t("common.unifiedSpecs")}</span>
               </a>
             </div>
           </div>

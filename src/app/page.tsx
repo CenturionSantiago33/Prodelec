@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Download,
 } from "lucide-react";
-import { useCatalog } from "@/components/system/CatalogProvider";
 import { CLIENTS, COUNTRIES } from "@/data/company";
 import { useStore } from "@/store/useStore";
 import { useTranslation } from "@/i18n";
@@ -56,9 +55,6 @@ export default function Home() {
       position: "center 45%",
     },
   ];
-
-  // Novedades desde el proveedor (incluye los cambios del admin)
-  const { novelties: NOTICIAS } = useCatalog();
 
   const [slideIndex, setSlideIndex] = useState(0);
   const slideCount = SLIDES.length;
@@ -420,116 +416,31 @@ export default function Home() {
             </div>
             <Link
               href="/novedades"
-              className="mt-6 md:mt-0 flex items-center gap-2 font-heading font-bold text-primary-600 hover:text-primary-700 uppercase tracking-wider text-xs sm:text-sm transition-colors"
+              className="btn-primary-corp mt-6 md:mt-0 tracking-wider text-xs sm:text-sm"
+              style={{ textTransform: "uppercase" }}
             >
-              {t("home.news.viewAll")} <ArrowRight className="h-4 w-4" />
+              <span>{t("home.news.viewAll")}</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          {/* Layout editorial */}
-          <div className="lg:grid lg:grid-cols-12 lg:gap-8">
-
-            {/* Noticia principal */}
-            <motion.article
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-7 group"
+          {/* Imagen destacada de novedades */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <Link
+              href="/novedades"
+              className="block group overflow-hidden rounded-xl shadow-md"
             >
-              <Link href="/novedades" className="block">
-                <div
-                  className="relative overflow-hidden rounded-xl"
-                  style={{ height: "clamp(280px, 35vw, 420px)" }}
-                >
-                  <img
-                    src={NOTICIAS[0].image}
-                    alt={NOTICIAS[0].title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background: "linear-gradient(to top, rgba(6,21,32,0.9) 0%, transparent 60%)",
-                    }}
-                  />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span
-                        className="bg-primary-600 text-white px-2.5 py-0.5 font-heading font-bold uppercase tracking-widest text-[9px] rounded"
-                      >
-                        {NOTICIAS[0].category}
-                      </span>
-                      <span
-                        className="text-gray-300 font-bold uppercase tracking-widest text-[10px]"
-                      >
-                        {NOTICIAS[0].date}
-                      </span>
-                    </div>
-                    <h3
-                      className="font-heading font-black text-white group-hover:text-accent-400 transition-colors"
-                      style={{ fontSize: "clamp(18px, 2vw, 24px)", letterSpacing: "-0.02em" }}
-                    >
-                      {NOTICIAS[0].title}
-                    </h3>
-                  </div>
-                </div>
-                <div className="py-4 border-b border-gray-200">
-                  <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-3">
-                    {NOTICIAS[0].excerpt}
-                  </p>
-                  <span className="font-heading font-bold text-primary-600 uppercase tracking-wider text-xs flex items-center gap-1.5 hover:gap-2 transition-all">
-                    {t("common.seeMore")} <ArrowRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-            </motion.article>
-
-            {/* Noticias secundarias */}
-            <div className="lg:col-span-5 mt-8 lg:mt-0 flex flex-col justify-between gap-px bg-gray-200 rounded-xl overflow-hidden">
-              {NOTICIAS.slice(1).map((news, i) => (
-                <motion.article
-                  key={news.id}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="bg-white group"
-                >
-                  <Link href="/novedades" className="flex gap-0 h-full">
-                    <div
-                      className="relative shrink-0 overflow-hidden"
-                      style={{ width: "130px", minHeight: "130px" }}
-                    >
-                      <img
-                        src={news.image}
-                        alt={news.title}
-                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                    <div className="flex flex-col justify-center p-5 flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span
-                          className="bg-navy-950 text-white px-2 py-0.5 font-heading font-bold uppercase tracking-widest text-[9px] rounded"
-                        >
-                          {news.category}
-                        </span>
-                        <span className="text-gray-400 font-bold uppercase text-[9px]">
-                          {news.date}
-                        </span>
-                      </div>
-                      <h3 className="font-heading font-bold text-navy-950 text-xs sm:text-sm leading-tight mb-2 group-hover:text-primary-600 transition-colors line-clamp-2">
-                        {news.title}
-                      </h3>
-                      <span className="font-heading font-bold text-primary-600 uppercase tracking-wider flex items-center gap-1 text-[10px]">
-                        {t("common.seeMore")} <ArrowRight className="h-3 w-3" />
-                      </span>
-                    </div>
-                  </Link>
-                </motion.article>
-              ))}
-            </div>
-
-          </div>
+              <img
+                src="/novedades/nuevos-productos.png"
+                alt={t("home.news.title")}
+                className="w-full h-auto block group-hover:scale-[1.01] transition-transform duration-500"
+              />
+            </Link>
+          </motion.div>
         </div>
       </section>
 
