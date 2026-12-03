@@ -154,9 +154,6 @@ export default function EquiposPage() {
                   </div>
 
                   <div className="mt-10">
-                    <Link href="/contacto" className="inline-flex items-center font-bold text-primary-600 hover:text-primary-800 transition-colors group">
-                      {t("equipContactDept")} <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
                   </div>
                 </div>
               </motion.div>

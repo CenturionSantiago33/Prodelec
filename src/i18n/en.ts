@@ -300,7 +300,6 @@ export const en: typeof es = {
   "equipment.hero.title": "Our Teams",
   "equipment.hero.desc": "We work together to advise you, develop and improve quality products, and respond promptly to your orders.",
   "equipment.deptTag": "Technical Department",
-  "equipment.contactDept": "Contact this department",
   "equipment.cultureTitle": "The Value of Technical Expertise",
   "equipment.cultureDesc": "Our ISO 9001:2015 certification reflects close coordination across engineering, mold making, injection molding, laboratory testing, and logistics.",
   "equipment.btnHistory": "Learn about our company history",

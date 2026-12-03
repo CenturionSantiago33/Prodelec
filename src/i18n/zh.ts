@@ -300,7 +300,6 @@ export const zh: typeof es = {
   "equipment.hero.title": "我们的团队",
   "equipment.hero.desc": "我们齐心协力为您提供专业建议，研发并改进优质产品，快速响应您的每一份订单。",
   "equipment.deptTag": "技术部门",
-  "equipment.contactDept": "直接对接该部门",
   "equipment.cultureTitle": "工业制造的技术灵魂",
   "equipment.cultureDesc": "ISO 9001:2015 质量体系的贯彻，依赖于工程研发、模具雕琢、注塑车间、理化检测与精准物流的无缝协同。",
   "equipment.btnHistory": "查阅企业发展历程",

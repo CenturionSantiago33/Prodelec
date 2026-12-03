@@ -212,7 +212,6 @@ export const createTranslator = (lang: LanguageCode = "ES"): TranslateFn => {
       equipCultureTitle: "equipment.cultureTitle",
       equipCultureDesc: "equipment.cultureDesc",
       equipCultureBtn: "equipment.btnHistory",
-      equipContactDept: "equipment.contactDept",
 
       // Product detail & badges
       catHomologated: "badge.homologado",

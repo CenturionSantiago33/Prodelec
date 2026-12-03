@@ -300,7 +300,6 @@ export const pt: typeof es = {
   "equipment.hero.title": "Nossas equipes",
   "equipment.hero.desc": "Trabalhamos juntos para assessorar você, desenvolver e melhorar produtos de qualidade e responder com agilidade aos seus pedidos.",
   "equipment.deptTag": "Departamento Técnico",
-  "equipment.contactDept": "Contatar este departamento",
   "equipment.cultureTitle": "O valor da competência técnica",
   "equipment.cultureDesc": "A certificação ISO 9001:2015 consolida a integração harmoniosa entre desenvolvimento, ferramentaria, injeção plástica e logística.",
   "equipment.btnHistory": "Conhecer a trajetória da empresa",
