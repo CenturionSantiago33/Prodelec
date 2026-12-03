@@ -106,8 +106,7 @@ export function ProductCard({ product: rawProduct, viewMode = "grid" }: ProductC
               {product.technicalSheet && (
                 <a
                   href={product.technicalSheet}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  download
                   className="inline-flex items-center gap-1 text-[12px] font-medium text-slate-500 transition-colors hover:text-navy-950"
                 >
                   <FileText className="h-3.5 w-3.5" />
@@ -186,13 +185,25 @@ export function ProductCard({ product: rawProduct, viewMode = "grid" }: ProductC
           </div>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-          <Link
-            href={`/productos/${product.slug}`}
-            className="inline-flex items-center gap-1 text-[12px] font-semibold text-primary-700 transition-colors hover:text-primary-900"
-          >
-            {t("common.viewFull")} <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <Link
+              href={`/productos/${product.slug}`}
+              className="inline-flex items-center gap-1 text-[12px] font-semibold text-primary-700 transition-colors hover:text-primary-900"
+            >
+              {t("common.viewFull")} <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            {product.technicalSheet && (
+              <a
+                href={product.technicalSheet}
+                download
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 transition-colors hover:text-navy-950"
+              >
+                <FileText className="h-3.5 w-3.5" />
+                {t("common.technicalSheet")}
+              </a>
+            )}
+          </div>
 
           <button
             onClick={handleAddToCart}

@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   Table2,
   FileDown,
+  Info,
   Layers,
 } from "lucide-react";
 import { motion } from "framer-motion";
@@ -344,24 +345,24 @@ export default function ProductDetailPage() {
                   </h3>
                   <div className="bg-slate-50 rounded-xl p-5 border border-slate-200/80 space-y-4">
                     <div className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">
-                        ✓
+                      <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ${currentProd.homologado ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}`}>
+                        {currentProd.homologado ? "✓" : <Info className="h-4 w-4" />}
                       </div>
                       <div>
                         <h4 className="text-xs font-bold text-navy-950 uppercase">{t("standardsIram")}</h4>
                         <p className="text-xs text-slate-500 mt-0.5">
-                          {t("product.standardsIramDesc")}
+                          {t(currentProd.homologado ? "product.homologatedCatalogDesc" : "product.notHomologatedCatalogDesc")}
                         </p>
                       </div>
                     </div>
                     <div className="flex items-start gap-3 pt-3 border-t border-slate-200">
                       <div className="w-8 h-8 rounded-lg bg-primary-100 text-primary-700 flex items-center justify-center font-bold text-sm shrink-0">
-                        💧
+                        <FileDown className="h-4 w-4" />
                       </div>
                       <div>
                         <h4 className="text-xs font-bold text-navy-950 uppercase">{t("standardsPotableWater")}</h4>
                         <p className="text-xs text-slate-500 mt-0.5">
-                          {t("product.standardsPotableDesc")}
+                          {t("product.productSheetDesc")}
                         </p>
                       </div>
                     </div>
