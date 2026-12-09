@@ -11,7 +11,7 @@ import {
   BookOpen, Search, X, ArrowRight, FileText, FileDown,
   Droplets, Waves, Flame, Sprout,
 } from "lucide-react";
-import { productMatchesQuery } from "@/lib/catalog";
+import { productMatchesQuery, getCategoryHref } from "@/lib/catalog";
 import { NICHE_ORDER, type Niche } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -233,10 +233,12 @@ function CategoriasContent() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                     {list.map((cat) => {
                       const count = productCountMap[cat.id] || 0;
+                      const href = getCategoryHref(cat.id, allProducts);
+                      const isDirectProduct = href.startsWith("/productos/");
                       return (
                         <Link
                           key={cat.id}
-                          href={`/categorias?categoria=${cat.id}`}
+                          href={href}
                           className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all duration-200 hover:border-slate-300 hover:shadow-md"
                         >
                           {/* Imagen */}
@@ -264,7 +266,7 @@ function CategoriasContent() {
                                 {count} {t("catalog.productsWord")}
                               </span>
                               <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-primary-700 transition-colors group-hover:text-primary-900">
-                                {t("catalog.viewProducts")}
+                                {isDirectProduct ? t("common.viewProduct") : t("catalog.viewProducts")}
                                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                               </span>
                             </div>

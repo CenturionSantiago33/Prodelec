@@ -20,24 +20,6 @@ export function DocumentCards() {
       url: "/catalogo-tecnico-prodelec-2026.pdf",
     },
     {
-      title: t("news.docTitleSpecs"),
-      category: t("news.docCategorySheet"),
-      pages: `12 ${t("news.docPageUnit")}`,
-      size: "4.2 MB",
-      date: t("news.docDateAug"),
-      available: true,
-      url: "/pdf/ficha-tecnica",
-    },
-    {
-      title: t("news.docTitleManual"),
-      category: t("news.docCatManualWork"),
-      pages: `8 ${t("news.docPageUnit")}`,
-      size: "3.5 MB",
-      date: t("news.docDateAug"),
-      available: true,
-      url: "/pdf/ficha-tecnica",
-    },
-    {
       title: t("news.docTitleCert"),
       category: t("news.docCatCertOaa"),
       pages: `1 ${t("news.docPageUnitOne")}`,
@@ -68,7 +50,7 @@ export function DocumentCards() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
           {DOCUMENTS.map((doc, i) => (
             <motion.div
               key={i}

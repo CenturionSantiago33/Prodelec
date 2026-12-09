@@ -6,6 +6,7 @@ import { Mail, MapPin, Phone, Clock, ExternalLink, ArrowRight } from "lucide-rea
 import { useCatalog } from "@/components/system/CatalogProvider";
 import { useStore } from "@/store/useStore";
 import { useTranslation, getTranslatedCategory } from "@/i18n";
+import { getCategoryHref } from "@/lib/catalog";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -34,7 +35,7 @@ function LinkedinIcon({ className }: { className?: string }) {
 const WHATSAPP_NUMBER = "5491139122763";
 
 export function Footer() {
-  const { categories } = useCatalog();
+  const { categories, products } = useCatalog();
   const currentYear = new Date().getFullYear();
   const language = useStore(state => state.language);
   const t = useTranslation(language);
@@ -156,7 +157,7 @@ export function Footer() {
               {categories.slice(0, 10).map((category) => (
                 <li key={category.id}>
                   <Link
-                    href={`/productos?categoria=${category.slug}`}
+                    href={getCategoryHref(category.id, products, "/productos")}
                     className="text-sm text-gray-400 hover:text-white transition-colors flex items-center gap-2"
                   >
                     <span className="w-1 h-1 bg-primary-600 inline-block shrink-0" />

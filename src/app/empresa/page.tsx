@@ -188,7 +188,7 @@ export default function EmpresaPage() {
               href="/contacto"
               className="inline-flex items-center gap-3 px-10 py-5 rounded-2xl bg-gradient-to-r from-primary-500 to-electric text-navy-950 font-extrabold text-base uppercase tracking-wider shadow-xl shadow-electric/20 hover:scale-105 transition-all"
             >
-              {t("empresaConsult")} <ArrowRight className="h-5 w-5" />
+              {t("home.hero.btnContact")} <ArrowRight className="h-5 w-5" />
             </Link>
           </div>
         </div>

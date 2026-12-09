@@ -15,6 +15,7 @@ import { useTranslation } from "@/i18n/translations";
 import { useCatalog } from "@/components/system/CatalogProvider";
 import { getTranslatedCategory } from "@/i18n";
 import { NICHE_ORDER, type Niche } from "@/types";
+import { getCategoryHref } from "@/lib/catalog";
 
 const emptySubscribe = () => () => {};
 /** true solo en el cliente, sin setState en efectos (evita mismatch de hidratación). */
@@ -269,7 +270,7 @@ export function Navbar() {
                                       return (
                                         <li key={`${group.niche}-${cat.id}`}>
                                           <Link
-                                            href={`/categorias?categoria=${cat.id}`}
+                                            href={getCategoryHref(cat.id, rawProducts)}
                                             onMouseEnter={() => setHoveredCategoryId(cat.id)}
                                             onFocus={() => setHoveredCategoryId(cat.id)}
                                             onClick={closeDropdown}
@@ -317,7 +318,7 @@ export function Navbar() {
                                 </div>
                                 <div className="flex shrink-0 items-center gap-2">
                                   <Link
-                                    href={`/categorias?categoria=${activeHoveredCategory.id}`}
+                                    href={getCategoryHref(activeHoveredCategory.id, rawProducts)}
                                     onClick={closeDropdown}
                                     className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary-600 px-4 text-[12.5px] font-semibold text-white transition-colors hover:bg-primary-500"
                                   >
@@ -548,7 +549,7 @@ export function Navbar() {
                               {group.categories.map((cat) => (
                                 <Link
                                   key={`${group.niche}-${cat.id}`}
-                                  href={`/categorias?categoria=${cat.id}`}
+                                  href={getCategoryHref(cat.id, rawProducts)}
                                   onClick={() => setIsMobileMenuOpen(false)}
                                   className="flex items-center justify-between px-2 py-1.5 rounded-md text-[13px] text-slate-700 font-medium hover:bg-slate-200/60"
                                 >

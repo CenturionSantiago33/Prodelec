@@ -129,3 +129,38 @@ export function buildCategoryCounts(
   });
   return map;
 }
+
+/**
+ * Familias integradas por un único producto que redirigen directamente al
+ * detalle del producto sin pasar por la pantalla intermedia de categoría.
+ */
+export const DIRECT_PRODUCT_CATEGORY_IDS = new Set<string>([
+  "soporte-antifraude",
+  "niples",
+  "cepos",
+  "bulones",
+  "collar-toma-carga",
+  "cincha-metalica",
+  "til",
+  "empalmes-goma-cloacal",
+  "marco-tapa-cloacal",
+]);
+
+/**
+ * Devuelve la ruta de destino al hacer clic en una familia de producto.
+ * Si la familia está en `DIRECT_PRODUCT_CATEGORY_IDS` y tiene exactamente un
+ * producto, devuelve `/productos/<slug>`; de lo contrario, el listado filtrado.
+ */
+export function getCategoryHref(
+  categoryId: string,
+  products: Product[],
+  fallbackBase: "/categorias" | "/productos" = "/categorias"
+): string {
+  if (DIRECT_PRODUCT_CATEGORY_IDS.has(categoryId)) {
+    const matching = products.filter((p) => p.categoryId === categoryId);
+    if (matching.length === 1) {
+      return `/productos/${matching[0].slug}`;
+    }
+  }
+  return `${fallbackBase}?categoria=${categoryId}`;
+}
