@@ -183,7 +183,7 @@ export const es = {
   // Catálogo Page
   "catalog.eyebrow": "Catálogo Técnico Industrial",
   "catalog.title": "Catálogo de Productos por Categoría",
-  "catalog.subtitle": "Explorá nuestras líneas técnicas homologadas para redes de distribución de agua potable, saneamiento y gas.",
+  "catalog.subtitle": "Explorá nuestras líneas de productos para redes de distribución de agua potable, saneamiento, riego y gas.",
   "catalog.dropdownTitle": "Catálogo de productos",
   "catalog.linesVariants": "Líneas y variantes",
   "catalog.searchPlaceholder": "Buscar por nombre, código, medida o modelo...",

@@ -66,8 +66,8 @@ export const categories: Category[] = [
       zh: "认证ABS系列与经济型PP系列，适用于DN50至DN250 PVC管网入户分支连接。",
     },
     subcategories: [
-      "Línea ABS (ADA-ERB / ADA-IRB / ADA-RAP / AD-EST / AD-INS)",
-      "Línea Económica PP (AD-EST / AD-INS / AD-RAP)",
+      "Línea ABS (ADA-ERB / ADA-IRB / ADA-RAP / ADA-EST / ADA-INS)",
+      "Línea Económica PP (ADA-EST / ADA-INS / ADA-RAP)",
     ],
   },
   {
@@ -1152,7 +1152,7 @@ export const products: Product[] = [
     tags: ["estandar", "doble_bulon", "agua_potable"],
     technicalSheet: "/fichas/ficha-tecnica-abrazadera-sta-abs.pdf",
     images: ["/productos/fotos/abrazadera-ad-est-abs.jpeg"],
-    name: "Abrazadera Derivación ABS Estándar (AD-EST)",
+    name: "Abrazadera Derivación ABS Estándar (ADA-EST)",
     description:
       "Abrazadera de derivación en ABS estándar con salida rosca hembra 1/2\", 3/4\", 1\" y 1 1/4\" para red PVC DN50 a 250. Bulonería de acero al carbono con Dacromet.",
     features: [
@@ -1183,7 +1183,7 @@ export const products: Product[] = [
     tags: ["homologado", "inserto", "doble_bulon", "agua_potable"],
     technicalSheet: "/fichas/abrazadera-de-derivacion-ins-abs.pdf",
     images: ["/productos/catalogo-2026/abrazadera-ad-ins-abs.webp"],
-    name: "Abrazadera Derivación ABS con Inserto de Bronce (AD-INS)",
+    name: "Abrazadera Derivación ABS con Inserto de Bronce (ADA-INS)",
     description:
       "Abrazadera de derivación en ABS con inserto de bronce rosca hembra 1/2\", 3/4\" y 1\" para red PVC DN50 a 250. Junta NBR IRAM 113035. Homologada por AySA.",
     features: [
@@ -1214,7 +1214,7 @@ export const products: Product[] = [
     tags: ["economica", "estandar", "doble_bulon", "agua_potable"],
     technicalSheet: "/fichas/ficha-tecnica-abrazadera-sta-pp.pdf",
     images: ["/productos/catalogo-2026/abrazadera-ad-est-pp.webp"],
-    name: "Abrazadera Derivación PP Estándar (AD-EST)",
+    name: "Abrazadera Derivación PP Estándar (ADA-EST)",
     description:
       "Línea económica en polipropileno para acometida domiciliaria sobre PVC DN50 a 250, salida rosca hembra 1/2\", 3/4\", 1\" y 1 1/4\".",
     features: [
@@ -1244,7 +1244,7 @@ export const products: Product[] = [
     tags: ["economica", "inserto", "doble_bulon", "agua_potable"],
     technicalSheet: "/fichas/abrazadera-de-derivacion-ins-pp.pdf",
     images: ["/productos/fotos/abrazadera-ad-ins-pp.jpeg"],
-    name: "Abrazadera Derivación PP con Inserto (AD-INS)",
+    name: "Abrazadera Derivación PP con Inserto (ADA-INS)",
     description:
       "Línea económica en polipropileno con inserto de bronce rosca hembra 1/2\", 3/4\" y 1\" para acometida domiciliaria sobre PVC DN50 a 250.",
     features: [
@@ -1274,7 +1274,7 @@ export const products: Product[] = [
     tags: ["economica", "racor_plastico", "doble_bulon", "agua_potable"],
     technicalSheet: "/fichas/ficha-tecnica-abrazadera-pp-salida-pead.pdf",
     images: ["/productos/fotos/abrazadera-ad-rap-pp.jpeg"],
-    name: "Abrazadera Derivación PP Salida Directa PEAD (AD-RAP)",
+    name: "Abrazadera Derivación PP Salida Directa PEAD (ADA-RAP)",
     description:
       "Línea económica en polipropileno con conexión directa a PEAD 20 / 25 mediante racord de compresión sobre red PVC DN50 a 250.",
     features: [
