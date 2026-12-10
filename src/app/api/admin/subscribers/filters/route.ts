@@ -22,7 +22,7 @@ export async function PUT(request: Request) {
     );
   }
 
-  const updated = await updateBlockedDomains(raw);
+  const updated = updateBlockedDomains(raw);
   return NextResponse.json({
     blockedDomains: updated.blockedDomains,
     subscribers: updated.subscribers,

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdmin, unauthorized } from "@/lib/apiAuth";
-import { addAdminCategory, getCatalogData } from "@/lib/catalogStore";
+import { getCatalogData, saveCatalog } from "@/lib/catalogStore";
 import type { Category, Niche } from "@/types";
 
 export const runtime = "nodejs";
@@ -18,20 +18,20 @@ const VALID_NICHES: Niche[] = ["agua", "saneamiento", "riego", "gas"];
 
 export async function GET() {
   if (!(await isAdmin())) return unauthorized();
-  const { categories, products } = await getCatalogData();
+  const { categories, products } = getCatalogData();
   return NextResponse.json({ categories, products });
 }
 
 export async function POST(req: Request) {
   if (!(await isAdmin())) return unauthorized();
   const body = await req.json().catch(() => ({}));
-  const { categories } = await getCatalogData();
+  const db = getCatalogData();
 
   const name = String(body?.name ?? "Familia nueva").trim() || "Familia nueva";
   const slug = String(body?.slug ?? "").trim() || slugify(name) || `familia-${Date.now()}`;
   const id = String(body?.id ?? "").trim() || slug;
 
-  if (categories.some((c) => c.id === id)) {
+  if (db.categories.some((c) => c.id === id)) {
     return NextResponse.json(
       { ok: false, error: "Ya existe una familia con ese identificador" },
       { status: 400 }
@@ -58,26 +58,15 @@ export async function POST(req: Request) {
     niches: niches && niches.length > 0 ? niches : undefined,
     subcategories: subcategories && subcategories.length > 0 ? subcategories : undefined,
     technicalSheet: body?.technicalSheet ? String(body.technicalSheet).trim() : undefined,
-    order:
-      typeof body?.order === "number" && !Number.isNaN(body.order)
-        ? body.order
-        : categories.length + 1,
+    order: typeof body?.order === "number" && !Number.isNaN(body.order) ? body.order : db.categories.length + 1,
     nameI18n: { es: name, en: name, pt: name, zh: name },
-    ...(description
-      ? { descriptionI18n: { es: description, en: description, pt: description, zh: description } }
-      : {}),
+    ...(description ? { descriptionI18n: { es: description, en: description, pt: description, zh: description } } : {}),
     ...(subcategories && subcategories.length > 0
-      ? {
-          subcategoriesI18n: {
-            es: subcategories,
-            en: subcategories,
-            pt: subcategories,
-            zh: subcategories,
-          },
-        }
+      ? { subcategoriesI18n: { es: subcategories, en: subcategories, pt: subcategories, zh: subcategories } }
       : {}),
   };
 
-  await addAdminCategory(category);
+  db.categories = [...db.categories, category];
+  saveCatalog(db);
   return NextResponse.json({ ok: true, category });
 }

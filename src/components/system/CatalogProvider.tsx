@@ -52,7 +52,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(() => {
     setLoading(true);
-    fetch("/api/catalog", { cache: "no-store" })
+    fetch("/api/catalog")
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (json && Array.isArray(json.categories) && Array.isArray(json.products)) {

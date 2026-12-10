@@ -1,10 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAdmin, unauthorized } from "@/lib/apiAuth";
-import {
-  deleteAdminCategory,
-  getCatalogData,
-  updateAdminCategory,
-} from "@/lib/catalogStore";
+import { getCatalogData, saveCatalog } from "@/lib/catalogStore";
 import type { Category, Niche } from "@/types";
 
 export const runtime = "nodejs";
@@ -19,12 +15,13 @@ export async function PUT(
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
 
-  const { categories } = await getCatalogData();
-  const current = categories.find((c) => c.id === id);
-  if (!current) {
+  const db = getCatalogData();
+  const idx = db.categories.findIndex((c) => c.id === id);
+  if (idx === -1) {
     return NextResponse.json({ ok: false, error: "Familia no encontrada" }, { status: 404 });
   }
 
+  const current = db.categories[idx];
   const nextName = body?.name !== undefined ? String(body.name).trim() : current.name;
   const nextDescription =
     body?.description !== undefined ? String(body.description) : current.description;
@@ -42,7 +39,8 @@ export async function PUT(
         : current.niches
       : current.niches;
 
-  const patch: Partial<Category> = {
+  const updated: Category = {
+    ...current,
     ...(body?.name !== undefined ? { name: nextName } : {}),
     ...(body?.slug !== undefined ? { slug: String(body.slug).trim() || current.slug } : {}),
     ...(body?.description !== undefined ? { description: nextDescription } : {}),
@@ -52,32 +50,26 @@ export async function PUT(
       ? { technicalSheet: String(body.technicalSheet).trim() || undefined }
       : {}),
     ...(body?.order !== undefined
-      ? {
-          order:
-            typeof body.order === "number" && !Number.isNaN(body.order)
-              ? body.order
-              : current.order,
-        }
+      ? { order: typeof body.order === "number" && !Number.isNaN(body.order) ? body.order : current.order }
       : {}),
     ...(nextNiches !== undefined ? { niches: nextNiches } : {}),
     ...(nextSubcategories !== undefined ? { subcategories: nextSubcategories } : {}),
+    id,
   };
 
   if (body?.name !== undefined && current.nameI18n) {
-    patch.nameI18n = { ...current.nameI18n, es: nextName };
+    updated.nameI18n = { ...current.nameI18n, es: nextName };
   }
   if (body?.description !== undefined && current.descriptionI18n) {
-    patch.descriptionI18n = { ...current.descriptionI18n, es: nextDescription ?? "" };
+    updated.descriptionI18n = { ...current.descriptionI18n, es: nextDescription ?? "" };
   }
   if (body?.subcategories !== undefined && current.subcategoriesI18n && nextSubcategories) {
-    patch.subcategoriesI18n = { ...current.subcategoriesI18n, es: nextSubcategories };
+    updated.subcategoriesI18n = { ...current.subcategoriesI18n, es: nextSubcategories };
   }
 
-  const category = await updateAdminCategory(id, patch);
-  if (!category) {
-    return NextResponse.json({ ok: false, error: "Familia no encontrada" }, { status: 404 });
-  }
-  return NextResponse.json({ ok: true, category });
+  db.categories[idx] = updated;
+  saveCatalog(db);
+  return NextResponse.json({ ok: true, category: updated });
 }
 
 export async function DELETE(
@@ -86,6 +78,9 @@ export async function DELETE(
 ) {
   if (!(await isAdmin())) return unauthorized();
   const { id } = await params;
-  await deleteAdminCategory(id);
+
+  const db = getCatalogData();
+  db.categories = db.categories.filter((c) => c.id !== id);
+  saveCatalog(db);
   return NextResponse.json({ ok: true });
 }

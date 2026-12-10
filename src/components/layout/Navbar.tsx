@@ -53,7 +53,7 @@ export function Navbar() {
 
   const categories = useMemo(() => {
     return rawCategories.map((c) => getTranslatedCategory(c, language));
-  }, [rawCategories, language]);
+  }, [language]);
 
   const productCountMap = useMemo(() => {
     const map: Record<string, number> = {};
@@ -61,7 +61,7 @@ export function Navbar() {
       map[cat.id] = rawProducts.filter((p) => p.categoryId === cat.id).length;
     });
     return map;
-  }, [rawCategories, rawProducts]);
+  }, []);
 
   const activeHoveredCategory = useMemo(() => {
     return categories.find((c) => c.id === hoveredCategoryId) || categories[0];

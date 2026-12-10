@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -10,26 +10,16 @@ import { CatalogProvider } from "@/components/system/CatalogProvider";
 import { PageViewTracker } from "@/components/system/PageViewTracker";
 import { SITE } from "@/lib/site";
 
-const plexSans = localFont({
-  src: [
-    { path: "./fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-latin-700-normal.woff2", weight: "700", style: "normal" },
-  ],
+const plexSans = IBM_Plex_Sans({
+  weight: ["400", "500", "600", "700"],
   variable: "--font-plex-sans",
-  display: "swap",
+  subsets: ["latin"],
 });
 
-const plexCondensed = localFont({
-  src: [
-    { path: "./fonts/ibm-plex-sans-condensed-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-condensed-latin-500-normal.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-condensed-latin-600-normal.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/ibm-plex-sans-condensed-latin-700-normal.woff2", weight: "700", style: "normal" },
-  ],
+const plexCondensed = IBM_Plex_Sans_Condensed({
+  weight: ["400", "500", "600", "700"],
   variable: "--font-plex-condensed",
-  display: "swap",
+  subsets: ["latin"],
 });
 
 export const viewport: Viewport = {

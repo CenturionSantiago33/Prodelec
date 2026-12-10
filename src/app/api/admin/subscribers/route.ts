@@ -3,12 +3,11 @@ import { isAdmin, unauthorized } from "@/lib/apiAuth";
 import { getNewsletterData } from "@/lib/newsletterStore";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 export async function GET() {
   if (!(await isAdmin())) return unauthorized();
 
-  const data = await getNewsletterData();
+  const data = getNewsletterData();
   const counts = {
     total: data.subscribers.length,
     pending: data.subscribers.filter((s) => s.status === "pending").length,

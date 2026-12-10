@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 import { getCatalogData } from "@/lib/catalogStore";
 import { SITE } from "@/lib/site";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const { categories, products } = await getCatalogData();
+  const { categories, products } = getCatalogData();
 
   const staticRoutes: { path: string; priority: number; freq: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
     { path: "", priority: 1, freq: "weekly" },

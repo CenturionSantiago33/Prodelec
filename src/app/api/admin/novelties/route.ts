@@ -5,18 +5,17 @@ import { getCatalogData, saveCatalog } from "@/lib/catalogStore";
 import type { Novelty } from "@/data/novelties";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 export async function GET() {
   if (!(await isAdmin())) return unauthorized();
-  const { novelties } = await getCatalogData();
+  const { novelties } = getCatalogData();
   return NextResponse.json({ novelties });
 }
 
 export async function POST(req: Request) {
   if (!(await isAdmin())) return unauthorized();
   const body = await req.json().catch(() => ({}));
-  const db = await getCatalogData();
+  const db = getCatalogData();
 
   const novelty: Novelty = {
     id: body?.id || randomUUID(),
@@ -28,6 +27,6 @@ export async function POST(req: Request) {
   };
 
   db.novelties = [novelty, ...db.novelties];
-  await saveCatalog(db);
+  saveCatalog(db);
   return NextResponse.json({ ok: true, novelty });
 }

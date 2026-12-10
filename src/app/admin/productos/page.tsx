@@ -11,8 +11,6 @@ import {
   Package,
 } from "lucide-react";
 import type { Product, Category } from "@/types";
-import { useCatalog } from "@/components/system/CatalogProvider";
-import { ImageManager } from "@/components/admin/ImageManager";
 
 interface FormState {
   id?: string;
@@ -23,7 +21,7 @@ interface FormState {
   price: string;
   sizeInfo: string;
   diameter: string;
-  images: string[];
+  images: string;
   inStock: boolean;
   homologado: boolean;
   isNew: boolean;
@@ -37,7 +35,7 @@ const EMPTY: FormState = {
   price: "",
   sizeInfo: "",
   diameter: "",
-  images: [],
+  images: "",
   inStock: true,
   homologado: false,
   isNew: false,
@@ -48,7 +46,6 @@ function categoryLabel(c: Category): string {
 }
 
 export default function AdminProductosPage() {
-  const { refresh: refreshPublicCatalog } = useCatalog();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -59,7 +56,7 @@ export default function AdminProductosPage() {
   const [message, setMessage] = useState("");
 
   const load = () => {
-    fetch("/api/admin/products", { cache: "no-store" })
+    fetch("/api/admin/products")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d) {
@@ -103,7 +100,7 @@ export default function AdminProductosPage() {
       price: p.price != null ? String(p.price) : "",
       sizeInfo: p.sizeInfo ?? "",
       diameter: p.diameter ?? "",
-      images: Array.isArray(p.images) ? [...p.images] : [],
+      images: (p.images ?? []).join(", "),
       inStock: p.inStock,
       homologado: !!p.homologado,
       isNew: p.isNew,
@@ -121,7 +118,7 @@ export default function AdminProductosPage() {
       price: form.price ? Number(form.price) : undefined,
       sizeInfo: form.sizeInfo || undefined,
       diameter: form.diameter || undefined,
-      images: form.images,
+      images: form.images.split(",").map((s) => s.trim()).filter(Boolean),
       inStock: form.inStock,
       homologado: form.homologado,
       isNew: form.isNew,
@@ -138,7 +135,6 @@ export default function AdminProductosPage() {
       setShowForm(false);
       notify(form.id ? "Producto actualizado" : "Producto creado");
       load();
-      refreshPublicCatalog();
     } else {
       notify("No se pudo guardar el producto");
     }
@@ -146,14 +142,9 @@ export default function AdminProductosPage() {
 
   const handleDelete = async (p: Product) => {
     if (!confirm(`¿Eliminar "${p.name}"?`)) return;
-    const res = await fetch(`/api/admin/products/${p.id}`, { method: "DELETE" });
-    if (res.ok) {
-      notify("Producto eliminado");
-      load();
-      refreshPublicCatalog();
-    } else {
-      notify("No se pudo eliminar el producto");
-    }
+    await fetch(`/api/admin/products/${p.id}`, { method: "DELETE" });
+    notify("Producto eliminado");
+    load();
   };
 
   const handleToggle = async (p: Product, field: "inStock" | "homologado" | "isNew", value: boolean) => {
@@ -165,7 +156,6 @@ export default function AdminProductosPage() {
       body: JSON.stringify({ [field]: value }),
     }).catch(() => {});
     load();
-    refreshPublicCatalog();
   };
 
   return (
@@ -351,10 +341,12 @@ export default function AdminProductosPage() {
                   placeholder="Descripción del producto..."
                 />
               </Field>
-              <Field label="Imágenes del producto" className="col-span-2">
-                <ImageManager
-                  images={form.images}
-                  onChange={(next) => setForm((prev) => ({ ...prev, images: next }))}
+              <Field label="Imágenes (separadas por coma)" className="col-span-2">
+                <input
+                  value={form.images}
+                  onChange={(e) => setForm({ ...form, images: e.target.value })}
+                  className="admin-input"
+                  placeholder="/productos/fotos/..., /productos/fotos/..."
                 />
               </Field>
             </div>

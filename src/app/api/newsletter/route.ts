@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const result = await addSubscriber({ name, company, sector, email });
+  const result = addSubscriber({ name, company, sector, email });
 
   if (!result.ok && result.reason === "duplicate") {
     return NextResponse.json(

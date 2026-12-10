@@ -3,12 +3,11 @@ import { isAdmin, unauthorized } from "@/lib/apiAuth";
 import { getCatalogData } from "@/lib/catalogStore";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 export async function GET() {
   if (!(await isAdmin())) return unauthorized();
 
-  const db = await getCatalogData();
+  const db = getCatalogData();
   const views = db.analytics.views;
 
   const today = new Date().toISOString().slice(0, 10);

@@ -31,11 +31,11 @@ function CategoriasContent() {
 
   const categories = useMemo(() => {
     return rawCategories.map((c) => getTranslatedCategory(c, language));
-  }, [rawCategories, language]);
+  }, [language]);
 
   const allProducts = useMemo(() => {
     return rawProducts.map((p) => getTranslatedProduct(p, language));
-  }, [rawProducts, language]);
+  }, [language]);
 
   // ── Sincronización con la URL (deep links del navbar: /categorias?categoria=...) ──
   const urlCategory = searchParams.get("categoria") ?? "all";

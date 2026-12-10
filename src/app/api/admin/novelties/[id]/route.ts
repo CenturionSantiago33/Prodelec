@@ -3,7 +3,6 @@ import { isAdmin, unauthorized } from "@/lib/apiAuth";
 import { getCatalogData, saveCatalog } from "@/lib/catalogStore";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
 
 export async function PUT(
   req: Request,
@@ -13,14 +12,14 @@ export async function PUT(
   const { id } = await params;
   const body = await req.json().catch(() => ({}));
 
-  const db = await getCatalogData();
+  const db = getCatalogData();
   const idx = db.novelties.findIndex((n) => n.id === id);
   if (idx === -1) {
     return NextResponse.json({ ok: false, error: "Novedad no encontrada" }, { status: 404 });
   }
 
   db.novelties[idx] = { ...db.novelties[idx], ...body, id };
-  await saveCatalog(db);
+  saveCatalog(db);
   return NextResponse.json({ ok: true, novelty: db.novelties[idx] });
 }
 
@@ -31,8 +30,8 @@ export async function DELETE(
   if (!(await isAdmin())) return unauthorized();
   const { id } = await params;
 
-  const db = await getCatalogData();
+  const db = getCatalogData();
   db.novelties = db.novelties.filter((n) => n.id !== id);
-  await saveCatalog(db);
+  saveCatalog(db);
   return NextResponse.json({ ok: true });
 }
