@@ -18,14 +18,14 @@ function slugify(text: string): string {
 
 export async function GET() {
   if (!(await isAdmin())) return unauthorized();
-  const { products, categories } = getCatalogData();
+  const { products, categories } = await getCatalogData();
   return NextResponse.json({ products, categories });
 }
 
 export async function POST(req: Request) {
   if (!(await isAdmin())) return unauthorized();
   const body = await req.json().catch(() => ({}));
-  const db = getCatalogData();
+  const db = await getCatalogData();
 
   const name = String(body?.name ?? "Producto nuevo");
   const product: Product = {
@@ -46,6 +46,14 @@ export async function POST(req: Request) {
     tags: Array.isArray(body?.tags) ? body.tags : undefined,
   };
 
-  addAdminProduct(product);
-  return NextResponse.json({ ok: true, product });
+  try {
+    await addAdminProduct(product);
+    return NextResponse.json({ ok: true, product });
+  } catch (err) {
+    console.error("[admin/products POST]", err);
+    return NextResponse.json(
+      { ok: false, error: "Error guardando el producto en almacenamiento" },
+      { status: 500 }
+    );
+  }
 }

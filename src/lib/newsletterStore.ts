@@ -1,17 +1,15 @@
 /**
  * Almacenamiento y filtrado de suscriptores del boletín técnico.
  *
- * Persiste en `data/newsletter.json` (aislado de `data/db.json` para evitar
- * colisiones con el tracking de visitas). Todas las solicitudes ingresan en
- * estado `pending` para que el equipo de Prodelec apruebe o rechace (filtrando
- * competidores o correos no verificados antes de enviar novedades).
+ * Persiste en Upstash Redis (producción) o `data/newsletter.json` (local).
+ * Todas las solicitudes ingresan en estado `pending` para que el equipo de
+ * Prodelec apruebe o rechace (filtrando competidores o correos no verificados).
  */
 import crypto from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
+import { readKV, writeKV } from "./db";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const NEWSLETTER_FILE = path.join(DATA_DIR, "newsletter.json");
+const NEWSLETTER_KEY = "prodelec:newsletter";
+const NEWSLETTER_FILE = "newsletter.json";
 
 export type SubscriberStatus = "pending" | "approved" | "rejected";
 export type SubscriberFlag = "competitor_match" | "generic_email" | null;
@@ -83,38 +81,32 @@ export function evaluateSubscriber(
   return { flag: null };
 }
 
-export function getNewsletterData(): NewsletterData {
-  try {
-    const raw = JSON.parse(
-      fs.readFileSync(NEWSLETTER_FILE, "utf-8")
-    ) as Partial<NewsletterData>;
-    return {
-      subscribers: Array.isArray(raw.subscribers) ? raw.subscribers : [],
-      blockedDomains: Array.isArray(raw.blockedDomains) ? raw.blockedDomains : [],
-    };
-  } catch {
-    return { subscribers: [], blockedDomains: [] };
-  }
+export async function getNewsletterData(): Promise<NewsletterData> {
+  const raw = await readKV<Partial<NewsletterData>>(
+    NEWSLETTER_KEY,
+    NEWSLETTER_FILE,
+    {}
+  );
+  return {
+    subscribers: Array.isArray(raw.subscribers) ? raw.subscribers : [],
+    blockedDomains: Array.isArray(raw.blockedDomains) ? raw.blockedDomains : [],
+  };
 }
 
-function saveNewsletterData(data: NewsletterData): void {
-  try {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-    fs.writeFileSync(NEWSLETTER_FILE, JSON.stringify(data, null, 2), "utf-8");
-  } catch (err) {
-    console.error("[newsletter] No se pudo escribir data/newsletter.json:", err);
-  }
+async function saveNewsletterData(data: NewsletterData): Promise<void> {
+  await writeKV(NEWSLETTER_KEY, NEWSLETTER_FILE, data);
 }
 
-export function addSubscriber(input: {
+export async function addSubscriber(input: {
   name: string;
   company: string;
   sector: string;
   email: string;
-}):
+}): Promise<
   | { ok: true; subscriber: NewsletterSubscriber }
-  | { ok: false; reason: "duplicate"; subscriber: NewsletterSubscriber } {
-  const data = getNewsletterData();
+  | { ok: false; reason: "duplicate"; subscriber: NewsletterSubscriber }
+> {
+  const data = await getNewsletterData();
   const normalizedEmail = input.email.trim().toLowerCase();
 
   const existing = data.subscribers.find(
@@ -143,15 +135,15 @@ export function addSubscriber(input: {
   };
 
   data.subscribers.unshift(subscriber);
-  saveNewsletterData(data);
+  await saveNewsletterData(data);
   return { ok: true, subscriber };
 }
 
-export function updateSubscriber(
+export async function updateSubscriber(
   id: string,
   patch: { status?: SubscriberStatus; notes?: string }
-): NewsletterSubscriber | null {
-  const data = getNewsletterData();
+): Promise<NewsletterSubscriber | null> {
+  const data = await getNewsletterData();
   const idx = data.subscribers.findIndex((s) => s.id === id);
   if (idx === -1) return null;
 
@@ -167,27 +159,26 @@ export function updateSubscriber(
   };
 
   data.subscribers[idx] = updated;
-  saveNewsletterData(data);
+  await saveNewsletterData(data);
   return updated;
 }
 
-export function deleteSubscriber(id: string): boolean {
-  const data = getNewsletterData();
+export async function deleteSubscriber(id: string): Promise<boolean> {
+  const data = await getNewsletterData();
   const before = data.subscribers.length;
   data.subscribers = data.subscribers.filter((s) => s.id !== id);
   if (data.subscribers.length === before) return false;
-  saveNewsletterData(data);
+  await saveNewsletterData(data);
   return true;
 }
 
-export function updateBlockedDomains(domains: string[]): NewsletterData {
-  const data = getNewsletterData();
+export async function updateBlockedDomains(domains: string[]): Promise<NewsletterData> {
+  const data = await getNewsletterData();
   const cleaned = Array.from(
     new Set(domains.map(normalizeRule).filter(Boolean))
   );
   data.blockedDomains = cleaned;
 
-  // Re-evaluar solicitudes pendientes contra las nuevas reglas
   data.subscribers = data.subscribers.map((s) => {
     if (s.status !== "pending") return s;
     const evaluation = evaluateSubscriber(s.email, s.company, cleaned);
@@ -198,6 +189,6 @@ export function updateBlockedDomains(domains: string[]): NewsletterData {
     };
   });
 
-  saveNewsletterData(data);
+  await saveNewsletterData(data);
   return data;
 }

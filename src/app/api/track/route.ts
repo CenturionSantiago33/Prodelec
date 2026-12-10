@@ -7,6 +7,6 @@ export const runtime = "nodejs";
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const path = typeof body?.path === "string" ? body.path : "/";
-  trackView(path);
+  await trackView(path);
   return NextResponse.json({ ok: true });
 }

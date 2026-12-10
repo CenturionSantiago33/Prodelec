@@ -1,31 +1,118 @@
 /**
- * Mini "base de datos" en JSON (sin dependencias).
- *
- * Persiste el estado del panel (productos, novedades y analítica) en `data/db.json`.
- * Está pensada para desarrollo local y demo. Para producción serverless (Render/Vercel)
- * el sistema de archivos no persiste entre deploys; el camino es migrar a una base
- * real (ver docs/PROPUESTA_BACKEND.md, opción Supabase).
+ * Capa de persistencia híbrida:
+ * - En producción (Vercel): usa Upstash Redis vía REST API si están definidas
+ *   las variables `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`
+ *   (o las equivalentes `KV_REST_API_URL` + `KV_REST_API_TOKEN`).
+ * - En desarrollo local: persiste en archivos JSON dentro de `data/`.
  */
 import fs from "node:fs";
 import path from "node:path";
 
-const DB_DIR = path.join(process.cwd(), "data");
-const DB_FILE = path.join(DB_DIR, "db.json");
+const DATA_DIR = path.join(process.cwd(), "data");
 
-export function readDB<T>(fallback: T): T {
+function getRedisConfig(): { url: string; token: string } | null {
+  const url =
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.KV_REST_API_URL ||
+    process.env.REDIS_REST_URL ||
+    "";
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.KV_REST_API_TOKEN ||
+    process.env.REDIS_REST_TOKEN ||
+    "";
+
+  if (!url || !token) return null;
+  return { url: url.replace(/\/+$/, ""), token };
+}
+
+export function isRedisConfigured(): boolean {
+  return getRedisConfig() !== null;
+}
+
+export async function readKV<T>(
+  key: string,
+  localFilename: string,
+  fallback: T
+): Promise<T> {
+  const redis = getRedisConfig();
+  if (redis) {
+    try {
+      const res = await fetch(redis.url, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${redis.token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(["GET", key]),
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        console.error(`[redis] GET ${key} devolvió HTTP ${res.status}`);
+        return fallback;
+      }
+      const json = (await res.json()) as { result?: string | null; error?: string };
+      if (json.error) {
+        console.error(`[redis] GET ${key} error:`, json.error);
+        return fallback;
+      }
+      if (typeof json.result === "string" && json.result.length > 0) {
+        return JSON.parse(json.result) as T;
+      }
+      return fallback;
+    } catch (err) {
+      console.error(`[redis] Error leyendo ${key}:`, err);
+      return fallback;
+    }
+  }
+
   try {
-    const raw = fs.readFileSync(DB_FILE, "utf-8");
+    const raw = fs.readFileSync(path.join(DATA_DIR, localFilename), "utf-8");
     return JSON.parse(raw) as T;
   } catch {
     return fallback;
   }
 }
 
-export function writeDB(data: unknown): void {
-  try {
-    fs.mkdirSync(DB_DIR, { recursive: true });
-    fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2), "utf-8");
-  } catch (err) {
-    console.error("[db] No se pudo escribir data/db.json:", err);
+export async function writeKV(
+  key: string,
+  localFilename: string,
+  data: unknown
+): Promise<void> {
+  const redis = getRedisConfig();
+  if (redis) {
+    const res = await fetch(redis.url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${redis.token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(["SET", key, JSON.stringify(data)]),
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      throw new Error(`[redis] SET ${key} falló (${res.status}): ${text}`);
+    }
+    const json = (await res.json().catch(() => ({}))) as { error?: string };
+    if (json.error) {
+      throw new Error(`[redis] SET ${key} error: ${json.error}`);
+    }
+    return;
   }
+
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(
+    path.join(DATA_DIR, localFilename),
+    JSON.stringify(data, null, 2),
+    "utf-8"
+  );
+}
+
+export async function readDB<T>(fallback: T): Promise<T> {
+  return readKV<T>("prodelec:db", "db.json", fallback);
+}
+
+export async function writeDB(data: unknown): Promise<void> {
+  return writeKV("prodelec:db", "db.json", data);
 }

@@ -1,14 +1,9 @@
 /**
  * Capa de datos del catálogo + analítica.
  *
- * `products.ts` es la semilla base y `data/db.json` persiste los cambios del
- * panel /admin como deltas (`deletedProductIds`, `addedProducts`,
- * `editedProducts`), más `novelties` y `analytics`.
- *
- * Así:
- * - Borrar, editar o crear productos desde `/admin/productos` impacta de
- *   inmediato en todo el sitio público.
- * - Actualizar `products.ts` en código nunca queda pisado por snapshots viejos.
+ * `products.ts` es la semilla base y los cambios del panel `/admin` se persisten
+ * como deltas (`deletedProductIds`, `addedProducts`, `editedProducts`), más
+ * `novelties` y `analytics`, en Upstash Redis (producción) o `data/db.json` (local).
  */
 import { categories as seedCategories, products as seedProducts } from "@/data/products";
 import { novelties as seedNovelties, type Novelty } from "@/data/novelties";
@@ -38,8 +33,8 @@ interface PersistedDB {
 
 const MAX_VIEWS = 20000;
 
-function readPersisted(): PersistedDB {
-  const raw = readDB<PersistedDB>({});
+async function readPersisted(): Promise<PersistedDB> {
+  const raw = await readDB<PersistedDB>({});
   return {
     analytics: raw.analytics ?? { views: [] },
     novelties: Array.isArray(raw.novelties) ? raw.novelties : undefined,
@@ -65,8 +60,8 @@ function mergeProducts(persisted: PersistedDB): Product[] {
   return [...added, ...base];
 }
 
-export function getCatalogData(): CatalogDB {
-  const persisted = readPersisted();
+export async function getCatalogData(): Promise<CatalogDB> {
+  const persisted = await readPersisted();
   return {
     categories: seedCategories,
     products: mergeProducts(persisted),
@@ -75,30 +70,30 @@ export function getCatalogData(): CatalogDB {
   };
 }
 
-export function saveCatalog(data: CatalogDB): void {
-  const persisted = readPersisted();
-  writeDB({
+export async function saveCatalog(data: CatalogDB): Promise<void> {
+  const persisted = await readPersisted();
+  await writeDB({
     ...persisted,
     novelties: data.novelties,
     analytics: data.analytics,
   });
 }
 
-export function addAdminProduct(product: Product): Product {
-  const persisted = readPersisted();
+export async function addAdminProduct(product: Product): Promise<Product> {
+  const persisted = await readPersisted();
   persisted.deletedProductIds = (persisted.deletedProductIds ?? []).filter(
     (id) => id !== product.id
   );
   persisted.addedProducts = [product, ...(persisted.addedProducts ?? [])];
-  writeDB(persisted);
+  await writeDB(persisted);
   return product;
 }
 
-export function updateAdminProduct(
+export async function updateAdminProduct(
   id: string,
   patch: Partial<Product>
-): Product | null {
-  const persisted = readPersisted();
+): Promise<Product | null> {
+  const persisted = await readPersisted();
   const currentProducts = mergeProducts(persisted);
   const existing = currentProducts.find((p) => p.id === id);
   if (!existing) return null;
@@ -115,12 +110,12 @@ export function updateAdminProduct(
     };
   }
 
-  writeDB(persisted);
+  await writeDB(persisted);
   return updated;
 }
 
-export function deleteAdminProduct(id: string): boolean {
-  const persisted = readPersisted();
+export async function deleteAdminProduct(id: string): Promise<boolean> {
+  const persisted = await readPersisted();
   const existsInAdded = (persisted.addedProducts ?? []).some((p) => p.id === id);
   const existsInSeed = seedProducts.some((p) => p.id === id);
 
@@ -140,20 +135,24 @@ export function deleteAdminProduct(id: string): boolean {
     persisted.editedProducts = nextEdits;
   }
 
-  writeDB(persisted);
+  await writeDB(persisted);
   return true;
 }
 
-export function trackView(path: string): void {
-  const persisted = readPersisted();
-  const views = persisted.analytics?.views ?? [];
-  const now = new Date();
-  views.push({
-    path: path || "/",
-    ts: now.getTime(),
-    date: now.toISOString().slice(0, 10),
-  });
-  const trimmed = views.length > MAX_VIEWS ? views.slice(-MAX_VIEWS / 2) : views;
-  persisted.analytics = { views: trimmed };
-  writeDB(persisted);
+export async function trackView(path: string): Promise<void> {
+  try {
+    const persisted = await readPersisted();
+    const views = persisted.analytics?.views ?? [];
+    const now = new Date();
+    views.push({
+      path: path || "/",
+      ts: now.getTime(),
+      date: now.toISOString().slice(0, 10),
+    });
+    const trimmed = views.length > MAX_VIEWS ? views.slice(-MAX_VIEWS / 2) : views;
+    persisted.analytics = { views: trimmed };
+    await writeDB(persisted);
+  } catch (err) {
+    console.error("[trackView] No se pudo registrar la visita:", err);
+  }
 }

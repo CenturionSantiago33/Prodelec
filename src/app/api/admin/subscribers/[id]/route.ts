@@ -35,7 +35,7 @@ export async function PATCH(
     return NextResponse.json({ error: "Sin cambios para aplicar" }, { status: 400 });
   }
 
-  const updated = updateSubscriber(id, { status, notes });
+  const updated = await updateSubscriber(id, { status, notes });
   if (!updated) {
     return NextResponse.json({ error: "Suscriptor no encontrado" }, { status: 404 });
   }
@@ -50,7 +50,7 @@ export async function DELETE(
   if (!(await isAdmin())) return unauthorized();
 
   const { id } = await context.params;
-  const deleted = deleteSubscriber(id);
+  const deleted = await deleteSubscriber(id);
   if (!deleted) {
     return NextResponse.json({ error: "Suscriptor no encontrado" }, { status: 404 });
   }
