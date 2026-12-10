@@ -11,6 +11,7 @@ import {
   Package,
 } from "lucide-react";
 import type { Product, Category } from "@/types";
+import { useCatalog } from "@/components/system/CatalogProvider";
 
 interface FormState {
   id?: string;
@@ -46,6 +47,7 @@ function categoryLabel(c: Category): string {
 }
 
 export default function AdminProductosPage() {
+  const { refresh: refreshPublicCatalog } = useCatalog();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -56,7 +58,7 @@ export default function AdminProductosPage() {
   const [message, setMessage] = useState("");
 
   const load = () => {
-    fetch("/api/admin/products")
+    fetch("/api/admin/products", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d) {
@@ -135,6 +137,7 @@ export default function AdminProductosPage() {
       setShowForm(false);
       notify(form.id ? "Producto actualizado" : "Producto creado");
       load();
+      refreshPublicCatalog();
     } else {
       notify("No se pudo guardar el producto");
     }
@@ -142,9 +145,14 @@ export default function AdminProductosPage() {
 
   const handleDelete = async (p: Product) => {
     if (!confirm(`¿Eliminar "${p.name}"?`)) return;
-    await fetch(`/api/admin/products/${p.id}`, { method: "DELETE" });
-    notify("Producto eliminado");
-    load();
+    const res = await fetch(`/api/admin/products/${p.id}`, { method: "DELETE" });
+    if (res.ok) {
+      notify("Producto eliminado");
+      load();
+      refreshPublicCatalog();
+    } else {
+      notify("No se pudo eliminar el producto");
+    }
   };
 
   const handleToggle = async (p: Product, field: "inStock" | "homologado" | "isNew", value: boolean) => {
@@ -156,6 +164,7 @@ export default function AdminProductosPage() {
       body: JSON.stringify({ [field]: value }),
     }).catch(() => {});
     load();
+    refreshPublicCatalog();
   };
 
   return (

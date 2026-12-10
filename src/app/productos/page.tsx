@@ -150,11 +150,11 @@ function CatalogContent() {
 
   const categories = useMemo(
     () => rawCategories.map((c) => getTranslatedCategory(c, language)),
-    [language]
+    [rawCategories, language]
   );
   const products = useMemo(
     () => rawProducts.map((p) => getTranslatedProduct(p, language)),
-    [language]
+    [rawProducts, language]
   );
 
   // ── Sincronización con la URL (patrón recomendado: ajustar estado en render) ──

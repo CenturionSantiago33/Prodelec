@@ -40,10 +40,9 @@ export default function ProductDetailPage() {
   const { products: allProducts, categories } = useCatalog();
   const t = useTranslation(language);
 
-  // Catálogo local y sincrónico: no se necesita estado de carga ni efectos.
   const product = useMemo(
     () => allProducts.find((p) => p.slug === slug) ?? null,
-    [slug]
+    [allProducts, slug]
   );
 
   const relatedProducts = useMemo(
@@ -53,7 +52,7 @@ export default function ProductDetailPage() {
             .filter((x) => x.categoryId === product.categoryId && x.id !== product.id)
             .slice(0, 4)
         : [],
-    [product]
+    [allProducts, product]
   );
 
   const rawCategory = categories.find(
