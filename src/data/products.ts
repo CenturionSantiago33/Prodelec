@@ -1151,7 +1151,7 @@ export const products: Product[] = [
     familyColor: "#0284c7",
     tags: ["estandar", "doble_bulon", "agua_potable"],
     technicalSheet: "/fichas/ficha-tecnica-abrazadera-sta-abs.pdf",
-    images: ["/productos/catalogo-2026/abrazadera-ad-est-abs.webp"],
+    images: ["/productos/fotos/abrazadera-ad-est-abs.jpeg"],
     name: "Abrazadera Derivación ABS Estándar (AD-EST)",
     description:
       "Abrazadera de derivación en ABS estándar con salida rosca hembra 1/2\", 3/4\", 1\" y 1 1/4\" para red PVC DN50 a 250. Bulonería de acero al carbono con Dacromet.",
@@ -1243,7 +1243,7 @@ export const products: Product[] = [
     familyColor: "#0284c7",
     tags: ["economica", "inserto", "doble_bulon", "agua_potable"],
     technicalSheet: "/fichas/abrazadera-de-derivacion-ins-pp.pdf",
-    images: ["/productos/catalogo-2026/abrazadera-ad-ins-pp.webp"],
+    images: ["/productos/fotos/abrazadera-ad-ins-pp.jpeg"],
     name: "Abrazadera Derivación PP con Inserto (AD-INS)",
     description:
       "Línea económica en polipropileno con inserto de bronce rosca hembra 1/2\", 3/4\" y 1\" para acometida domiciliaria sobre PVC DN50 a 250.",
@@ -1273,7 +1273,7 @@ export const products: Product[] = [
     familyColor: "#0284c7",
     tags: ["economica", "racor_plastico", "doble_bulon", "agua_potable"],
     technicalSheet: "/fichas/ficha-tecnica-abrazadera-pp-salida-pead.pdf",
-    images: ["/productos/catalogo-2026/abrazadera-ad-rap-pp.webp"],
+    images: ["/productos/fotos/abrazadera-ad-rap-pp.jpeg"],
     name: "Abrazadera Derivación PP Salida Directa PEAD (AD-RAP)",
     description:
       "Línea económica en polipropileno con conexión directa a PEAD 20 / 25 mediante racord de compresión sobre red PVC DN50 a 250.",
