@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { Product, Category } from "@/types";
 import { useCatalog } from "@/components/system/CatalogProvider";
+import { ImageManager } from "@/components/admin/ImageManager";
 
 interface FormState {
   id?: string;
@@ -22,7 +23,7 @@ interface FormState {
   price: string;
   sizeInfo: string;
   diameter: string;
-  images: string;
+  images: string[];
   inStock: boolean;
   homologado: boolean;
   isNew: boolean;
@@ -36,7 +37,7 @@ const EMPTY: FormState = {
   price: "",
   sizeInfo: "",
   diameter: "",
-  images: "",
+  images: [],
   inStock: true,
   homologado: false,
   isNew: false,
@@ -102,7 +103,7 @@ export default function AdminProductosPage() {
       price: p.price != null ? String(p.price) : "",
       sizeInfo: p.sizeInfo ?? "",
       diameter: p.diameter ?? "",
-      images: (p.images ?? []).join(", "),
+      images: Array.isArray(p.images) ? [...p.images] : [],
       inStock: p.inStock,
       homologado: !!p.homologado,
       isNew: p.isNew,
@@ -120,7 +121,7 @@ export default function AdminProductosPage() {
       price: form.price ? Number(form.price) : undefined,
       sizeInfo: form.sizeInfo || undefined,
       diameter: form.diameter || undefined,
-      images: form.images.split(",").map((s) => s.trim()).filter(Boolean),
+      images: form.images,
       inStock: form.inStock,
       homologado: form.homologado,
       isNew: form.isNew,
@@ -350,12 +351,10 @@ export default function AdminProductosPage() {
                   placeholder="Descripción del producto..."
                 />
               </Field>
-              <Field label="Imágenes (separadas por coma)" className="col-span-2">
-                <input
-                  value={form.images}
-                  onChange={(e) => setForm({ ...form, images: e.target.value })}
-                  className="admin-input"
-                  placeholder="/productos/fotos/..., /productos/fotos/..."
+              <Field label="Imágenes del producto" className="col-span-2">
+                <ImageManager
+                  images={form.images}
+                  onChange={(next) => setForm((prev) => ({ ...prev, images: next }))}
                 />
               </Field>
             </div>

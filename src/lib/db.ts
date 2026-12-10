@@ -101,12 +101,9 @@ export async function writeKV(
     return;
   }
 
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  fs.writeFileSync(
-    path.join(DATA_DIR, localFilename),
-    JSON.stringify(data, null, 2),
-    "utf-8"
-  );
+  const fullPath = path.join(DATA_DIR, localFilename);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+  fs.writeFileSync(fullPath, JSON.stringify(data, null, 2), "utf-8");
 }
 
 export async function readDB<T>(fallback: T): Promise<T> {
