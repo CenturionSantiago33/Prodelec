@@ -29,6 +29,9 @@ interface PersistedDB {
   deletedProductIds?: string[];
   addedProducts?: Product[];
   editedProducts?: Record<string, Partial<Product>>;
+  deletedCategoryIds?: string[];
+  addedCategories?: Category[];
+  editedCategories?: Record<string, Partial<Category>>;
 }
 
 const MAX_VIEWS = 20000;
@@ -42,7 +45,26 @@ async function readPersisted(): Promise<PersistedDB> {
     addedProducts: Array.isArray(raw.addedProducts) ? raw.addedProducts : [],
     editedProducts:
       raw.editedProducts && typeof raw.editedProducts === "object" ? raw.editedProducts : {},
+    deletedCategoryIds: Array.isArray(raw.deletedCategoryIds) ? raw.deletedCategoryIds : [],
+    addedCategories: Array.isArray(raw.addedCategories) ? raw.addedCategories : [],
+    editedCategories:
+      raw.editedCategories && typeof raw.editedCategories === "object" ? raw.editedCategories : {},
   };
+}
+
+function mergeCategories(persisted: PersistedDB): Category[] {
+  const deletedSet = new Set(persisted.deletedCategoryIds ?? []);
+  const edits = persisted.editedCategories ?? {};
+
+  const base = seedCategories
+    .filter((c) => !deletedSet.has(c.id))
+    .map((c) => (edits[c.id] ? { ...c, ...edits[c.id], id: c.id } : c));
+
+  const added = (persisted.addedCategories ?? [])
+    .filter((c) => !deletedSet.has(c.id))
+    .map((c) => (edits[c.id] ? { ...c, ...edits[c.id], id: c.id } : c));
+
+  return [...base, ...added];
 }
 
 function mergeProducts(persisted: PersistedDB): Product[] {
@@ -63,7 +85,7 @@ function mergeProducts(persisted: PersistedDB): Product[] {
 export async function getCatalogData(): Promise<CatalogDB> {
   const persisted = await readPersisted();
   return {
-    categories: seedCategories,
+    categories: mergeCategories(persisted),
     products: mergeProducts(persisted),
     novelties: persisted.novelties ?? seedNovelties,
     analytics: persisted.analytics ?? { views: [] },
@@ -133,6 +155,66 @@ export async function deleteAdminProduct(id: string): Promise<boolean> {
     const nextEdits = { ...persisted.editedProducts };
     delete nextEdits[id];
     persisted.editedProducts = nextEdits;
+  }
+
+  await writeDB(persisted);
+  return true;
+}
+
+export async function addAdminCategory(category: Category): Promise<Category> {
+  const persisted = await readPersisted();
+  persisted.deletedCategoryIds = (persisted.deletedCategoryIds ?? []).filter(
+    (id) => id !== category.id
+  );
+  persisted.addedCategories = [...(persisted.addedCategories ?? []), category];
+  await writeDB(persisted);
+  return category;
+}
+
+export async function updateAdminCategory(
+  id: string,
+  patch: Partial<Category>
+): Promise<Category | null> {
+  const persisted = await readPersisted();
+  const currentCategories = mergeCategories(persisted);
+  const existing = currentCategories.find((c) => c.id === id);
+  if (!existing) return null;
+
+  const updated: Category = { ...existing, ...patch, id };
+
+  const addedIdx = (persisted.addedCategories ?? []).findIndex((c) => c.id === id);
+  if (addedIdx !== -1 && persisted.addedCategories) {
+    persisted.addedCategories[addedIdx] = updated;
+  } else {
+    persisted.editedCategories = {
+      ...(persisted.editedCategories ?? {}),
+      [id]: { ...(persisted.editedCategories?.[id] ?? {}), ...patch, id },
+    };
+  }
+
+  await writeDB(persisted);
+  return updated;
+}
+
+export async function deleteAdminCategory(id: string): Promise<boolean> {
+  const persisted = await readPersisted();
+  const existsInAdded = (persisted.addedCategories ?? []).some((c) => c.id === id);
+  const existsInSeed = seedCategories.some((c) => c.id === id);
+
+  if (!existsInAdded && !existsInSeed) return false;
+
+  if (existsInAdded) {
+    persisted.addedCategories = (persisted.addedCategories ?? []).filter((c) => c.id !== id);
+  }
+  if (existsInSeed) {
+    const set = new Set(persisted.deletedCategoryIds ?? []);
+    set.add(id);
+    persisted.deletedCategoryIds = Array.from(set);
+  }
+  if (persisted.editedCategories && id in persisted.editedCategories) {
+    const nextEdits = { ...persisted.editedCategories };
+    delete nextEdits[id];
+    persisted.editedCategories = nextEdits;
   }
 
   await writeDB(persisted);
