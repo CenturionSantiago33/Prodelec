@@ -295,7 +295,7 @@ export const categories: Category[] = [
     order: 8,
     niches: ["saneamiento"],
     color: "#1e293b",
-    image: "/productos/catalogo/7-emplame_de_goma_cloacal/7-emplame_de_goma_cloacal.jpeg",
+    image: "/productos/catalogo-2026/empalme-cloacal-100.webp",
     description:
       "Empalme flexible en caucho termoplástico vulcanizado con abrazaderas de acero inoxidable para unión y reparación de redes cloacales DN100 a DN300.",
     nameI18n: {
