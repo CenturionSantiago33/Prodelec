@@ -19,7 +19,7 @@ export const categories: Category[] = [
     order: 1,
     niches: ["agua"],
     color: "#1a65b5",
-    image: "/productos/fotos/caja-compacta-c1400cs-render.jpg",
+    image: "/productos/catalogo-2026/caja-c1400cs-agua.webp",
     description:
       "Cajas compactas, reducidas, rectas, troncopiramidales, gabinete de pared, braseros para válvula esclusa y cajas para hidrante en redes de agua potable.",
     nameI18n: {
@@ -50,7 +50,7 @@ export const categories: Category[] = [
     order: 2,
     niches: ["agua"],
     color: "#0284c7",
-    image: "/productos/categorias/abrazaderas-derivacion.jpeg",
+    image: "/productos/catalogo-2026/abrazadera-ad-est-pp.webp",
     description:
       "Línea ABS homologada y línea económica PP para acometidas domiciliarias sobre redes de PVC DN50 a DN250.",
     nameI18n: {
@@ -247,7 +247,7 @@ export const categories: Category[] = [
     order: 6,
     niches: ["saneamiento"],
     color: "#334155",
-    image: "/productos/fotos/caja-cloacal-c4200cslc-render.jpg",
+    image: "/productos/catalogo-2026/caja-c4201cslc.webp",
     description:
       "Bocas de acceso para conexiones domiciliarias cloacales, con modelos y fichas técnicas por producto.",
     nameI18n: {
@@ -319,7 +319,7 @@ export const categories: Category[] = [
     order: 9,
     niches: ["saneamiento"],
     color: "#0f172a",
-    image: "/productos/fotos/marco-tapa-br.jpg",
+    image: "/productos/catalogo-2026/marco-tapa-d400-01.webp",
     description:
       "Marco y tapa de calzada en composite de alta resistencia Clase D400 (400 kN / 40 Tn) según EN 124, cota de paso 600 mm.",
     nameI18n: {
@@ -376,7 +376,7 @@ export const categories: Category[] = [
     order: 11,
     niches: ["gas"],
     color: "#1a65b5",
-    image: "/productos/fotos/caja-gas-metrogas-140.jpg",
+    image: "/productos/catalogo-2026/caja-c3164cs.webp",
     description:
       "Cajas de poliamida y polipropileno para alojamiento y acceso a válvulas de corte en redes de gas natural (C3164 homologada MetroGAS, C3165 económica y C4120 acceso rápido).",
     nameI18n: {
