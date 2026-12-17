@@ -95,7 +95,7 @@ export const es = {
   "home.hero.headline": "Más de 40 años convirtiendo necesidades técnicas en soluciones.",
   "home.hero.imageAlt": "Sede Prodelec - Planta industrial en Florencio Varela",
   "home.hero.subtitle": "Asesoramiento técnico, desarrollo y fabricación de productos para redes de agua potable, saneamiento y gas.",
-  "home.hero.desc": "Amplio portfolio, atención cercana, entregas confiables y desarrollos a medida y calidad certificada.",
+  "home.hero.desc": "Amplio portfolio, atención cercana, entregas confiables, desarrollos a medida y calidad certificada.",
   "home.hero.btnCompany": "Conocé más",
   "home.hero.btnCatalog": "Ver catálogo técnico",
   "home.hero.btnContact": "Contactanos",

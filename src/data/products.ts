@@ -123,7 +123,7 @@ export const categories: Category[] = [
     name: "Abrazaderas de Reparación",
     slug: "abrazaderas-reparacion",
     order: 5,
-    niches: ["agua"],
+    niches: ["agua", "gas"],
     color: "#0e7490",
     image: "/productos/catalogo-2026/abrazadera-reparacion-familia.webp",
     description:
@@ -319,7 +319,7 @@ export const categories: Category[] = [
     order: 9,
     niches: ["saneamiento"],
     color: "#0f172a",
-    image: "/productos/catalogo-2026/marco-tapa-d400-01.webp",
+    image: "/productos/catalogo-2026/marco-tapa-d400-03.jpeg",
     description:
       "Marco y tapa de calzada en composite de alta resistencia Clase D400 (400 kN / 40 Tn) según EN 124, cota de paso 600 mm.",
     nameI18n: {
@@ -1758,7 +1758,7 @@ export const products: Product[] = [
     familyColor: "#0f172a",
     tags: ["antivandalico", "cloacal"],
     technicalSheet: "/fichas/ficha-tecnica-mtapa-plastico-para-br-v2.pdf",
-    images: ["/productos/catalogo-2026/marco-tapa-d400-01.webp"],
+    images: ["/productos/catalogo-2026/marco-tapa-d400-03.jpeg"],
     name: "Marco y Tapa Plástico para Boca de Registro D400",
     description:
       "Marco y tapa de calzada en composite de alta resistencia no reciclable para acceso a boca de registro en redes cloacales. Certificado Clase D400 (400 kN / 40 Tn) según EN 124.",
