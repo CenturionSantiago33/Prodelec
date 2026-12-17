@@ -60,6 +60,8 @@ export const en: typeof es = {
   "common.pressure": "Working Pressure",
   "common.technicalSheet": "Technical Data Sheet",
   "common.officialCatalog": "Complete General Catalog",
+  "common.categoryCatalog": "General Catalog: {category}",
+  "common.generalCatalog": "General Catalog",
   "common.unifiedSpecs": "Unified Technical Sheet",
 
   // Status & Badges

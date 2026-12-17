@@ -309,10 +309,11 @@ function CategoriasContent() {
                 href={`/pdf/catalogo?categoria=${activeCategoryObj.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary-corp py-2 px-4 text-xs shrink-0"
+                className="btn-primary-corp py-2 px-4 text-xs shrink-0 leading-snug text-left sm:text-center"
+                style={{ whiteSpace: "normal" }}
               >
-                <FileText className="h-3.5 w-3.5" />
-                <span>{t("common.technicalSheet")}</span>
+                <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                <span>{t("common.categoryCatalog").replace("{category}", activeCategoryObj.name)}</span>
               </a>
             )}
           </div>

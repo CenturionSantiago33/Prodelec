@@ -58,6 +58,8 @@ export const es = {
   "common.pressure": "Presión de Trabajo",
   "common.technicalSheet": "Ficha Técnica",
   "common.officialCatalog": "Catálogo General Completo",
+  "common.categoryCatalog": "Catálogo General de {category}",
+  "common.generalCatalog": "Catálogo General",
   "common.unifiedSpecs": "Ficha Técnica Unificada",
 
   // Status & Badges

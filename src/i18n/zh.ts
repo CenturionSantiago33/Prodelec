@@ -60,6 +60,8 @@ export const zh: typeof es = {
   "common.pressure": "工作压力",
   "common.technicalSheet": "技术数据表",
   "common.officialCatalog": "完整产品总目录",
+  "common.categoryCatalog": "{category}总目录",
+  "common.generalCatalog": "产品总目录",
   "common.unifiedSpecs": "统一技术规范",
 
   // Status & Badges

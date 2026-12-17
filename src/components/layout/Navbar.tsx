@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useMemo, useSyncExternalStore } fro
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Search, ShoppingCart, Menu, ChevronRight, ChevronDown, ArrowRight, FileText,
+  Search, ShoppingCart, Menu, ChevronRight, ChevronDown, ArrowRight, BookOpen,
   Droplets, Waves, Flame, Sprout,
 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -329,10 +329,11 @@ export function Navbar() {
                                     href={`/pdf/catalogo?categoria=${activeHoveredCategory.id}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
+                                    title={t("common.categoryCatalog").replace("{category}", activeHoveredCategory.name)}
                                     className="inline-flex h-9 items-center gap-1.5 rounded-md border border-navy-700 px-3.5 text-[12.5px] font-semibold text-slate-200 transition-colors hover:border-navy-600 hover:text-white"
                                   >
-                                    <FileText className="h-3.5 w-3.5" />
-                                    <span>{t("common.technicalSheet")}</span>
+                                    <BookOpen className="h-3.5 w-3.5" />
+                                    <span>{t("common.generalCatalog")}</span>
                                   </a>
                                 </div>
                               </div>
