@@ -19,7 +19,7 @@ export const categories: Category[] = [
     order: 1,
     niches: ["agua"],
     color: "#1a65b5",
-    image: "/productos/catalogo-2026/caja-c1400cs-agua.webp",
+    image: "/productos/catalogo-2026/cajas-agua-familia.jpg",
     description:
       "Cajas compactas, reducidas, rectas, troncopiramidales, gabinete de pared, braseros para válvula esclusa y cajas para hidrante en redes de agua potable.",
     nameI18n: {
@@ -50,7 +50,7 @@ export const categories: Category[] = [
     order: 2,
     niches: ["agua"],
     color: "#0284c7",
-    image: "/productos/catalogo-2026/abrazadera-ad-est-pp.webp",
+    image: "/productos/catalogo-2026/abrazaderas-derivacion-familia.jpg",
     description:
       "Línea ABS homologada y línea económica PP para acometidas domiciliarias sobre redes de PVC DN50 a DN250.",
     nameI18n: {
