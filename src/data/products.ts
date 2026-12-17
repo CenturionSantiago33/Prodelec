@@ -757,7 +757,7 @@ export const products: Product[] = [
     familyColor: "#1a65b5",
     tags: ["agua_potable"],
     technicalSheet: "/fichas/ficha-tecnica-caja-c7600cs.pdf",
-    images: ["/productos/catalogo-2026/foto-no-disponible.webp"],
+    images: ["/productos/catalogo-2026/caja-c8600cs-agua.webp"],
     name: "Caja Troncopiramidal C7600CS",
     description: "Caja troncopiramidal para alojamiento de llave maestra y medidor en conexiones de agua potable.",
     features: [
@@ -786,7 +786,7 @@ export const products: Product[] = [
     familyColor: "#1a65b5",
     tags: ["agua_potable"],
     technicalSheet: "/fichas/ficha-tecnica-caja-c9600cs.pdf",
-    images: ["/productos/catalogo-2026/foto-no-disponible.webp"],
+    images: ["/productos/catalogo-2026/caja-c8600cs-agua.webp"],
     name: "Caja Troncopiramidal C9600CS",
     description: "Caja troncopiramidal para alojamiento de llave maestra y medidor en conexiones de agua potable.",
     features: [
