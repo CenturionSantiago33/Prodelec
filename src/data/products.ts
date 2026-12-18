@@ -101,7 +101,7 @@ export const categories: Category[] = [
     order: 4,
     niches: ["agua"],
     color: "#0284c7",
-    image: "/productos/catalogo-2026/cincha-metalica-01.webp",
+    image: "/productos/catalogo-2026/cincha-metalica-familia.jpg",
     description:
       "Cincha metálica de acero inoxidable PN16 con banda de caucho EPDM para fijación de collares de toma en carga (DN60 a DN300).",
     nameI18n: {
@@ -149,7 +149,7 @@ export const categories: Category[] = [
     order: 6,
     niches: ["agua"],
     color: "#1e40af",
-    image: "/productos/catalogo-2026/bulones-bridas-catalogo-2026.webp",
+    image: "/productos/catalogo-2026/bulones-familia.jpg",
     description:
       "Bulones, tuercas y arandelas en acero al carbono Clase 8.8 con recubrimiento anticorrosivo Dacromet bajo Norma IRAM 5214 (M16 a M36).",
     nameI18n: {
@@ -295,7 +295,7 @@ export const categories: Category[] = [
     order: 8,
     niches: ["saneamiento"],
     color: "#1e293b",
-    image: "/productos/catalogo-2026/empalme-cloacal-100.webp",
+    image: "/productos/catalogo-2026/empalmes-goma-cloacal-familia.jpg",
     description:
       "Empalme flexible en caucho termoplástico vulcanizado con abrazaderas de acero inoxidable para unión y reparación de redes cloacales DN100 a DN300.",
     nameI18n: {
